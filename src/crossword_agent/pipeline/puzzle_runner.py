@@ -50,7 +50,12 @@ class PuzzleRunner:
         articles = articles_override if articles_override is not None else self.news_service.get_news(news_date)
         if output_dir:
             save_articles(output_dir / "news_articles.json", articles)
-        candidates = self.creator.create_candidates(articles, news_date, policy)
+        try:
+            candidates = self.creator.create_candidates(articles, news_date, policy)
+        except Exception:
+            if output_dir:
+                write_json(output_dir / "candidate_diagnostics.json", self.creator.last_diagnostics)
+            raise
         if output_dir:
             save_candidates(output_dir / "verified_candidates.json", candidates)
         grid, words, _selected = self.crossword.construct(candidates, policy)
