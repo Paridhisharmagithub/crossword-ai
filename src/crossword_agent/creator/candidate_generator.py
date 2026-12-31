@@ -28,7 +28,9 @@ class CandidateGenerator:
             "Every evidence_quote must be copied verbatim from the supplied headline or text. "
             "Answers must normalize to 3-9 A-Z letters. Prefer concrete, recognizable nouns, "
             "names, places, organizations, events, titles, and sports terms. "
-            "Return one JSON object with a candidates array and no markdown."
+            "Return one JSON object with a candidates array and no markdown. "
+            'The exact top-level shape is {"candidates": [{"source_id": "...", "answer": "...", "fact": "...", "evidence_quote": "...", "recognizability": 0.8, "headline_supported": true}]}. '
+            "If no candidate is supported, return {\"candidates\": []}."
         )
 
         for start in range(0, len(articles), self.batch_size):
@@ -53,9 +55,9 @@ class CandidateGenerator:
                 system,
                 "Extract up to 6 distinct candidates per article, but only when directly supported. "
                 "Do not invent candidates to reach a quota. Avoid generic filler words. "
-                "For each candidate return only: source_id, answer, fact (max 20 words), "
-                "evidence_quote (verbatim, max 25 words), recognizability (0-1), "
-                "headline_supported (boolean). Do not generate clues in this step. "
+                "Return exactly this JSON shape: {\"candidates\":[{\"source_id\":\"article-id\",\"answer\":\"ANSWER\",\"fact\":\"short fact\",\"evidence_quote\":\"verbatim source quote\",\"recognizability\":0.8,\"headline_supported\":true}]}. "
+                "For each candidate include source_id, answer, fact (max 20 words), evidence_quote (verbatim, max 25 words), recognizability (0-1), and headline_supported (boolean). "
+                "If none are supported, return {\"candidates\":[]}. Do not generate clues in this step. "
                 f"Puzzle publication date: {news_date}. Articles:\n"
                 f"{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}",
                 # A small response budget reduces the estimated TPM reservation.
