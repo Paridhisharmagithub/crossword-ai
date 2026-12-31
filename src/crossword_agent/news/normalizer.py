@@ -1,0 +1,73 @@
+from __future__ import annotations
+
+import hashlib
+import re
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
+from zoneinfo import ZoneInfo
+
+from ..models.schemas import NewsArticle
+
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def parse_publication_date(value: str | None) -> str | None:
+    if not value:
+        return None
+    value = str(value).strip()
+    # Parse timestamps before date-only prefixes so UTC timestamps near midnight
+    # are converted to the requested Asia/Kolkata calendar day correctly.
+    if "T" in value or (" " in value and ":" in value):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=IST)
+            return parsed.astimezone(IST).date().isoformat()
+        except ValueError:
+            pass
+    try:
+        return date.fromisoformat(value[:10]).isoformat()
+    except ValueError:
+        pass
+    try:
+        parsed = parsedate_to_datetime(value)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=IST)
+        return parsed.astimezone(IST).date().isoformat()
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def infer_topic(title: str, text: str = "", default: str = "other") -> str:
+    sample = f"{title} {text[:1200]}".lower()
+    rules = {
+        "sports": ("cricket", "football", "soccer", "tennis", "sports", "match", "wicket", "goal", "tournament", "olympic", "athlete", "coach", "league", "player"),
+        "entertainment": ("film", "movie", "cinema", "actor", "actress", "singer", "album", "music", "celebrity", "concert", "streaming", "tv show", "box office"),
+        "current_affairs": ("politic", "government", "minister", "election", "business", "company", "technology", "tech", "ai model", "economy", "court", "policy", "stock", "market", "startup"),
+    }
+    scores = {topic: sum(1 for term in terms if term in sample) for topic, terms in rules.items()}
+    best = max(scores, key=scores.get)
+    return best if scores[best] > 0 else default
+
+
+def article_id_for(url: str) -> str:
+    return "news_" + hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+
+
+def deduplicate_articles(articles: list[NewsArticle], news_date: str) -> list[NewsArticle]:
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    output: list[NewsArticle] = []
+    for article in articles:
+        url = article.url.split("#", 1)[0].rstrip("/").lower()
+        title = re.sub(r"\W+", " ", article.title.lower()).strip()
+        if not url or url in seen_urls or not title or title in seen_titles:
+            continue
+        if article.published_date != news_date or not article.date_verified:
+            continue
+        if len(article.title.strip()) < 8:
+            continue
+        seen_urls.add(url)
+        seen_titles.add(title)
+        output.append(article)
+    return output

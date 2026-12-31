@@ -1,0 +1,26 @@
+{
+  "sports_fan": {
+    "label": "Sports fan",
+    "allowed_full_article_topics": [
+      "sports"
+    ],
+    "miss_limit": 3,
+    "preferred_topic": "sports"
+  },
+  "entertainment_fan": {
+    "label": "Entertainment fan",
+    "allowed_full_article_topics": [
+      "entertainment"
+    ],
+    "miss_limit": 4,
+    "preferred_topic": "entertainment"
+  },
+  "current_affairs_fan": {
+    "label": "Current affairs fan",
+    "allowed_full_article_topics": [
+      "current_affairs"
+    ],
+    "miss_limit": 6,
+    "preferred_topic": "current_affairs"
+  }
+}

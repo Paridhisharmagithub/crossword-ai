@@ -1,0 +1,16 @@
+# Secrets and local environments
+.env
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+
+# Large intermediate collection caches; final puzzle files and learning logs remain trackable.
+data/raw/news/*
+!data/raw/news/.gitkeep
+data/processed/candidates/*
+!data/processed/candidates/.gitkeep
+data/cache/*
+!data/cache/.gitkeep

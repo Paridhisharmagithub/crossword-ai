@@ -1,0 +1,2 @@
+requests>=2.32.0
+trafilatura>=2.0.0  # Recommended for cleaner main-article extraction; stdlib fallback exists.

@@ -1,0 +1,39 @@
+{
+  "llm_provider": "openai_compatible",
+  "llm_model": "gpt-4.1-mini",
+  "llm_temperature": 0.2,
+  "grid_size": 9,
+  "required_words": 8,
+  "candidate_pool_size": 35,
+  "candidate_batch_size": 8,
+  "news_max_articles_per_topic": 18,
+  "news_min_articles": 12,
+  "news_timeout_seconds": 25,
+  "max_grid_search_nodes": 80000,
+  "grid_beam_width": 1000,
+  "training_dates": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "final_dates": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+  ],
+  "rss_feeds": [
+    {"url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml", "topic": "current_affairs"},
+    {"url": "https://feeds.bbci.co.uk/news/world/rss.xml", "topic": "current_affairs"},
+    {"url": "https://feeds.bbci.co.uk/sport/rss.xml", "topic": "sports"},
+    {"url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", "topic": "entertainment"},
+    {"url": "https://feeds.bbci.co.uk/news/business/rss.xml", "topic": "current_affairs"},
+    {"url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "topic": "current_affairs"}
+  ],
+  "llm_enabled_for_player": true,
+  "max_player_turns": 64,
+  "learning_rate": 0.06,
+  "policy_min": 0.2,
+  "policy_max": 1.5
+}
