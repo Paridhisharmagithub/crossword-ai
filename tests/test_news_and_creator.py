@@ -13,7 +13,7 @@ class FakeLLM:
         self.article_answers = article_answers
 
     def complete_json(self, system_prompt, user_prompt, max_tokens=1000):
-        if "Extract up to 4" in user_prompt:
+        if "Extract up to 6" in user_prompt:
             payload = json.loads(user_prompt.split("Articles:\n", 1)[1])
             items = []
             for article in payload:

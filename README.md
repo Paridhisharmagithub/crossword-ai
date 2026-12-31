@@ -224,3 +224,15 @@ Attach/include the repository link, three puzzle JSON files, improvement log, an
 - Headline/article extraction depends on publisher markup, robots rules, and network availability. The program rejects stories whose date cannot be verified instead of guessing.
 - The feedback controller is deliberately simple and interpretable. Five rounds provide a small learning sample; measured changes should be reported without claiming statistical certainty.
 - The current grid search is bounded. Some sets of eight words may not fit in 9x9; the creator should collect more candidates and retry rather than return an invalid grid.
+
+## Candidate-pipeline diagnostics
+
+If training stops because fewer than eight candidate answers are eligible, the current round folder now contains `candidate_diagnostics.json`. It reports separate counts for:
+
+- candidates returned by the LLM;
+- candidates that passed strict source/date/evidence checks;
+- candidates removed by the recognizability threshold;
+- duplicate answers removed;
+- exact reasons why source candidates were rejected.
+
+This distinction matters: the candidate selector applies both the recognizability policy and answer deduplication after source verification. The terminal error reports these stages separately. Do not relax publication-date or evidence checks to make the count reach eight; collect more distinct, date-verified articles or improve candidate extraction instead.
