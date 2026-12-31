@@ -42,11 +42,14 @@ class CandidateGenerator:
                 )
             response = self.llm.complete_json(
                 system,
-                "Extract up to 4 useful crossword answer candidates per article. "
+                "Extract up to 6 useful crossword answer candidates per article when the article supports them. "
+                "Prefer distinct, directly stated entities and concepts: people, teams, countries, cities, companies, "
+                "organizations, event names, awards, titles, and concrete news terms. Avoid generic filler words. "
+                "Do not invent candidates merely to reach the requested count. "
                 "For each return: source_id, answer, fact, evidence_quote, recognizability (0-1), "
                 "headline_supported (boolean). Do not return clues yet. "
                 f"The target puzzle date is {news_date}. Articles:\n{json.dumps(payload, ensure_ascii=False)}",
-                max_tokens=3500,
+                max_tokens=4500,
             )
             for item in response.get("candidates", []):
                 if not isinstance(item, dict):
