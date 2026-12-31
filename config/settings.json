@@ -5,7 +5,7 @@
   "grid_size": 9,
   "required_words": 8,
   "candidate_pool_size": 35,
-  "candidate_batch_size": 8,
+  "candidate_batch_size": 2,
   "news_max_articles_per_topic": 18,
   "news_min_articles": 12,
   "news_timeout_seconds": 25,
