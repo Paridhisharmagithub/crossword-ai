@@ -14,3 +14,30 @@ data/processed/candidates/*
 !data/processed/candidates/.gitkeep
 data/cache/*
 !data/cache/.gitkeep
+
+# Additional secrets
+.env.*
+!.env.example
+
+# Runtime LLM caches and usage
+outputs/cache/
+outputs/llm_usage.json
+outputs/training_history.json
+
+# News collection and scraped content
+outputs/news_check/
+
+# Intermediate training artifacts
+outputs/training/
+
+# Baseline experiment artifacts
+outputs/baseline/
+
+# Temporary patch documentation
+APPLY_GNEWS_PATCH.md
+GNEWS_ENV_ADDITIONS.txt
+
+# Python and test artifacts
+__pycache__/
+.pytest_cache/
+*.py[cod]
