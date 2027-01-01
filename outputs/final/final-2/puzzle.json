@@ -1,0 +1,220 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2027-01-01",
+  "grid": [
+    "###H#####",
+    "#TRAITORS",
+    "###V#A##T",
+    "##LAZIO#O",
+    "#L#N#P##V",
+    "CANADA##E",
+    "#N###N###",
+    "RAVENS###",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "HAVANA",
+      "clue": "City where the BBC reported following recent US strikes",
+      "topic": "other",
+      "source": {
+        "title": "'The toughest year for Cubans' - BBC reports from Havana",
+        "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "TRAITORS",
+      "clue": "BBC One reality series featuring a round table and contestants in the Scottish Highlands",
+      "topic": "sports",
+      "source": {
+        "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
+        "url": "https://www.bbc.co.uk/news/articles/cxlyyqglyr4jo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "TAIPANS",
+      "clue": "Cairns professional basketball squad",
+      "topic": "sports",
+      "source": {
+        "title": "Basketball coach faces lengthy ban after 'impending violence' threat",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cm7006wplwjyo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "STOVE",
+      "clue": "Title of Lana Del Rey's upcoming album releasing in April",
+      "topic": "entertainment",
+      "source": {
+        "title": "Lana Del Rey reveals release date for two new albums",
+        "url": "https://www.bbc.co.uk/news/articles/c86229g1n7deo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "LAZIO",
+      "clue": "Italian football club on course for its first league title since 2000",
+      "topic": "sports",
+      "source": {
+        "title": "The surprise contenders in Europe's top leagues",
+        "url": "https://www.bbc.co.uk/sport/football/articles/cw200zp08yl3o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "LANA",
+      "clue": "American vocalist who scheduled two new album releases for April",
+      "topic": "entertainment",
+      "source": {
+        "title": "Lana Del Rey reveals release date for two new albums",
+        "url": "https://www.bbc.co.uk/news/articles/c86229g1n7deo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "CANADA",
+      "clue": "Country targeted by Trump's increased auto tariffs",
+      "topic": "other",
+      "source": {
+        "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+        "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "RAVENS",
+      "clue": "Baltimore NFL team that lost an overtime game to the Bengals",
+      "topic": "sports",
+      "source": {
+        "title": "NFL: Cincinnati Bengals beat Baltimore Ravens in overtime to claim play-off spot",
+        "url": "https://www.bbc.co.uk/sport/american-football/articles/cqwyynl9z030o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "STOVE"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 1
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

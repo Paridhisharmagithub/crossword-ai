@@ -1,0 +1,112 @@
+{
+  "persona_results": {
+    "sports_fan": {
+      "words_solved": 2,
+      "target_hit": false,
+      "distance_from_target": 3,
+      "preferred_topic": "sports"
+    },
+    "entertainment_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "entertainment"
+    },
+    "current_affairs_fan": {
+      "words_solved": 5,
+      "target_hit": true,
+      "distance_from_target": 0,
+      "preferred_topic": "current_affairs"
+    }
+  },
+  "word_results": {
+    "1D": {
+      "answer": "ELONMUSK",
+      "topic": "current_affairs",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "2D": {
+      "answer": "AIRCANADA",
+      "topic": "current_affairs",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "3D": {
+      "answer": "SHAUNTAIT",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "4A": {
+      "answer": "ARSENAL",
+      "topic": "sports",
+      "solved_by": 2,
+      "solved_rate": 0.6666666666666666
+    },
+    "5A": {
+      "answer": "META",
+      "topic": "current_affairs",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "6A": {
+      "answer": "UNC",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "7A": {
+      "answer": "SAMALTMAN",
+      "topic": "current_affairs",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "8A": {
+      "answer": "CHABERT",
+      "topic": "entertainment",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    }
+  },
+  "topic_persona_results": {
+    "current_affairs": {
+      "sports_fan": {
+        "attempts": 4,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 2,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 4,
+        "solved": 3
+      }
+    },
+    "sports": {
+      "sports_fan": {
+        "attempts": 3,
+        "solved": 2
+      },
+      "entertainment_fan": {
+        "attempts": 2,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 3,
+        "solved": 2
+      }
+    },
+    "entertainment": {
+      "current_affairs_fan": {
+        "attempts": 1,
+        "solved": 0
+      }
+    }
+  },
+  "average_words_solved": 2.333,
+  "target_persona_count": 1,
+  "target_hit_rate": 0.333,
+  "mean_distance_from_target": 2.667
+}

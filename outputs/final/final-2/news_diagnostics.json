@@ -1,0 +1,206 @@
+{
+  "requested_date": "2027-01-01",
+  "minimum_required": 5,
+  "cache": {
+    "used": true,
+    "path": "D:\\Paridhi\\paridhi_desktop\\PARIDHI SHARMA\\crossword-ai\\data\\cache\\news\\2027-01-01.json",
+    "articles": 24
+  },
+  "counts": {
+    "after_deduplication": 24
+  },
+  "accepted_articles": [
+    {
+      "title": "The surprise contenders in Europe's top leagues",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw200zp08yl3o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+      "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Gurez avalanche: Kashmir villagers say it was days before help arrived",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Is this a weak ATP Tour era? What the data says as Alexander Zverev tries to match Carlos Alcaraz and Jannik Sinner",
+      "url": "https://www.bbc.co.uk/sport/tennis/articles/c6rmym3djmvpo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Lana Del Rey reveals release date for two new albums",
+      "url": "https://www.bbc.co.uk/news/articles/c86229g1n7deo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Kashmir avalanche: More than 40 dead and dozens missing after avalanche buries Gurez village",
+      "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Padel: Taking GB to a World Championships when barely anyone played",
+      "url": "https://www.bbc.co.uk/sport/tennis/articles/cm4ggd1pexdno?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "The Who to return with first album in nearly eight years in 2027",
+      "url": "https://www.bbc.co.uk/news/articles/cmqll2v049xvo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "RaÃºl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "January transfer window: The men's footballers who could be on the move",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Ian Charleson: Who was the man who inspired acclaimed new film Elsinore?",
+      "url": "https://www.bbc.co.uk/news/articles/cmrly355k56ko?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "NFL: Cincinnati Bengals beat Baltimore Ravens in overtime to claim play-off spot",
+      "url": "https://www.bbc.co.uk/sport/american-football/articles/cqwyynl9z030o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+      "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Basketball coach faces lengthy ban after 'impending violence' threat",
+      "url": "https://www.bbc.co.uk/sport/basketball/articles/cm7006wplwjyo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "In pictures: World rings in 2027 with new year celebrations",
+      "url": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
+      "url": "https://www.bbc.co.uk/news/articles/cxlyyqglyr4jo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+      "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Tornado hits Altadena in Los Angeles as storm upends New Year celebrations",
+      "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "'A flood of emotions' - One year on from deadly Crans-Montana ski resort fire",
+      "url": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "'The toughest year for Cubans' - BBC reports from Havana",
+      "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "As war drags on, what are Russians' hopes and fears for 2027?",
+      "url": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "New Year's Eve: Fireworks and bells tolling mark celebrations",
+      "url": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2027-01-01",
+      "topic": "other",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    }
+  ]
+}

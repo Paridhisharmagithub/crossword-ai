@@ -88,3 +88,16 @@ def test_training_resume_continues_failed_round_without_deleting_prior_rounds(mo
     completed_calls = len(runner_calls)
     pipeline.run(resume=True)
     assert len(runner_calls) == completed_calls
+
+    news_cache = root / "data" / "cache" / "news" / "keep.json"
+    llm_cache = root / "outputs" / "cache" / "llm" / "keep.json"
+    news_cache.parent.mkdir(parents=True)
+    llm_cache.parent.mkdir(parents=True)
+    news_cache.write_text("{}")
+    llm_cache.write_text("{}")
+    pipeline.run(reset=True)
+    assert news_cache.exists() and llm_cache.exists()
+    assert len(runner_calls) == completed_calls + 5
+    initial_policy = json.loads((root / "config" / "initial_policy.json").read_text())
+    restarted_before = json.loads((root / "outputs" / "training" / "round_01" / "policy_before.json").read_text())
+    assert restarted_before == initial_policy

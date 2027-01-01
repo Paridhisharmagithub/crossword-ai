@@ -1,0 +1,96 @@
+{
+  "requested_date": "2027-01-02",
+  "minimum_required": 5,
+  "target_articles": 24,
+  "cache": {
+    "used": false,
+    "enabled": true
+  },
+  "gnews": {
+    "provider": "gnews",
+    "requested_date": "2027-01-02",
+    "enabled": true,
+    "date_window_ist": {
+      "from": "2027-01-02T00:00:00+05:30",
+      "to": "2027-01-02T23:59:59+05:30"
+    },
+    "free_plan": true,
+    "freshness_window_complete": false,
+    "error": "GNews Free has a 12-hour freshness delay. The requested full news day is not yet fully available; the API can return data only through approximately 2027-01-01T11:15+05:30 IST. Retry after the full requested date is at least 12 hours old.",
+    "queries": [],
+    "accepted_date_verified_articles": 0
+  },
+  "rss": {
+    "provider": "rss",
+    "requested_date": "2027-01-02",
+    "feeds": [
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+        "topic": "current_affairs",
+        "entries": 28,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "topic": "current_affairs",
+        "entries": 41,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "topic": "sports",
+        "entries": 62,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "topic": "entertainment",
+        "entries": 25,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "topic": "current_affairs",
+        "entries": 51,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "topic": "current_affairs",
+        "entries": 21,
+        "matching_date_entries": 0,
+        "error": null
+      }
+    ],
+    "matching_date_entries": 0,
+    "accepted_date_verified_articles": 0,
+    "rejections": {}
+  },
+  "gdelt": {
+    "provider": "gdelt",
+    "enabled": false,
+    "note": "Disabled by default; GNews is primary and RSS is supplementary."
+  },
+  "counts": {
+    "gnews_accepted": 0,
+    "rss_accepted": 0,
+    "gdelt_accepted": 0,
+    "combined_before_deduplication": 0,
+    "after_deduplication_before_cap": 0,
+    "after_balanced_cap": 0
+  },
+  "accepted_by_topic": {},
+  "missing_topics": [
+    "sports",
+    "entertainment",
+    "current_affairs",
+    "other"
+  ],
+  "full_text_available_by_topic": {},
+  "accepted_articles": []
+}

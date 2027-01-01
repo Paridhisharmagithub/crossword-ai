@@ -52,6 +52,7 @@ class Settings:
         raw["llm_model"] = os.getenv("OPENAI_MODEL", raw.get("llm_model", "gpt-4.1-mini"))
         raw["llm_temperature"] = float(os.getenv("LLM_TEMPERATURE", raw.get("llm_temperature", 0.2)))
         raw["llm_daily_request_budget"] = int(os.getenv("LLM_DAILY_REQUEST_BUDGET", raw.get("llm_daily_request_budget", 400)))
+        raw["llm_min_request_interval_seconds"] = float(os.getenv("LLM_MIN_REQUEST_INTERVAL_SECONDS", raw.get("llm_min_request_interval_seconds", 0.0)))
         raw["player_model"] = os.getenv("PLAYER_MODEL", os.getenv("OPENAI_MODEL", raw.get("llm_model", "gemini-3.5-flash-lite")))
 
         # News collection. Keep GDELT optional: the user's observed GDELT 429s

@@ -42,11 +42,13 @@ def parse_duration(value: str | None) -> float | None:
 
 
 class _SharedLimiter:
-    def __init__(self, budget: int):
+    def __init__(self, budget: int, request_interval: float = 0.0):
         self.lock = threading.RLock()  # held across provider request: serialize aggregate budget use
         self.budget = budget
         self.entries: deque[tuple[float, int]] = deque()
         self.blocked_until = 0.0
+        self.request_interval = max(0.0, request_interval)
+        self.last_request_at: float | None = None
 
     def acquire(self, amount: int) -> None:
         if amount > self.budget:
@@ -63,8 +65,11 @@ class _SharedLimiter:
                 self.entries.popleft()
             used = sum(item[1] for item in self.entries)
             wait = max(0.0, self.blocked_until - now)
+            if self.last_request_at is not None:
+                wait = max(wait, self.request_interval - (now - self.last_request_at))
             if used + amount <= self.budget and wait <= 0:
                 self.entries.append((now, amount))
+                self.last_request_at = now
                 return
             if used + amount > self.budget and self.entries:
                 wait = max(wait, 60 - (now - self.entries[0][0]) + .15)
@@ -147,18 +152,20 @@ class OpenAICompatibleClient:
 
     def __init__(self, model: str = "gpt-4.1-mini", temperature: float = 0.2, timeout: int = 90,
                  token_budget_per_minute: int | None = None, safety_margin: float | None = None,
-                 daily_request_budget: int | None = None):
+                 daily_request_budget: int | None = None, min_request_interval_seconds: float | None = None):
         self.api_key = os.getenv("OPENAI_API_KEY", "").strip()
         self.base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
         self.model, self.temperature, self.timeout = model, temperature, timeout
         self.tpm_limit = int(token_budget_per_minute if token_budget_per_minute is not None else os.getenv("LLM_TOKEN_BUDGET_PER_MINUTE", "1000000"))
         self.safety_margin = float(safety_margin if safety_margin is not None else os.getenv("LLM_TOKEN_BUDGET_SAFETY_MARGIN", ".10"))
         self.daily_request_budget = int(daily_request_budget if daily_request_budget is not None else os.getenv("LLM_DAILY_REQUEST_BUDGET", "400"))
+        self.min_request_interval_seconds = float(min_request_interval_seconds if min_request_interval_seconds is not None else os.getenv("LLM_MIN_REQUEST_INTERVAL_SECONDS", "0"))
         self.budget = max(1, int(self.tpm_limit * (1 - self.safety_margin)))
         key = (self.base_url, self.model)
         with _STATES_LOCK:
-            self.limiter = _STATES.setdefault(key, {"limiter": _SharedLimiter(self.budget)})["limiter"]
+            self.limiter = _STATES.setdefault(key, {"limiter": _SharedLimiter(self.budget, self.min_request_interval_seconds)})["limiter"]
             self.limiter.budget = min(self.limiter.budget, self.budget)
+            self.limiter.request_interval = max(self.limiter.request_interval, self.min_request_interval_seconds)
         self.cache_dir = Path(os.getenv("LLM_CACHE_DIR", "outputs/cache/llm"))
         if not self.api_key:
             raise LLMConfigurationError("OPENAI_API_KEY is not set. Use the offline demo and tests, or configure .env.")
@@ -253,7 +260,9 @@ class OpenAICompatibleClient:
                     rate_retries += 1
                     body = response.text[:1500].lower()
                     remaining_req = quota.get("x-ratelimit-remaining-requests")
-                    daily = any(term in body for term in ("daily", "per day", "quota exceeded", "requests per day", "tokens per day"))
+                    minute_limited = any(term in body for term in ("per minute", "requests per minute", "tokens per minute"))
+                    daily = any(term in body for term in ("daily", "per day", "requests per day", "tokens per day"))
+                    daily = daily or ("quota exceeded" in body and not minute_limited)
                     request_reset = parse_duration(quota.get("x-ratelimit-reset-requests"))
                     token_reset = parse_duration(quota.get("x-ratelimit-reset-tokens"))
                     retry_reset = parse_duration(response_headers.get("retry-after"))

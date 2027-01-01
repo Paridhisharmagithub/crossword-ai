@@ -21,6 +21,20 @@ def test_parse_provider_reset_duration():
     assert parse_duration("2m59.56s") == pytest.approx(179.56)
 
 
+def test_shared_limiter_paces_provider_request_rate(monkeypatch):
+    now = [0.0]
+    waits = []
+    monkeypatch.setattr(llm_module.time, "monotonic", lambda: now[0])
+    def sleep(delay):
+        waits.append(delay)
+        now[0] += delay
+    monkeypatch.setattr(llm_module.time, "sleep", sleep)
+    limiter = llm_module._SharedLimiter(1000, request_interval=4.3)
+    limiter.acquire(1)
+    limiter.acquire(1)
+    assert waits == [pytest.approx(4.3)]
+
+
 def test_oversized_request_fails_preflight(monkeypatch, tmp_path):
     client = _client(monkeypatch, tmp_path)
     monkeypatch.setattr(client, "budget", 500)

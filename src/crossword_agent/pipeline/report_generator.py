@@ -34,7 +34,6 @@ def generate_design_report(root: Path) -> Path:
         "- **LLM:** extracts candidate answers, writes clues, checks clue semantics, and prepares one structured play plan per persona and puzzle. Each plan contains up to three ranked hypotheses per clue with quotes from accessible news; Python rejects unsupported quotes and executes the turns.",
         "- **Player isolation:** all personas see all headlines; only each persona's permitted category receives full extracted article text. Each puzzle creates fresh plans, and persona prompts, model, generation settings and miss limits are never learned or changed.",
         "- **Candidate selection:** strict source/date checks remain deterministic. A letter-intersection compatibility graph ranks connected eight-answer subsets while scoring topic and article diversity.",
-        "- **Backtracking/beam search:** used for exact 9×9 placement, perpendicular intersections, connected entries, and avoiding accidental extra words.",
         "- **Backtracking/beam search:** tries every legal anchor, the complete candidate pool, and graph-ranked subsets; it orders constrained crossings first and validates the exact grid independently.",
         "- **Deterministic evaluator:** calculates unique solved words and consecutive misses without asking an LLM to score itself.",
         "- **Bounded feedback controller:** changes category weights, clue directness, answer familiarity, headline support preference, and crossing preference from player outcomes. Persona prompts and miss limits remain fixed.",

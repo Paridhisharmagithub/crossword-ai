@@ -46,6 +46,7 @@ class PuzzleRunner:
                 model=settings.get("player_model", llm.model),
                 temperature=float(settings.get("player_temperature", 0.0)),
                 daily_request_budget=int(settings.get("llm_daily_request_budget", 400)),
+                min_request_interval_seconds=float(settings.get("llm_min_request_interval_seconds", 0.0)),
             )
             player = PlayerAgent(player_llm, max_completion_tokens=int(settings.get("player_max_completion_tokens", 2200)))
         elif player_mode == "rule_based":

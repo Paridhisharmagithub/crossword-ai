@@ -1,0 +1,537 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 6,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "SHAUNTAIT",
+          "confidence": 0.85,
+          "evidence_type": "full_article",
+          "evidence_title": "Alex Ross to Join Pakistan Men's Team as Fielding Coach",
+          "evidence_quote": "Earlier, his compatriot Shaun Tait joined Pakistan under a similar arrangement",
+          "pattern": ".........",
+          "correct": true
+        },
+        {
+          "word_id": "4A",
+          "guess": "ARSENAL",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
+          "evidence_quote": "There's probably no surprise as 2025-26 champions and 2026-27 leaders Arsenal finish top of the 2026 Premier League table",
+          "pattern": ".....A.",
+          "correct": true
+        },
+        {
+          "word_id": "5A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "....",
+          "correct": false
+        },
+        {
+          "word_id": "6A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".N.",
+          "correct": false
+        },
+        {
+          "word_id": "7A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......A.",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 2,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "ELONMUSK",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2D",
+            "answer": "AIRCANADA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5A",
+            "answer": "META",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "UNC",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "SAMALTMAN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "SUNDARPIC",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "LACEYCHABERT",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "SHAUNTAIT",
+                "confidence": 0.85,
+                "evidence_type": "full_article",
+                "evidence_title": "Alex Ross to Join Pakistan Men's Team as Fielding Coach",
+                "evidence_quote": "Earlier, his compatriot Shaun Tait joined Pakistan under a similar arrangement"
+              }
+            ]
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "ARSENAL",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
+                "evidence_quote": "There's probably no surprise as 2025-26 champions and 2026-27 leaders Arsenal finish top of the 2026 Premier League table"
+              }
+            ]
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 6,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "4A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "ELONMUSK",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2D",
+            "answer": "AIRCANADA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "ALEXROSS",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "4A",
+            "answer": "ARSENAL",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5A",
+            "answer": "META",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "UNC",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "SUNDARPTC",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "SAMALTMAN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "ELONMUSK",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "8A",
+            "answer": "CHABERT",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 6,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "ELONMUSK",
+          "confidence": 0.7,
+          "evidence_type": "full_article",
+          "evidence_title": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted",
+          "evidence_quote": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted",
+          "pattern": "........",
+          "correct": true
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "4A",
+          "guess": "ARSENAL",
+          "confidence": 0.9,
+          "evidence_type": "headline",
+          "evidence_title": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
+          "evidence_quote": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
+          "pattern": ".......",
+          "correct": true
+        },
+        {
+          "word_id": "5A",
+          "guess": "META",
+          "confidence": 0.85,
+          "evidence_type": "full_article",
+          "evidence_title": "Meta AI chief apologizes after saying humans are ‘so stupid’",
+          "evidence_quote": "Meta AI chief apologizes after saying humans are ‘so stupid’",
+          "pattern": "M...",
+          "correct": true
+        },
+        {
+          "word_id": "6A",
+          "guess": "UNC",
+          "confidence": 0.85,
+          "evidence_type": "headline",
+          "evidence_title": "UNC men’s basketball walk-on gets surprise gift, hand-delivered by Coach Malone",
+          "evidence_quote": "UNC men’s basketball walk-on gets surprise gift, hand-delivered by Coach Malone",
+          "pattern": "...",
+          "correct": true
+        },
+        {
+          "word_id": "7A",
+          "guess": "SAMALTMAN",
+          "confidence": 0.7,
+          "evidence_type": "full_article",
+          "evidence_title": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted",
+          "evidence_quote": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted",
+          "pattern": "S........",
+          "correct": true
+        },
+        {
+          "word_id": "8A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 5,
+        "rejected_items": [
+          {
+            "word_id": "2D",
+            "answer": "AIRCANADA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "ALEXROSS",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "7A",
+            "answer": "SUNDARPICHAI",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "8A",
+            "answer": "LACEYCHABERT",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "ELONMUSK",
+                "confidence": 0.7,
+                "evidence_type": "full_article",
+                "evidence_title": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted",
+                "evidence_quote": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted"
+              }
+            ]
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "ARSENAL",
+                "confidence": 0.9,
+                "evidence_type": "headline",
+                "evidence_title": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
+                "evidence_quote": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look"
+              }
+            ]
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "META",
+                "confidence": 0.85,
+                "evidence_type": "full_article",
+                "evidence_title": "Meta AI chief apologizes after saying humans are ‘so stupid’",
+                "evidence_quote": "Meta AI chief apologizes after saying humans are ‘so stupid’"
+              }
+            ]
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "UNC",
+                "confidence": 0.85,
+                "evidence_type": "headline",
+                "evidence_title": "UNC men’s basketball walk-on gets surprise gift, hand-delivered by Coach Malone",
+                "evidence_quote": "UNC men’s basketball walk-on gets surprise gift, hand-delivered by Coach Malone"
+              }
+            ]
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "SAMALTMAN",
+                "confidence": 0.7,
+                "evidence_type": "full_article",
+                "evidence_title": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted",
+                "evidence_quote": "AI in 2027: What Elon Musk, Sam Altman, Sundar Pichai and other tech leaders have predicted"
+              }
+            ]
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 8
+    }
+  ],
+  "protocol_errors": []
+}

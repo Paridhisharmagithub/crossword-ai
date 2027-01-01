@@ -1,0 +1,116 @@
+{
+  "persona_results": {
+    "sports_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "sports"
+    },
+    "entertainment_fan": {
+      "words_solved": 1,
+      "target_hit": false,
+      "distance_from_target": 4,
+      "preferred_topic": "entertainment"
+    },
+    "current_affairs_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "current_affairs"
+    }
+  },
+  "word_results": {
+    "1D": {
+      "answer": "HAVANA",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "2A": {
+      "answer": "TRAITORS",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "3D": {
+      "answer": "TAIPANS",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "4D": {
+      "answer": "STOVE",
+      "topic": "entertainment",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "5A": {
+      "answer": "LAZIO",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "6D": {
+      "answer": "LANA",
+      "topic": "entertainment",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "7A": {
+      "answer": "CANADA",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "8A": {
+      "answer": "RAVENS",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    }
+  },
+  "topic_persona_results": {
+    "other": {
+      "sports_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 2,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 2,
+        "solved": 0
+      }
+    },
+    "sports": {
+      "sports_fan": {
+        "attempts": 2,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 4,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 3,
+        "solved": 0
+      }
+    },
+    "entertainment": {
+      "entertainment_fan": {
+        "attempts": 2,
+        "solved": 1
+      },
+      "current_affairs_fan": {
+        "attempts": 1,
+        "solved": 0
+      }
+    }
+  },
+  "average_words_solved": 0.333,
+  "target_persona_count": 0,
+  "target_hit_rate": 0.0,
+  "mean_distance_from_target": 4.667
+}

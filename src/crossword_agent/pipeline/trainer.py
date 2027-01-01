@@ -147,6 +147,7 @@ class TrainingPipeline:
                     model=self.settings.get("llm_model"),
                     temperature=float(self.settings.get("llm_temperature", .2)),
                     daily_request_budget=int(self.settings.get("llm_daily_request_budget", 400)),
+                    min_request_interval_seconds=float(self.settings.get("llm_min_request_interval_seconds", 0.0)),
                 )
                 runner = PuzzleRunner(self.settings, llm)
                 puzzle, source_stats, _ = runner.generate_and_play(f"{news_date}", f"training-{index}", policy, round_dir)

@@ -1,0 +1,403 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 7,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "2A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "HAVANA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2A",
+            "answer": "TRAITORS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "TAIPANS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "HONEY",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5A",
+            "answer": "LAZIO",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6D",
+            "answer": "LANA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "CANADA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "RAVENS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "2A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "STOVE",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Lana Del Rey reveals release date for two new albums",
+          "evidence_quote": "The star had already teased fans with a few details of her upcoming album Stove but has now revealed the title of its companion album, You've Got A Friend, on her website, confirming they will both be released on 16 April.",
+          "pattern": ".....",
+          "correct": true
+        },
+        {
+          "word_id": "5A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "6D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "....",
+          "correct": false
+        },
+        {
+          "word_id": "7A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "8A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 1,
+        "rejected_items": [],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "STOVE",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Lana Del Rey reveals release date for two new albums",
+                "evidence_quote": "The star had already teased fans with a few details of her upcoming album Stove but has now revealed the title of its companion album, You've Got A Friend, on her website, confirming they will both be released on 16 April."
+              }
+            ]
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 0,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "2A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "7A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "8A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 4,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "HAVANA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2A",
+            "answer": "TRAITORS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "CANADA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "RAVENS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 6
+    }
+  ],
+  "protocol_errors": []
+}
