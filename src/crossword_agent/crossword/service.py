@@ -5,12 +5,18 @@ from .backtracking import CrosswordBuilder, placements_to_records
 
 
 class CrosswordService:
-    def __init__(self, size: int = 9, required_words: int = 8, beam_width: int = 1000, max_nodes: int = 80000):
-        self.builder = CrosswordBuilder(size, required_words, beam_width, max_nodes)
+    def __init__(self, size: int = 9, required_words: int = 8, beam_width: int = 2500, max_nodes: int = 240000, subset_limit: int = 24):
+        self.builder = CrosswordBuilder(size, required_words, beam_width, max_nodes, subset_limit=subset_limit)
+        self.last_diagnostics: dict = {}
 
     def construct(self, candidates: list[WordCandidate], policy: CreatorPolicy):
         # The policy influences the search's preference for intersections, not the hard rules.
         self.builder.crossing_preference = policy.crossing_preference
-        grid, placements, selected = self.builder.build(candidates)
+        try:
+            grid, placements, selected = self.builder.build(candidates)
+        except Exception:
+            self.last_diagnostics = self.builder.last_diagnostics
+            raise
+        self.last_diagnostics = self.builder.last_diagnostics
         records = placements_to_records(grid, selected)
         return grid, records, selected

@@ -10,7 +10,7 @@ from crossword_agent.llm import LLMRequestError, OpenAICompatibleClient, parse_d
 
 def _client(monkeypatch, tmp_path, model="shared-test-model"):
     monkeypatch.setenv("OPENAI_API_KEY", "test")
-    monkeypatch.setenv("OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
     monkeypatch.setenv("LLM_CACHE_DIR", str(tmp_path / "cache"))
     monkeypatch.setenv("LLM_USAGE_PATH", str(tmp_path / "usage.json"))
     return OpenAICompatibleClient(model=model)
@@ -98,7 +98,7 @@ def test_tpm_429_waits_for_provider_reset_and_retries_same_request(monkeypatch, 
     assert waits and waits[0] >= (3 if "Retry-After" in headers else 34.215)
 
 
-def test_puzzle_runner_defaults_to_rule_player_without_constructing_player_llm(monkeypatch):
+def test_rule_based_player_is_explicit_for_offline_runner(monkeypatch):
     from crossword_agent.config import Settings
     from crossword_agent.pipeline.puzzle_runner import PuzzleRunner
     from crossword_agent.players.player_agent import RuleBasedPlayer
@@ -106,7 +106,7 @@ def test_puzzle_runner_defaults_to_rule_player_without_constructing_player_llm(m
     class CreatorLLM:
         model = "offline"
 
-    settings = Settings(raw={"llm_enabled_for_player": False})
+    settings = Settings(raw={"player_mode": "rule_based"})
     runner = PuzzleRunner(settings, CreatorLLM())
     assert isinstance(runner.game.player, RuleBasedPlayer)
 

@@ -1,0 +1,96 @@
+{
+  "persona_results": {
+    "sports_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "sports"
+    },
+    "entertainment_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "entertainment"
+    },
+    "current_affairs_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "current_affairs"
+    }
+  },
+  "word_results": {
+    "1A": {
+      "answer": "PUNE",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "1D": {
+      "answer": "PARIS",
+      "topic": "current_affairs",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "2D": {
+      "answer": "PORTLAND",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "3D": {
+      "answer": "ONEPLUS",
+      "topic": "entertainment",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "4A": {
+      "answer": "MERCK",
+      "topic": "current_affairs",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "4D": {
+      "answer": "MODERNA",
+      "topic": "current_affairs",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "5A": {
+      "answer": "SWIFT",
+      "topic": "entertainment",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "6A": {
+      "answer": "VIKINGS",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    }
+  },
+  "topic_persona_results": {
+    "sports": {
+      "sports_fan": {
+        "attempts": 3,
+        "solved": 0
+      }
+    },
+    "entertainment": {
+      "entertainment_fan": {
+        "attempts": 4,
+        "solved": 0
+      }
+    },
+    "current_affairs": {
+      "current_affairs_fan": {
+        "attempts": 6,
+        "solved": 0
+      }
+    }
+  },
+  "average_words_solved": 0.0,
+  "target_persona_count": 0,
+  "target_hit_rate": 0.0,
+  "mean_distance_from_target": 5.0
+}

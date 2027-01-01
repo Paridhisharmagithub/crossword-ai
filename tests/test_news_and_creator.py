@@ -6,6 +6,7 @@ from crossword_agent.creator.service import CreatorService
 from crossword_agent.models.schemas import CreatorPolicy, NewsArticle
 from crossword_agent.news.gdelt import GDELTProvider
 from crossword_agent.news.normalizer import parse_publication_date
+from crossword_agent.news.normalizer import infer_topic
 
 
 class FakeLLM:
@@ -45,6 +46,12 @@ def test_date_conversion_uses_india_timezone():
     assert parse_publication_date("2026-12-31T20:00:00Z") == "2027-01-01"
     assert parse_publication_date("2026-12-31") == "2026-12-31"
     assert parse_publication_date("Wed, 31 Dec 2026 18:00:00 GMT") == "2026-12-31"
+
+
+def test_classifier_covers_consumer_devices_and_north_american_sports():
+    assert infer_topic("OnePlus unveils new earbuds", "The company announced its latest device.") == "current_affairs"
+    assert infer_topic("Cardinals quarterback out after NFL game", "The team said...") == "sports"
+    assert infer_topic("Film director announces streaming series", "A new TV series premieres next month.") == "entertainment"
 
 
 def test_gdelt_date_bounds_are_india_local_day():

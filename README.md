@@ -11,7 +11,7 @@ A Python implementation of the dubdub AI Engineer assignment: a news-grounded cr
 3. Uses an LLM to extract answer candidates, write clues, and provide verbatim evidence excerpts.
 4. Deterministically rejects unsupported answers, invalid dates, unsupported topics, malformed answers, and clues that contain their answer.
 5. Uses a Python backtracking/beam-search crossword builder to fit exactly eight connected entries into a 9x9 grid.
-6. Runs the same puzzle through three fixed rule-based player personas by default. They see every headline, but each sees full text only for its permitted topic. Optional LLM players require explicit opt-in in settings; the player receives a masked board and never receives the answer key.
+6. Runs the same puzzle through three fixed Gemini-planned player personas. Each gets every headline and full extracted article text only for its permitted topic. A single planning call per persona produces ranked, evidence-quoted guesses; the player receives no answer key.
 7. Scores guesses in Python, including consecutive-miss limits and crossing-letter reveals.
 8. Updates the creator's persistent policy after each training round. The player personas and prompts remain fixed.
 9. Writes the five-round improvement log and three final JSON puzzles in the assignment's format.
@@ -54,11 +54,11 @@ The LLM is used for language understanding and solving. Python enforces the stru
 ## Requirements
 
 - Python 3.12 recommended (3.12–3.13 supported)
-- An OpenAI-compatible Chat Completions API key for live creator agents (Groq works with the configured compatible endpoint; default player simulation makes no LLM calls)
+- A Gemini API key used through Gemini's OpenAI-compatible Chat Completions endpoint
 - A GNews API key for date-filtered historical news discovery
 - Internet access for GNews, RSS feeds, publisher-page extraction, and the LLM API
 
-The code uses `requests` directly for the LLM endpoint. By default it uses `https://api.openai.com/v1` and model `gpt-4.1-mini`. `trafilatura` provides cleaner article extraction when installed; a basic Python standard-library fallback is included for testing and sites where that package is unavailable.
+The code uses `requests` with Gemini's OpenAI-compatible endpoint. `OPENAI_API_KEY`, `OPENAI_BASE_URL` and `OPENAI_MODEL` remain the established environment variable names. `trafilatura` provides cleaner article extraction when installed; a standard-library fallback is included for testing and sites where that package is unavailable.
 
 ## Setup (Windows PowerShell)
 
@@ -74,10 +74,11 @@ Copy-Item .env.example .env
 Open `.env` and configure both the LLM provider and GNews:
 
 ```text
-# Example: Groq for the LLM
-OPENAI_API_KEY=gsk_your_groq_key
-OPENAI_BASE_URL=https://api.groq.com/openai/v1
-OPENAI_MODEL=openai/gpt-oss-120b
+# Gemini through its OpenAI-compatible interface
+OPENAI_API_KEY=your_gemini_api_key
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+OPENAI_MODEL=gemini-3.5-flash-lite
+PLAYER_MODE=llm_plan
 
 # GNews for historical news discovery
 GNEWS_API_KEY=your_gnews_api_key
@@ -88,9 +89,9 @@ GNEWS_MAX_ARTICLES_PER_REQUEST=10
 GNEWS_PAGES_PER_TOPIC=2
 GNEWS_REQUIRE_FULL_TEXT=true
 
-NEWS_MIN_ARTICLES=5
-NEWS_TARGET_ARTICLES=12
-NEWS_MAX_TOTAL_ARTICLES=16
+NEWS_MIN_ARTICLES=12
+NEWS_TARGET_ARTICLES=24
+NEWS_MAX_TOTAL_ARTICLES=24
 NEWS_CACHE_ENABLED=true
 GDELT_ENABLED=false
 LLM_TPM_LIMIT=8000
@@ -175,7 +176,7 @@ To deliberately discard training rounds and restart from the initial policy:
 python -m crossword_agent.main train --reset
 ```
 
-The shared LLM client serializes requests per model, reserves prompt plus completion tokens against a conservative sliding-minute budget, and retries temporary rate limits after the provider reset. Player simulation makes zero Groq requests by default.
+The player makes one plan call for each persona per puzzle (three total). Full article text is retained in each allowed player view; news corpus size is capped by configuration. The planner's quotes are checked against that view before Python executes any guess.
 
 ### 4. Generate the three final puzzles
 

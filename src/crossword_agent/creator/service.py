@@ -9,10 +9,10 @@ from .evidence_verifier import EvidenceVerifier
 
 
 class CreatorService:
-    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, candidate_pool_size: int = 12, article_text_chars: int = 1000, candidate_max_tokens: int = 700):
+    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, candidate_pool_size: int = 30, article_text_chars: int = 1400, candidate_max_tokens: int = 1400, clue_batch_size: int = 4, verification_batch_size: int = 4):
         self.generator = CandidateGenerator(llm, batch_size=batch_size, article_text_chars=article_text_chars, max_tokens=candidate_max_tokens)
-        self.clue_generator = ClueGenerator(llm)
-        self.verifier = EvidenceVerifier(llm)
+        self.clue_generator = ClueGenerator(llm, batch_size=clue_batch_size)
+        self.verifier = EvidenceVerifier(llm, batch_size=verification_batch_size)
         self.selector = CandidateSelector()
         self.candidate_pool_size = candidate_pool_size
         self.last_diagnostics: dict = {}
@@ -54,7 +54,8 @@ class CreatorService:
                 "Do not weaken publication-date or evidence checks; collect more distinct, date-verified articles."
             )
         # Generate and semantically review clues only for the best candidate pool, keeping API use bounded.
-        pool = ranked[: self.candidate_pool_size]
+        pool = self.selector.crossword_pool(ranked, self.candidate_pool_size)
+        self.last_diagnostics["selection"] = self.selector.last_report
         try:
             self.clue_generator.generate(pool, article_map, policy.to_dict())
             clue_verified = self.verifier.verify_clues(pool, article_map)

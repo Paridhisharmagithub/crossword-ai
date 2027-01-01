@@ -16,9 +16,10 @@ class ClueGenerator:
     into empty clues.
     """
 
-    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4):
+    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, max_tokens_per_clue: int = 220):
         self.llm = llm
         self.batch_size = max(1, batch_size)
+        self.max_tokens_per_clue = max(100, max_tokens_per_clue)
         self.last_report: dict = {}
 
     @staticmethod
@@ -75,7 +76,7 @@ class ClueGenerator:
             'Required output example: {"clues":[{"candidate_id":"cand_1","clue":"A fair news-based clue"}]}. '
             f"Candidates:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}"
         )
-        response = self.llm.complete_json(system, user, max_tokens=max(450, 160 * len(batch)))
+        response = self.llm.complete_json(system, user, max_tokens=max(450, self.max_tokens_per_clue * len(batch)))
         return self._extract_clues(response)
 
     def generate(

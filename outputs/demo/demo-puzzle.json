@@ -135,16 +135,60 @@
           "guess": "FIRST"
         },
         {
-          "word": "5D",
-          "guess": "FIRST"
+          "word": "2D",
+          "guess": "WICKET"
+        },
+        {
+          "word": "1D",
+          "guess": "VIEWING"
         },
         {
           "word": "5D",
-          "guess": "FIRST"
+          "guess": "SEALS"
+        },
+        {
+          "word": "5D",
+          "guess": "MEDAL"
+        },
+        {
+          "word": "1D",
+          "guess": "TEENAGE"
+        },
+        {
+          "word": "4D",
+          "guess": "SCHOOL"
+        },
+        {
+          "word": "1D",
+          "guess": "TRAILER"
+        },
+        {
+          "word": "3A",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "7A",
+          "guess": "ACTOR"
+        },
+        {
+          "word": "6D",
+          "guess": "MERGER"
+        },
+        {
+          "word": "8A",
+          "guess": "MERGER"
+        },
+        {
+          "word": "8A",
+          "guess": "SINGER"
+        },
+        {
+          "word": "4D",
+          "guess": ""
         }
       ],
-      "gave_up": true,
-      "words_solved": 0
+      "gave_up": false,
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
@@ -155,19 +199,31 @@
         },
         {
           "word": "1D",
-          "guess": "VIEWING"
+          "guess": "PREVIEW"
         },
         {
           "word": "1D",
-          "guess": "VIEWING"
+          "guess": "TRAILER"
         },
         {
-          "word": "1D",
-          "guess": "VIEWING"
+          "word": "7A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "2D",
+          "guess": "BREAKS"
+        },
+        {
+          "word": "2D",
+          "guess": "RECORD"
+        },
+        {
+          "word": "2D",
+          "guess": "SINGER"
         }
       ],
       "gave_up": true,
-      "words_solved": 0
+      "words_solved": 1
     },
     {
       "persona": "current_affairs_fan",
@@ -178,23 +234,23 @@
         },
         {
           "word": "4D",
-          "guess": "SCHOOL"
+          "guess": "ANNUAL"
         },
         {
           "word": "4D",
-          "guess": "SCHOOL"
+          "guess": "RAISED"
         },
         {
-          "word": "4D",
-          "guess": "SCHOOL"
+          "word": "1D",
+          "guess": "VIEWING"
         },
         {
-          "word": "4D",
-          "guess": "SCHOOL"
+          "word": "2D",
+          "guess": "BUDGET"
         },
         {
-          "word": "4D",
-          "guess": "SCHOOL"
+          "word": "2D",
+          "guess": "RAISES"
         }
       ],
       "gave_up": true,

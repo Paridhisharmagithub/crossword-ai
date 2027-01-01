@@ -11,6 +11,8 @@ from ..news.provider import NewsService, NewsUnavailableError
 from ..players.game_engine import GameEngine
 from ..players.persona import load_personas
 from ..players.player_agent import PlayerAgent
+from ..players.player_agent import RuleBasedPlayer
+from ..players.validation import PlayerProtocolError, validate_play_results
 from ..storage.json_store import save_articles, save_candidates, save_puzzle
 from ..utils import write_json
 
@@ -23,24 +25,39 @@ class PuzzleRunner:
         self.creator = CreatorService(
             llm,
             batch_size=int(settings.get("candidate_batch_size", 4)),
-            candidate_pool_size=int(settings.get("candidate_pool_size", 12)),
-            article_text_chars=int(settings.get("candidate_article_text_chars", 1000)),
-            candidate_max_tokens=int(settings.get("candidate_max_completion_tokens", 700)),
+            candidate_pool_size=int(settings.get("candidate_pool_size", 30)),
+            article_text_chars=int(settings.get("candidate_article_text_chars", 1400)),
+            candidate_max_tokens=int(settings.get("candidate_max_completion_tokens", 1400)),
+            clue_batch_size=int(settings.get("clue_batch_size", 4)),
+            verification_batch_size=int(settings.get("verification_batch_size", 4)),
         )
         self.crossword = CrosswordService(
             size=int(settings.get("grid_size", 9)),
             required_words=int(settings.get("required_words", 8)),
-            beam_width=int(settings.get("grid_beam_width", 1000)),
-            max_nodes=int(settings.get("max_grid_search_nodes", 80000)),
+            beam_width=int(settings.get("grid_beam_width", 2500)),
+            max_nodes=int(settings.get("max_grid_search_nodes", 240000)),
+            subset_limit=int(settings.get("grid_candidate_subsets", 24)),
         )
-        if use_llm_players is None:
-            use_llm_players = bool(settings.get("llm_enabled_for_player", False))
-        player_llm = OpenAICompatibleClient(model=llm.model, temperature=0.0) if use_llm_players else None
-        player = PlayerAgent(player_llm) if player_llm is not None else None
-        if player is None:
-            from ..players.player_agent import RuleBasedPlayer
+        player_mode = settings.get("player_mode", "llm_plan")
+        if use_llm_players is not None:
+            player_mode = "llm_plan" if use_llm_players else "rule_based"
+        if player_mode == "llm_plan":
+            player_llm = OpenAICompatibleClient(
+                model=settings.get("player_model", llm.model),
+                temperature=float(settings.get("player_temperature", 0.0)),
+                daily_request_budget=int(settings.get("llm_daily_request_budget", 400)),
+            )
+            player = PlayerAgent(player_llm, max_completion_tokens=int(settings.get("player_max_completion_tokens", 2200)))
+        elif player_mode == "rule_based":
             player = RuleBasedPlayer()
-        self.game = GameEngine(player, max_turns=int(settings.get("max_player_turns", 64)))
+        else:
+            raise ValueError(f"Unsupported player_mode: {player_mode!r}; use 'llm_plan' or 'rule_based'.")
+        self.player_mode = player_mode
+        self.game = GameEngine(
+            player,
+            max_turns=int(settings.get("max_player_turns", 64)),
+            max_news_articles=int(settings.get("player_max_news_articles", 24)),
+        )
         self.personas = load_personas(CONFIG_DIR / "personas.json")
 
     def generate_and_play(
@@ -69,9 +86,22 @@ class PuzzleRunner:
             raise
         if output_dir:
             save_candidates(output_dir / "verified_candidates.json", candidates)
-        grid, words, _selected = self.crossword.construct(candidates, policy)
+        try:
+            grid, words, _selected = self.crossword.construct(candidates, policy)
+        except Exception:
+            if output_dir:
+                write_json(output_dir / "grid_diagnostics.json", self.crossword.last_diagnostics)
+            raise
         puzzle = Puzzle(puzzle_id=puzzle_id, news_date=news_date, grid=grid, words=words, plays=[])
-        puzzle.plays = [self.game.play(grid, words, articles, persona) for persona in self.personas]
+        player_diagnostics = []
+        for persona in self.personas:
+            puzzle.plays.append(self.game.play(grid, words, articles, persona))
+            player_diagnostics.append(self.game.last_diagnostics)
+        protocol_errors = validate_play_results(puzzle, self.personas, articles, player_diagnostics)
+        if output_dir:
+            write_json(output_dir / "player_diagnostics.json", {"mode": self.player_mode, "players": player_diagnostics, "protocol_errors": protocol_errors})
+        if protocol_errors:
+            raise PlayerProtocolError("Player simulation failed protocol validation: " + "; ".join(protocol_errors))
         if output_dir:
             save_puzzle(output_dir / "puzzle.json", puzzle)
         topic_counts = {}

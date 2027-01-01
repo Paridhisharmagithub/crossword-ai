@@ -1,0 +1,142 @@
+{
+  "requested_date": "2026-12-26",
+  "minimum_required": 5,
+  "cache": {
+    "used": true,
+    "path": "D:\\Paridhi\\paridhi_desktop\\PARIDHI SHARMA\\crossword-ai\\data\\cache\\news\\2026-12-26.json",
+    "articles": 16
+  },
+  "counts": {
+    "after_deduplication": 16
+  },
+  "accepted_articles": [
+    {
+      "title": "West Ham have discovered a new dimension to Airidas Golambeckis' game",
+      "url": "https://www.yardbarker.com/soccer/articles/west_ham_have_discovered_a_new_dimension_to_airidas_golambeckis_game/s1_17889_44762510",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "2026: Protests, viral one-liners and cricket - what got India talking this year",
+      "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+      "url": "https://www.essentiallysports.com/nfl-active-news-cal-gm-ron-rivera-set-to-hold-office-as-nfl-hearing-officer-despite-heavy-workload-concerns/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Boxing Day sales footfall down 11% year on year",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "How Cardinals' Last Loss Raised Major Red Flags",
+      "url": "https://www.si.com/nfl/cardinals/onsi/how-arizona-cardinals-last-loss-raised-major-red-flags",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "How to Watch Bill Belichick’s Bowl Debut: Duke’s Mayo Bowl TV, Live Stream",
+      "url": "https://heavy.com/sports/college-football/unc-tar-heels/bill-belichick-dukes-mayo-bowl-watch/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "THU vs REN Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- BBL 2026, Match 14",
+      "url": "https://cricketaddictor.com/fantasy-cricket/thu-vs-ren-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-bbl-2026-match-14-467482/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Odds Detroit Lions Beat New York Giants in Week 16",
+      "url": "https://www.si.com/nfl/lions/onsi/odds-detroit-lions-beat-new-york-giants-week-16-2026",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Shafali Verma makes history, joins elite India club with 1000 T20I runs in 2026",
+      "url": "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Premier League: Sunderland Stun Everton, Spurs Beat Bournemouth",
+      "url": "https://www.lokmattimes.com/other-sports/premier-league-sunderland-stun-everton-spurs-beat-bournemouth-a001-w02/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+      "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+      "url": "https://cricketaddictor.com/fantasy-cricket/ind-vs-sl-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-sri-lanka-tour-of-india-2026-3rd-t20i-467483/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+      "url": "https://www.nbcsports.com/watch/watch/premier-league/extended-highlights-hull-city-1-liverpool-1-matchweek-17",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Browns ‘Uber-Talented’ Rookie Gets Surprise Nod",
+      "url": "https://heavy.com/sports/nfl/cleveland-browns/uber-talented-rookie-gets-surprise-nod/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

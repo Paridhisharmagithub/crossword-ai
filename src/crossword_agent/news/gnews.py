@@ -326,7 +326,9 @@ class GNewsProvider:
                 }
 
             # Search query is discovery only; the actual article determines topic.
-            topic = infer_topic(title, full_text, default="other")
+            source_meta = record.get("source") if isinstance(record.get("source"), dict) else {}
+            category_meta = str(record.get("category") or source_meta.get("category") or "")
+            topic = infer_topic(title, full_text, default="other", source_category=category_meta)
             article = NewsArticle(
                 article_id=article_id_for(url),
                 title=(page.title if page and page.title else title),

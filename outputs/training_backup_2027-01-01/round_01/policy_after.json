@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "clue_directness": {
+    "sports": 0.7190000000000001,
+    "entertainment": 0.68,
+    "current_affairs": 0.68,
+    "other": 0.68
+  },
+  "category_weights": {
+    "sports": 1.0,
+    "entertainment": 1.0,
+    "current_affairs": 1.0,
+    "other": 0.65
+  },
+  "minimum_familiarity": 0.489,
+  "headline_support_preference": 0.35,
+  "crossing_preference": 0.68,
+  "last_updated_round": 1
+}

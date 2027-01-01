@@ -1,0 +1,103 @@
+{
+  "round": 1,
+  "scores": {
+    "sports_fan": 0,
+    "entertainment_fan": 0,
+    "current_affairs_fan": 0
+  },
+  "average_words_solved": 0.0,
+  "target_range": [
+    5,
+    6
+  ],
+  "features": {
+    "topic_signals": {
+      "sports": {
+        "word_count": 8,
+        "mean_solved_by_personas": 0.0,
+        "per_word_solve_counts": {
+          "1D": 0,
+          "2D": 0,
+          "3A": 0,
+          "4D": 0,
+          "5D": 0,
+          "6A": 0,
+          "7A": 0,
+          "8A": 0
+        },
+        "attempts_by_persona": {
+          "sports_fan": 3,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 6
+        }
+      }
+    },
+    "word_count": 8
+  },
+  "headline_support_signals": {
+    "headline_supported": {
+      "observations": 14,
+      "solved": 0,
+      "solve_rate": 0.0
+    },
+    "not_headline_supported": {
+      "observations": 2,
+      "solved": 0,
+      "solve_rate": 0.0
+    }
+  },
+  "policy_before": {
+    "version": 1,
+    "clue_directness": {
+      "sports": 0.68,
+      "entertainment": 0.68,
+      "current_affairs": 0.68,
+      "other": 0.68
+    },
+    "category_weights": {
+      "sports": 1.0,
+      "entertainment": 1.0,
+      "current_affairs": 1.0,
+      "other": 0.65
+    },
+    "minimum_familiarity": 0.45,
+    "headline_support_preference": 0.35,
+    "crossing_preference": 0.65,
+    "last_updated_round": 0
+  },
+  "policy_after": {
+    "version": 2,
+    "clue_directness": {
+      "sports": 0.7190000000000001,
+      "entertainment": 0.68,
+      "current_affairs": 0.68,
+      "other": 0.68
+    },
+    "category_weights": {
+      "sports": 1.0,
+      "entertainment": 1.0,
+      "current_affairs": 1.0,
+      "other": 0.65
+    },
+    "minimum_familiarity": 0.489,
+    "headline_support_preference": 0.35,
+    "crossing_preference": 0.68,
+    "last_updated_round": 1
+  },
+  "changes": [
+    "sports: made clues more direct (0.680 -> 0.719).",
+    "minimum answer familiarity increased (0.450 -> 0.489).",
+    "crossing preference increased (0.650 -> 0.680)."
+  ],
+  "learning_method": "bounded deterministic feedback controller",
+  "news_date": "2026-12-26",
+  "source_stats": {
+    "article_count": 16,
+    "candidate_count": 12,
+    "articles_by_topic": {
+      "sports": 12,
+      "current_affairs": 4
+    },
+    "date_verified_article_count": 16
+  }
+}

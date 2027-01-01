@@ -1,0 +1,30 @@
+{
+  "dates": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "rounds": {
+    "1": {
+      "status": "failed",
+      "news_date": "2026-12-26"
+    },
+    "2": {
+      "status": "completed",
+      "news_date": "2026-12-27"
+    },
+    "3": {
+      "status": "completed",
+      "news_date": "2026-12-28"
+    },
+    "4": {
+      "status": "failed",
+      "news_date": "2026-12-29"
+    },
+    "5": {
+      "status": "pending"
+    }
+  }
+}

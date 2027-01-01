@@ -143,18 +143,16 @@ def _enforce_daily_budget(model: str, budget: int) -> None:
 
 
 class OpenAICompatibleClient:
-    """Chat client with process-wide conservative Groq TPM scheduling and response cache."""
+    """Gemini OpenAI-compatible chat client with shared scheduling and response cache."""
 
     def __init__(self, model: str = "gpt-4.1-mini", temperature: float = 0.2, timeout: int = 90,
-                 tpm_limit: int | None = None, safety_margin: float | None = None,
+                 token_budget_per_minute: int | None = None, safety_margin: float | None = None,
                  daily_request_budget: int | None = None):
         self.api_key = os.getenv("OPENAI_API_KEY", "").strip()
         self.base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
         self.model, self.temperature, self.timeout = model, temperature, timeout
-        self.is_groq = "api.groq.com" in self.base_url.lower()
-        self.is_gpt_oss = self.is_groq and model.lower().startswith("openai/gpt-oss-")
-        self.tpm_limit = int(tpm_limit if tpm_limit is not None else os.getenv("LLM_TPM_LIMIT", "8000"))
-        self.safety_margin = float(safety_margin if safety_margin is not None else os.getenv("LLM_TPM_SAFETY_MARGIN", ".20"))
+        self.tpm_limit = int(token_budget_per_minute if token_budget_per_minute is not None else os.getenv("LLM_TOKEN_BUDGET_PER_MINUTE", "1000000"))
+        self.safety_margin = float(safety_margin if safety_margin is not None else os.getenv("LLM_TOKEN_BUDGET_SAFETY_MARGIN", ".10"))
         self.daily_request_budget = int(daily_request_budget if daily_request_budget is not None else os.getenv("LLM_DAILY_REQUEST_BUDGET", "400"))
         self.budget = max(1, int(self.tpm_limit * (1 - self.safety_margin)))
         key = (self.base_url, self.model)
@@ -191,9 +189,7 @@ class OpenAICompatibleClient:
         payload: dict[str, Any] = {"model": self.model, "temperature": self.temperature,
             "messages": [{"role": "system", "content": system + "\nReturn exactly one JSON object; no markdown."}, {"role": "user", "content": user}],
             "response_format": {"type": "json_object" if mode == "json" else "text"}}
-        payload["max_completion_tokens" if self.is_groq else "max_tokens"] = maximum
-        if self.is_gpt_oss:
-            payload.update(include_reasoning=False, reasoning_effort="low")
+        payload["max_tokens"] = maximum
         return payload
 
     @staticmethod
@@ -210,7 +206,7 @@ class OpenAICompatibleClient:
             stage = ("candidate_generation" if "extract factual crossword" in prompt_context else
                      "clue_generation" if "write concise, fair crossword clues" in prompt_context else
                      "semantic_verification" if "factuality reviewer" in prompt_context else
-                     "player_simulation" if "simulating a real crossword player" in prompt_context or "preparing to play" in prompt_context else "other")
+                     "player_simulation" if "news-aware crossword player" in prompt_context or "simulating a real crossword player" in prompt_context or "preparing to play" in prompt_context else "other")
         prompt_est = self._estimate_tokens(system_prompt, user_prompt)
         reservation = prompt_est + max_tokens + max(100, int((prompt_est + max_tokens) * .08))
         if reservation > self.budget:

@@ -15,11 +15,11 @@ class CandidateGenerator:
     minute limit, and sending several long articles in one request can exceed it.
     """
 
-    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, article_text_chars: int = 1000, max_tokens: int = 700):
+    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, article_text_chars: int = 1400, max_tokens: int = 1400):
         self.llm = llm
         self.batch_size = max(1, batch_size)
         self.article_text_chars = max(500, article_text_chars)
-        self.max_tokens = max(300, max_tokens)
+        self.max_tokens = max(600, max_tokens)
 
     def generate(self, articles: list[NewsArticle], news_date: str) -> list[WordCandidate]:
         generated: list[WordCandidate] = []
@@ -48,14 +48,14 @@ class CandidateGenerator:
                         "headline": article.headline[:500],
                         "topic": article.topic,
                         "published_date": article.published_date,
-                        # Keep prompts compact for Groq's free-tier TPM budget.
+                        # Bound creator extraction prompts while keeping useful source context.
                         "article_text": text[:self.article_text_chars],
                     }
                 )
 
             response = self.llm.complete_json(
                 system,
-                "Extract up to 6 distinct candidates per article (prefer 2-3 useful candidates), but only when directly supported. "
+                "Extract up to 6 distinct candidates per article, preferring about 2 useful answers. Do not force a quota; include only directly supported candidates. "
                 "Do not invent candidates to reach a quota. Avoid generic filler words. "
                 "Return exactly this JSON shape: {\"candidates\":[{\"source_id\":\"article-id\",\"answer\":\"ANSWER\",\"fact\":\"short fact\",\"evidence_quote\":\"verbatim source quote\",\"recognizability\":0.8,\"headline_supported\":true}]}. "
                 "For each candidate include source_id, answer, fact (max 20 words), evidence_quote (verbatim, max 25 words), recognizability (0-1), and headline_supported (boolean). "

@@ -1,0 +1,204 @@
+{
+  "puzzle_id": "training-3",
+  "news_date": "2026-12-28",
+  "grid": [
+    "##R##O###",
+    "T#O##R###",
+    "R#L##E#H#",
+    "U#E##G#A#",
+    "MEXICO#W#",
+    "P##N#N#K#",
+    "###D###I#",
+    "###IRVIN#",
+    "UCLA###S#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "ROLEX",
+      "clue": "Luxury timepiece allegedly stolen in a Florida cruise ship heist",
+      "topic": "other",
+      "source": {
+        "title": "Ontario man, 73, accused of stealing $23K Rolex from cruise ship jewelry store charged in Florida",
+        "url": "https://nationalpost.com/news/canada/ontario-man-cruise-ship-rolex-theft-florida/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "OREGON",
+      "clue": "College football program whose head coach is Dan Lanning",
+      "topic": "sports",
+      "source": {
+        "title": "Dan Lanning Breaks Silence on Dakorien Moore as Oregon WR’s Brutal Shot at Alamo Bowl Opponent Goes Viral: “The Game Has to Be Played”",
+        "url": "https://www.essentiallysports.com/ncaa-college-football-news-dan-lanning-puts-dakorien-moore-on-notice-after-oregon-wrs-brutal-shot-at-alamo-bowl-opponent-goes-viral-dakorien-moore/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "TRUMP",
+      "clue": "US leader who announced he would not sign a bill limiting AI chip exports",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+        "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "HAWKINS",
+      "clue": "Quarterback planning to return to West Virginia for the 2027 season",
+      "topic": "sports",
+      "source": {
+        "title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+        "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "MEXICO",
+      "clue": "Country whose national team welcomed a World Cup qualification with help from Maricarmen Reyes",
+      "topic": "sports",
+      "source": {
+        "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+        "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "INDIA",
+      "clue": "Country whose overburdened courts face a backlog of over 50 million cases",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Indian courts have more than 50 million pending cases - can AI help?",
+        "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "IRVIN",
+      "clue": "Football figure who went on a furious rant and gave up on the Cowboys following a loss to the Jaguars",
+      "topic": "other",
+      "source": {
+        "title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+        "url": "https://www.essentiallysports.com/nfl-legends-news-aint-no-giving-this-one-more-year-michael-irvin-goes-on-furious-rant-and-gives-up-on-cowboys/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "UCLA",
+      "clue": "Institution where Maricarmen Reyes won a national title in 2022",
+      "topic": "sports",
+      "source": {
+        "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+        "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        },
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        },
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        },
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        },
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        },
+        {
+          "word": "5A",
+          "guess": "HELPED"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "CASES"
+        },
+        {
+          "word": "6D",
+          "guess": "CASES"
+        },
+        {
+          "word": "6D",
+          "guess": "CASES"
+        },
+        {
+          "word": "6D",
+          "guess": "CASES"
+        },
+        {
+          "word": "6D",
+          "guess": "CASES"
+        },
+        {
+          "word": "6D",
+          "guess": "CASES"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

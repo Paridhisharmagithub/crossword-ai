@@ -12,8 +12,9 @@ from ..utils import normalize_compact, normalize_answer
 class EvidenceVerifier:
     """Verify provenance and clues without silently swallowing LLM failures."""
 
-    def __init__(self, llm: OpenAICompatibleClient | None = None):
+    def __init__(self, llm: OpenAICompatibleClient | None = None, batch_size: int = 4):
         self.llm = llm
+        self.batch_size = max(1, batch_size)
         self.last_source_report: dict = {}
         self.last_clue_report: dict = {}
 
@@ -184,7 +185,7 @@ class EvidenceVerifier:
         response = self.llm.complete_json(
             system,
             user,
-            max_tokens=260 if singleton else max(500, 220 * len(batch)),
+            max_tokens=320 if singleton else max(500, 320 * len(batch)),
         )
         items = self._extract_verdict_items(response)
         allowed_ids = {candidate.candidate_id for candidate in batch}
@@ -236,7 +237,7 @@ class EvidenceVerifier:
         # Gemini may answer a batch request with one top-level verdict object.
         # Parse that object, then retry ONLY missing IDs individually. Never
         # treat an omitted candidate as supported.
-        batch_size = 4
+        batch_size = self.batch_size
         verdicts: dict[str, tuple[bool, str]] = {}
         for start in range(0, len(valid), batch_size):
             batch = valid[start : start + batch_size]

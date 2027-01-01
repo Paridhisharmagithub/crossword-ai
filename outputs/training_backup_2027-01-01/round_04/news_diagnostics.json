@@ -1,0 +1,755 @@
+{
+  "requested_date": "2026-12-29",
+  "minimum_required": 5,
+  "target_articles": 12,
+  "cache": {
+    "used": false,
+    "enabled": true
+  },
+  "gnews": {
+    "provider": "gnews",
+    "requested_date": "2026-12-29",
+    "enabled": true,
+    "plan_assumption": "free",
+    "date_window_ist": {
+      "from": "2026-12-29T00:00:00+05:30",
+      "to": "2026-12-29T23:59:59+05:30"
+    },
+    "freshness_window_complete": true,
+    "max_articles_per_request": 10,
+    "pages_per_topic_limit": 2,
+    "requests_made": 4,
+    "queries": [
+      {
+        "topic": "sports",
+        "page": 1,
+        "query": "(cricket OR football OR tennis OR basketball OR sports OR tournament OR match)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 5055,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "entertainment",
+        "page": 1,
+        "query": "(film OR movie OR music OR actor OR singer OR celebrity OR concert)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 2558,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "current_affairs",
+        "page": 1,
+        "query": "(politics OR government OR business OR economy OR technology OR election)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 9380,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "other",
+        "page": 1,
+        "query": "(science OR health OR climate OR education OR environment OR space)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 5053,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      }
+    ],
+    "raw_unique_article_records": 32,
+    "publisher_pages_extracted": 32,
+    "accepted_date_verified_articles": 24,
+    "accepted_by_topic": {
+      "sports": 3,
+      "other": 19,
+      "entertainment": 2
+    },
+    "full_text_available_by_topic": {
+      "sports": 3,
+      "other": 19,
+      "entertainment": 2
+    },
+    "rejections": {
+      "publisher_full_text_unavailable": 8
+    },
+    "publisher_extraction": [
+      {
+        "url": "https://www.straitstimes.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-to-win-four-hills-opener",
+        "title": "Marius Lindvik wins Four Hills Tournament opener",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 1222
+      },
+      {
+        "url": "https://bleacherreport.com/articles/25550228-monti-ossenfort-fired-cardinals-gm-examining-top-nfl-candidates-arizona",
+        "title": "Monti Ossenfort Fired as Cardinals GM, Examining Top NFL Candidates for Arizona",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2879
+      },
+      {
+        "url": "https://www.espn.com/nfl/story/_/id/50911343/cardinals-fire-gm-monti-ossenfort-four-seasons",
+        "title": "Cardinals fire GM Monti Ossenfort after four seasons",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4307
+      },
+      {
+        "url": "https://www.greaterkashmir.com/sports/indian-cricket-in-2026-cup-of-joy-soorya-uday-before-a-gambhir-end-12961830",
+        "title": "Indian cricket in 2026: Cup Of Joy, 'Soorya Uday' before a 'Gambhir' End",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 6245
+      },
+      {
+        "url": "https://heavy.com/sports/nfl/kansas-city-chiefs/tyquan-thornton-injury-update-andy-reid-49ers/",
+        "title": "Chiefs Offer Exciting Update on Tyquan Thornton After 49ers Win",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2939
+      },
+      {
+        "url": "https://www.cnbc.com/2026/12/29/savers-match-2027-eligibility.html",
+        "title": "Who qualifies for up to $1,000?",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 6543
+      },
+      {
+        "url": "https://heavy.com/sports/mens-college-basketball/alabama-crimson-tide-mens-college-basketball/alabama-basketball-injury-update-samford/",
+        "title": "Alabama Basketball Gets Key Injury Update Before Samford Game",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3176
+      },
+      {
+        "url": "https://www.yardbarker.com/soccer/articles/tottenham_hotspur_vs_brighton_lineups_confirmed_team_news/s1_17615_44774423",
+        "title": "Tottenham Hotspur vs. Brighton Lineups & Confirmed Team News",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 1721
+      },
+      {
+        "url": "https://www.masslive.com/patriots/2026/12/three-patriots-greats-among-15-finalists-for-pro-football-hall-of-fame.html",
+        "title": "Patriots greats dominate 2027 Pro Football Hall of Fame finalist list",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.express.co.uk/sport/othersport/2277799/Beau-Greaves-darts-net-worth-World-Championship",
+        "title": "Beau Greaves' net worth to soar as darts star backed for two new jobs",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2846
+      },
+      {
+        "url": "https://timesofindia.indiatimes.com/tv/news/hindi/exclusive-karan-sharma-on-tum-dena-saath-mera-i-would-sum-up-2026-in-two-words-new-beginnings/articleshow/137149903.cms",
+        "title": "Exclusive - Karan Sharma on Tum Dena Saath Mera: “I would sum up 2026 in two words, new beginnings\"",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3060
+      },
+      {
+        "url": "https://www.hotnewhiphop.com/1019089-diddy-prison-release-date-moved-up",
+        "title": "Diddy's Prison Release Date Moved Up By A Significant Margin",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 1430
+      },
+      {
+        "url": "https://www.timesnownews.com/entertainment-news/bollywood/king-box-office-collection-day-6-shah-rukh-khan-film-enters-rs-200-crore-club-amid-controversies-article-156738741",
+        "title": "King Box Office Collection Day 6: Shah Rukh Khan Film Enters Rs 200 Crore Club In Style Amid Controversies",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2507
+      },
+      {
+        "url": "https://www.oregonlive.com/washingtoncounty/2026/12/you-dont-need-fancy-equipment-to-enter-this-oregon-film-festival.html",
+        "title": "You don’t need fancy equipment to enter this Oregon film festival",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.timesnownews.com/entertainment-news/bollywood/best-directors-2026-round-table-sriram-raghavan-recalls-being-shocked-at-ikkis-box-office-failure-exclusive-article-156738687",
+        "title": "Best Directors 2026 Round Table: Sriram Raghavan Recalls Being Shocked At Ikkis Box Office Failure - Exclusive",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2403
+      },
+      {
+        "url": "https://www.slashfilm.com/2359179/aaron-taylor-johnson-robert-pattinson-james-bond-casting-reaction/",
+        "title": "Johnson Feels About Robert Pattinson's James Bond Casting",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3483
+      },
+      {
+        "url": "https://heavy.com/sports/nfl/baltimore-ravens/blasted-underrated-free-agency-ardarius-washington/",
+        "title": "Ravens Blasted for 'Underrated Free Agency Loss'",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3438
+      },
+      {
+        "url": "https://www.usatoday.com/story/entertainment/tv-streaming/2026/12/29/joey-lawrence-sued-fraud-loans-jewelry-lawsuit/93410648007/",
+        "title": "Joey Lawrence accused of fraud in $150K lawsuit by ex friend",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.newsbytesapp.com/news/entertainment/netflix-adds-10-minutes-to-spider-man-brand-new-day/tldr",
+        "title": "Netflix adds 10 minutes to 'Spider-Man: Brand New Day'",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.theglobeandmail.com/business/article-spacex-seeks-us-approval-for-lunarlink-satellite-network-around-moon/",
+        "title": "SpaceX seeks U.S. approval for Lunarlink satellite network around moon",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://en.protothema.gr/2026/12/29/greece-urges-de-escalation-at-un-and-respect-for-cubans-right-to-determine-their-future/",
+        "title": "escalation at UN and respect for Cubans’ right to determine their future",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2362
+      },
+      {
+        "url": "https://www.usnews.com/news/world/articles/2026-12-29/at-least-five-people-killed-in-russian-strikes-on-ukraines-zaporizhzhia-governor-says",
+        "title": "At Least Five People Killed in Russian Strikes on Ukraine's Zaporizhzhia, Governor Says",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.twincities.com/2026/12/29/wisconsin-child-unsecured-gun-death/",
+        "title": "Wisconsin 5-year-old dies after accessing loaded, unsecured gun",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 1023
+      },
+      {
+        "url": "https://www.gbnews.com/sport/f1/michael-schumacher-family-row-ralf-son",
+        "title": "Michael Schumacher's family in fierce row as Ralf's ex-wife 'disinherits their son'",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.cnbctv18.com/business/hoccos-next-big-scoop-rs460-crore-fundraise-puts-rs1000-crore-revenue-fy28-profitability-in-sight-20062178.htm",
+        "title": "Hocco's next big scoop: ₹460 crore fundraise puts ₹1,000 crore revenue, FY28 profitability in sight",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 7503
+      },
+      {
+        "url": "https://www.onmanorama.com/news/kerala/2026/12/29/kanhangad-municipality-political-row.html",
+        "title": "UDF, BJP join hands to keep CPM out of Kanhangad Kudumbashree bodies; Left raises Co-Li-Bi charge",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 6996
+      },
+      {
+        "url": "https://economictimes.indiatimes.com/news/politics-and-nation/we-are-bharatiya-jual-oram-hits-back-at-congress-over-adivasi-vanvasi-row/articleshow/137149977.cms",
+        "title": "'We are Bharatiya': Jual Oram hits back at Congress over Adivasi",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2167
+      },
+      {
+        "url": "https://seekingalpha.com/article/4980913-tsmc-upgrading-to-buy-after-38-percent-pe-compression",
+        "title": "TSMC: Upgrading To Buy After 38% P/E Compression",
+        "status": "rejected",
+        "gnews_date": "2026-12-29",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.thescore.com/nba/news/3695449/report-wizards-trade-davis-to-warriors-for-green-porzingis-1-st-rounder",
+        "title": "Report: Wizards trade Davis to Warriors for Green,",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2037
+      },
+      {
+        "url": "https://lfpress.com/news/london-city-hall/relief-ahead-londons-record-roadwork-season-winds-down-for-2027/",
+        "title": "London’s record roadwork season winds down for 2027",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 648
+      },
+      {
+        "url": "https://www.thenews.com.pk/latest/1429569-clint-eastwoods-daughter-shares-emotional-tribute-to-father",
+        "title": "Clint Eastwood's daughter pays emotional tribute to late father",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 1296
+      },
+      {
+        "url": "https://abc17news.com/politics/national-politics/cnn-us-politics/2026/12/29/what-we-know-about-the-us-strikes-on-cuba/",
+        "title": "What we know about the US strikes on Cuba",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 11815
+      }
+    ],
+    "free_plan_content_note": "The GNews Free API excerpt is not treated as full article text; publisher pages are extracted separately.",
+    "accepted_articles": [
+      {
+        "title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+        "url": "https://www.straitstimes.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-to-win-four-hills-opener",
+        "published_date": "2026-12-29",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Monti Ossenfort Fired as Cardinals GM, Examining Top NFL Candidates for Arizona",
+        "url": "https://bleacherreport.com/articles/25550228-monti-ossenfort-fired-cardinals-gm-examining-top-nfl-candidates-arizona",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Cardinals fire GM Monti Ossenfort after going 19-47 in his four seasons",
+        "url": "https://www.espn.com/nfl/story/_/id/50911343/cardinals-fire-gm-monti-ossenfort-four-seasons",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Indian cricket in 2026: Cup Of Joy, 'Soorya Uday' before a 'Gambhir' End",
+        "url": "https://www.greaterkashmir.com/sports/indian-cricket-in-2026-cup-of-joy-soorya-uday-before-a-gambhir-end-12961830",
+        "published_date": "2026-12-29",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Chiefs Offer Exciting Update on WR Tyquan Thornton After 49ers Win",
+        "url": "https://heavy.com/sports/nfl/kansas-city-chiefs/tyquan-thornton-injury-update-andy-reid-49ers/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement",
+        "url": "https://www.cnbc.com/2026/12/29/savers-match-2027-eligibility.html",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Alabama Basketball Gets Much-Needed News Ahead of Samford Game",
+        "url": "https://heavy.com/sports/mens-college-basketball/alabama-crimson-tide-mens-college-basketball/alabama-basketball-injury-update-samford/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Tottenham Hotspur vs. Brighton Lineups & Confirmed Team News",
+        "url": "https://www.yardbarker.com/soccer/articles/tottenham_hotspur_vs_brighton_lineups_confirmed_team_news/s1_17615_44774423",
+        "published_date": "2026-12-29",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Beau Greaves' net worth to soar as darts star backed to land two new jobs",
+        "url": "https://www.express.co.uk/sport/othersport/2277799/Beau-Greaves-darts-net-worth-World-Championship",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Exclusive - Karan Sharma on Tum Dena Saath Mera: âI would sum up 2026 in two words, new beginnings\"",
+        "url": "https://timesofindia.indiatimes.com/tv/news/hindi/exclusive-karan-sharma-on-tum-dena-saath-mera-i-would-sum-up-2026-in-two-words-new-beginnings/articleshow/137149903.cms",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Diddy's Prison Release Date Moved Up By A Significant Margin",
+        "url": "https://www.hotnewhiphop.com/1019089-diddy-prison-release-date-moved-up",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "King Box Office Collection Day 6: Shah Rukh Khan Film Enters Rs 200 Crore Club In Style Amid Controversies",
+        "url": "https://www.timesnownews.com/entertainment-news/bollywood/king-box-office-collection-day-6-shah-rukh-khan-film-enters-rs-200-crore-club-amid-controversies-article-156738741",
+        "published_date": "2026-12-29",
+        "topic": "entertainment",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Best Directors 2026 Round Table: Sriram Raghavan Recalls Being Shocked At Ikkis Box Office Failure - Exclusive",
+        "url": "https://www.timesnownews.com/entertainment-news/bollywood/best-directors-2026-round-table-sriram-raghavan-recalls-being-shocked-at-ikkis-box-office-failure-exclusive-article-156738687",
+        "published_date": "2026-12-29",
+        "topic": "entertainment",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "James Bond Favorite Aaron Taylor-Johnson Reacts To Robert Pattinson's 007 Casting",
+        "url": "https://www.slashfilm.com/2359179/aaron-taylor-johnson-robert-pattinson-james-bond-casting-reaction/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Ravens Blasted for ‘Underrated Free Agency Loss’",
+        "url": "https://heavy.com/sports/nfl/baltimore-ravens/blasted-underrated-free-agency-ardarius-washington/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Greece urges de-escalation at UN and respect for Cubans’ right to determine their future",
+        "url": "https://en.protothema.gr/2026/12/29/greece-urges-de-escalation-at-un-and-respect-for-cubans-right-to-determine-their-future/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Wisconsin 5-year-old dies after accessing loaded, unsecured gun",
+        "url": "https://www.twincities.com/2026/12/29/wisconsin-child-unsecured-gun-death/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Hocco's next big scoop: ₹460 crore fundraise puts ₹1,000 crore revenue, FY28 profitability in sight",
+        "url": "https://www.cnbctv18.com/business/hoccos-next-big-scoop-rs460-crore-fundraise-puts-rs1000-crore-revenue-fy28-profitability-in-sight-20062178.htm",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "UDF, BJP join hands to keep CPM out of Kanhangad Kudumbashree bodies; Left raises Co-Li-Bi charge",
+        "url": "https://www.onmanorama.com/news/kerala/2026/12/29/kanhangad-municipality-political-row.html",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "'We are Bharatiya': Jual Oram hits back at Congress over Adivasi-Vanvasi row",
+        "url": "https://economictimes.indiatimes.com/news/politics-and-nation/we-are-bharatiya-jual-oram-hits-back-at-congress-over-adivasi-vanvasi-row/articleshow/137149977.cms",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Report: Wizards trade Davis to Warriors for Green,",
+        "url": "https://www.thescore.com/nba/news/3695449/report-wizards-trade-davis-to-warriors-for-green-porzingis-1-st-rounder",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Relief ahead: London’s record roadwork season winds down for 2027",
+        "url": "https://lfpress.com/news/london-city-hall/relief-ahead-londons-record-roadwork-season-winds-down-for-2027/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Clint Eastwood's daughter pays emotional tribute to late father",
+        "url": "https://www.thenews.com.pk/latest/1429569-clint-eastwoods-daughter-shares-emotional-tribute-to-father",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "What we know about the US strikes on Cuba",
+        "url": "https://abc17news.com/politics/national-politics/cnn-us-politics/2026/12/29/what-we-know-about-the-us-strikes-on-cuba/",
+        "published_date": "2026-12-29",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      }
+    ]
+  },
+  "rss": {
+    "provider": "rss",
+    "requested_date": "2026-12-29",
+    "feeds": [
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+        "topic": "current_affairs",
+        "entries": 28,
+        "matching_date_entries": 2,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "topic": "current_affairs",
+        "entries": 40,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "topic": "sports",
+        "entries": 63,
+        "matching_date_entries": 2,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "topic": "entertainment",
+        "entries": 24,
+        "matching_date_entries": 3,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "topic": "current_affairs",
+        "entries": 51,
+        "matching_date_entries": 1,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "topic": "current_affairs",
+        "entries": 21,
+        "matching_date_entries": 1,
+        "error": null
+      }
+    ],
+    "matching_date_entries": 9,
+    "accepted_date_verified_articles": 8,
+    "rejections": {
+      "page_feed_date_conflict:2026-12-28": 1
+    }
+  },
+  "gdelt": {
+    "provider": "gdelt",
+    "enabled": false,
+    "note": "Disabled by default; GNews is primary and RSS is supplementary."
+  },
+  "counts": {
+    "gnews_accepted": 24,
+    "rss_accepted": 8,
+    "gdelt_accepted": 0,
+    "combined_before_deduplication": 32,
+    "after_deduplication_before_cap": 32,
+    "after_balanced_cap": 16
+  },
+  "accepted_by_topic": {
+    "sports": 4,
+    "entertainment": 4,
+    "current_affairs": 4,
+    "other": 4
+  },
+  "missing_topics": [],
+  "full_text_available_by_topic": {
+    "sports": 4,
+    "entertainment": 4,
+    "current_affairs": 4,
+    "other": 4
+  },
+  "accepted_articles": [
+    {
+      "title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+      "url": "https://www.straitstimes.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-to-win-four-hills-opener",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "King Box Office Collection Day 6: Shah Rukh Khan Film Enters Rs 200 Crore Club In Style Amid Controversies",
+      "url": "https://www.timesnownews.com/entertainment-news/bollywood/king-box-office-collection-day-6-shah-rukh-khan-film-enters-rs-200-crore-club-amid-controversies-article-156738741",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Sheikh Hasinaâs foiled homecoming tests India's gamble on Bangladesh",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Monti Ossenfort Fired as Cardinals GM, Examining Top NFL Candidates for Arizona",
+      "url": "https://bleacherreport.com/articles/25550228-monti-ossenfort-fired-cardinals-gm-examining-top-nfl-candidates-arizona",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Indian cricket in 2026: Cup Of Joy, 'Soorya Uday' before a 'Gambhir' End",
+      "url": "https://www.greaterkashmir.com/sports/indian-cricket-in-2026-cup-of-joy-soorya-uday-before-a-gambhir-end-12961830",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Best Directors 2026 Round Table: Sriram Raghavan Recalls Being Shocked At Ikkis Box Office Failure - Exclusive",
+      "url": "https://www.timesnownews.com/entertainment-news/bollywood/best-directors-2026-round-table-sriram-raghavan-recalls-being-shocked-at-ikkis-box-office-failure-exclusive-article-156738687",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "California Sikh temple shooting leaves one dead and five injured",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Cardinals fire GM Monti Ossenfort after going 19-47 in his four seasons",
+      "url": "https://www.espn.com/nfl/story/_/id/50911343/cardinals-fire-gm-monti-ossenfort-four-seasons",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Tottenham Hotspur vs. Brighton Lineups & Confirmed Team News",
+      "url": "https://www.yardbarker.com/soccer/articles/tottenham_hotspur_vs_brighton_lineups_confirmed_team_news/s1_17615_44774423",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
+      "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Discount retailer Poundstretcher on brink of administration",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Chiefs Offer Exciting Update on WR Tyquan Thornton After 49ers Win",
+      "url": "https://heavy.com/sports/nfl/kansas-city-chiefs/tyquan-thornton-injury-update-andy-reid-49ers/",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Arvid Lindblad: From dream debut to Vegas heartbreak - Briton reflects on first F1 season",
+      "url": "https://www.bbc.co.uk/sport/formula1/articles/c9y7rrpyyzlmo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Lush Life and Low Budget Amanda: 2026's biggest trends unwrapped",
+      "url": "https://www.bbc.co.uk/news/articles/cm3wg23glz7do?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+      "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement",
+      "url": "https://www.cnbc.com/2026/12/29/savers-match-2027-eligibility.html",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

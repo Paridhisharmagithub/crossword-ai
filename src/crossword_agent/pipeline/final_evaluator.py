@@ -36,7 +36,7 @@ class FinalEvaluationPipeline:
             model=self.settings.get("llm_model"),
             temperature=float(self.settings.get("llm_temperature", 0.2)),
         )
-        runner = PuzzleRunner(self.settings, llm, use_llm_players=bool(self.settings.get("llm_enabled_for_player", True)))
+        runner = PuzzleRunner(self.settings, llm)
         personas = load_personas(self.root / "config" / "personas.json")
         final_dir = self.root / "outputs" / "final"
         if final_dir.exists():
@@ -48,7 +48,7 @@ class FinalEvaluationPipeline:
         paths: list[Path] = []
 
         initial_policy = CreatorPolicy.from_dict(load_json(self.root / "config" / "initial_policy.json"))
-        baseline_runner = PuzzleRunner(self.settings, llm, use_llm_players=bool(self.settings.get("llm_enabled_for_player", True))) if compare_baseline else None
+        baseline_runner = PuzzleRunner(self.settings, llm) if compare_baseline else None
 
         for index, news_date in enumerate(dates, start=1):
             puzzle_id = f"final-{index}"

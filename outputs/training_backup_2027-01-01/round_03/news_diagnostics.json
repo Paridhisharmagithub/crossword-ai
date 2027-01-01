@@ -1,0 +1,844 @@
+{
+  "requested_date": "2026-12-28",
+  "minimum_required": 5,
+  "target_articles": 12,
+  "cache": {
+    "used": false,
+    "enabled": true
+  },
+  "gnews": {
+    "provider": "gnews",
+    "requested_date": "2026-12-28",
+    "enabled": true,
+    "plan_assumption": "free",
+    "date_window_ist": {
+      "from": "2026-12-28T00:00:00+05:30",
+      "to": "2026-12-28T23:59:59+05:30"
+    },
+    "freshness_window_complete": true,
+    "max_articles_per_request": 10,
+    "pages_per_topic_limit": 2,
+    "requests_made": 4,
+    "queries": [
+      {
+        "topic": "sports",
+        "page": 1,
+        "query": "(cricket OR football OR tennis OR basketball OR sports OR tournament OR match)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 4524,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "entertainment",
+        "page": 1,
+        "query": "(film OR movie OR music OR actor OR singer OR celebrity OR concert)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 2422,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "current_affairs",
+        "page": 1,
+        "query": "(politics OR government OR business OR economy OR technology OR election)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 8757,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "other",
+        "page": 1,
+        "query": "(science OR health OR climate OR education OR environment OR space)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 4757,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      }
+    ],
+    "raw_unique_article_records": 37,
+    "publisher_pages_extracted": 37,
+    "accepted_date_verified_articles": 30,
+    "accepted_by_topic": {
+      "sports": 4,
+      "other": 23,
+      "entertainment": 3
+    },
+    "full_text_available_by_topic": {
+      "sports": 4,
+      "other": 23,
+      "entertainment": 3
+    },
+    "rejections": {
+      "publisher_full_text_unavailable": 7
+    },
+    "publisher_extraction": [
+      {
+        "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+        "title": "WVU Football Gets Major Michael Hawkins Jr. Update",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3876
+      },
+      {
+        "url": "https://www.essentiallysports.com/nfl-legends-news-aint-no-giving-this-one-more-year-michael-irvin-goes-on-furious-rant-and-gives-up-on-cowboys/",
+        "title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4567
+      },
+      {
+        "url": "https://www.nj.com/highschoolsports/2026/12/nj-basketball-game-completed-with-no-fans-after-fight-breaks-out-in-stands.html",
+        "title": "Fanwood basketball game ends with no fans after fight",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.racingpost.com/sport/football-tips/efl/southampton-vs-west-ham-predictions-predictions-team-news-odds-betting-tips-bet-builder-ayrH19K1KxWA/",
+        "title": "Southampton vs West Ham predictions: 6-1 Bet Builder tip, team news and odds",
+        "status": "accepted",
+        "date_source": "gnews_publishedAt",
+        "full_text_available": true,
+        "full_text_characters": 209
+      },
+      {
+        "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+        "title": "Mexican soccer star Maricarmen Reyes aided her mom's cancer battle",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 9348
+      },
+      {
+        "url": "https://heavy.com/sports/college-football/virginia-xavier-brown-kentucky-player-year-transfer-portal/",
+        "title": "Virginia Losing Former Kentucky Player of the Year",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3049
+      },
+      {
+        "url": "https://nationalpost.com/news/canada/ontario-man-cruise-ship-rolex-theft-florida/",
+        "title": "Canadian man charged with cruise ship Rolex theft",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 648
+      },
+      {
+        "url": "https://www.mlive.com/wolverines/basketball/2026/12/unbeaten-michigan-set-to-host-michigan-state-in-annual-crash-crisler-game.html",
+        "title": "Unbeaten Michigan set to host Michigan State in annual ‘Crash Crisler’ game",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://foxbaltimore.com/news/local/maryland-lawmakers-react-strikes-cuba",
+        "title": "Maryland lawmakers react to U.S. strikes on Cuba",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2949
+      },
+      {
+        "url": "https://www.essentiallysports.com/ncaa-college-football-news-dan-lanning-puts-dakorien-moore-on-notice-after-oregon-wrs-brutal-shot-at-alamo-bowl-opponent-goes-viral-dakorien-moore/",
+        "title": "Dan Lanning Breaks Silence on Dakorien Moore as Oregon WR's Brutal Shot at Alamo Bowl Opponent Goes Viral: \"The Game Has to Be Played\"",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3043
+      },
+      {
+        "url": "https://www.livemint.com/entertainment/avengers-doomsday-box-office-collection-day-12-how-much-it-needs-to-become-highest-grossing-hollywood-film-in-india-11798481793064.html",
+        "title": "Avengers Doomsday box office collection day 12: How much it needs to become highest-grossing Hollywood film in India?",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4151
+      },
+      {
+        "url": "https://www.onmanorama.com/entertainment/entertainment-news/2026/12/28/remembering-siyad-koker-malayalam-cinema-legacy.html",
+        "title": "Siyad Koker: How a producer's instinct for good stories brought success in the 80s and 90s",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4653
+      },
+      {
+        "url": "https://www.oregonlive.com/nation/2026/12/shooting-at-california-sikh-temple-leaves-6-hospitalized.html",
+        "title": "Shooting at California Sikh temple leaves 6 hospitalized",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-50-years-of-punk-never-mind-the-bollocks-its-influence-still-plays-out",
+        "title": "The Guardian view on 50 years of punk: never mind the bollocks - its influence still plays out",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3574
+      },
+      {
+        "url": "https://economictimes.indiatimes.com/entertainment/ott/mayan-chapter-1-beyond-the-shadows-ott-release-date-out-when-and-where-to-watch-jayasurya-starrer-malayalam-occult-thriller/articleshow/137119832.cms",
+        "title": "Mayan: Chapter 1 – Beyond the Shadows OTT release date out: When and where to watch Jayasurya starrer Malayalam occult",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2562
+      },
+      {
+        "url": "https://pagesix.com/2026/12/28/royal-family/queen-camilla-set-to-mark-major-milestone-without-king-charles-after-skipping-christmas-celebrations-due-to-sickness/",
+        "title": "Queen Camilla set to mark major milestone without King Charles after skipping Christmas celebrations due to sickness",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2027
+      },
+      {
+        "url": "https://www.ndtv.com/india-news/this-influencer-befriended-men-on-instagram-then-exorted-them-with-obscene-videos-12523653",
+        "title": "This Influencer Befriended Men On Instagram, Then Exorted Them With Obscene Videos",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.ladbible.com/entertainment/film/werwulf-film-fake-blood-walkouts-777507-20261228",
+        "title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3093
+      },
+      {
+        "url": "https://www.appeal-democrat.com/opinion/the-appeal-democrat-s-top-ten-films-of-2026/article_2bd9dd10-9164-4117-b217-af2ebb74470c.html",
+        "title": "The Appeal-Democrat’s top ten films of 2026",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://slate.com/culture/2026/12/harry-potter-tv-series-hbo-show-review-jk-rowling-episode-1-2-philosophers-stone.html",
+        "title": "HBO’s series captures something that’s long been missing.",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 7164
+      },
+      {
+        "url": "https://news.bloombergtax.com/daily-tax-report/irs-issues-final-regulations-excluding-certain-property-dispositions-from-deduction-eligible-income",
+        "title": "IRS Issues Final Regulations Excluding Certain Property Dispositions from Deduction Eligible Income",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 937
+      },
+      {
+        "url": "https://www.newsbytesapp.com/news/business/india-introduces-3-bills-to-update-intellectual-property-rules/tldr",
+        "title": "India introduces 3 bills to update intellectual property rules",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+        "title": "The Guardian view on Trump and Cuba: this president is normalising rogue state behaviour",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3662
+      },
+      {
+        "url": "https://www.deccanherald.com/world/rest-of-world/machete-protests-closed-gates-foil-sheikh-hasinas-return-bid-dhaka-questions-delhis-role-4270653",
+        "title": "Machete protests and closed gates foil return bid to Bangladesh",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 7304
+      },
+      {
+        "url": "https://9to5mac.com/2026/12/28/whatsapp-is-bringing-post-quantum-protection-to-iphone-users/",
+        "title": "quantum protection to iPhone users",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2170
+      },
+      {
+        "url": "https://www.thedailybeast.com/donald-trump-hit-with-humiliating-nickname-for-his-new-war",
+        "title": "Trump Hit With Humiliating Nickname for His New War",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3495
+      },
+      {
+        "url": "https://www.deccanchronicle.com/nation/nadda-accuses-opposition-of-holding-rs-to-ransom-2018244",
+        "title": "Nadda Accuses Opposition Of Holding RS To Ransom",
+        "status": "rejected",
+        "gnews_date": "2026-12-28",
+        "publisher_date": null
+      },
+      {
+        "url": "https://wtop.com/world/2026/12/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-in-the-capital-kyiv/",
+        "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 5042
+      },
+      {
+        "url": "https://economictimes.indiatimes.com/industry/auto/auto-news/govt-seeks-to-clear-air-on-concerns-over-vehicle-classification/articleshow/137120018.cms",
+        "title": "Govt seeks to clear air on concerns over vehicle classification",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3249
+      },
+      {
+        "url": "https://www.greaterkashmir.com/srinagar/smart-city-project-has-added-to-difficulties-of-city-residents-ali-muhammad-sagar-12958385",
+        "title": "Smart City Project has added to difficulties of city residents: Ali Muhammad Sagar",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3457
+      },
+      {
+        "url": "https://krdo.com/news/2026/12/28/scheels-commits-250000-to-help-improve-pineries-open-space/",
+        "title": "SCHEELS commits $250,000 to help improve Pineries Open Space",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 1448
+      },
+      {
+        "url": "https://www.defensenews.com/newsletters/daily-news-roundup/2026/12/28/pentagon-reinforced-guantanamo-bay-ahead-of-us-strikes-on-cuba/",
+        "title": "Pentagon reinforced Guantanamo Bay ahead of US strikes on Cuba",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2586
+      },
+      {
+        "url": "https://www.thedailybeast.com/camryn-manheim-reveals-110-pound-weight-loss-on-glp-1s-and-facelift",
+        "title": "‘Law & Order’ Star Says GLP-1 Forced Her to Get Surgery",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3815
+      },
+      {
+        "url": "https://www.latimes.com/lifestyle/story/2026-12-28/kwanzaa-marks-60-years-as-cities-plan-public-celebrations",
+        "title": "Kwanzaa marks 60 years as cities plan public celebrations",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 6184
+      },
+      {
+        "url": "https://heavy.com/sports/nba/oklahoma-city-thunder/the-athletic-lists-stunning-trade-deadline-need-for-the-oklahoma-city-thunder/",
+        "title": "The Athletic Lists Stunning Trade Deadline Need for the Oklahoma City Thunder",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2233
+      },
+      {
+        "url": "https://www.thedailybeast.com/trump-80-sparks-alarm-as-eyelids-droop-in-front-of-cameras",
+        "title": "Trump, 80, Sparks Alarm as Eyelids Droop in Front of Cameras",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3110
+      },
+      {
+        "url": "https://www.manilatimes.net/2026/12/29/tmt-newswire/pr-newswire/acrobiosystems-and-bioseedin-jointly-launch-the-design-to-deal-global-ai-protein-drug-design-challenge/2498357",
+        "title": "ACROBiosystems and bioSeedin Jointly Launch the \"Design to Deal\" Global AI Protein Drug Design Challenge",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 7496
+      }
+    ],
+    "free_plan_content_note": "The GNews Free API excerpt is not treated as full article text; publisher pages are extracted separately.",
+    "accepted_articles": [
+      {
+        "title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+        "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+        "published_date": "2026-12-28",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+        "url": "https://www.essentiallysports.com/nfl-legends-news-aint-no-giving-this-one-more-year-michael-irvin-goes-on-furious-rant-and-gives-up-on-cowboys/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Client Challenge",
+        "url": "https://www.racingpost.com/sport/football-tips/efl/southampton-vs-west-ham-predictions-predictions-team-news-odds-betting-tips-bet-builder-ayrH19K1KxWA/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "gnews_publishedAt",
+        "full_text_available": true
+      },
+      {
+        "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+        "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+        "published_date": "2026-12-28",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Virginia Losing Former Kentucky Player of the Year",
+        "url": "https://heavy.com/sports/college-football/virginia-xavier-brown-kentucky-player-year-transfer-portal/",
+        "published_date": "2026-12-28",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Ontario man, 73, accused of stealing $23K Rolex from cruise ship jewelry store charged in Florida",
+        "url": "https://nationalpost.com/news/canada/ontario-man-cruise-ship-rolex-theft-florida/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Maryland lawmakers react to U.S. strikes on Cuba",
+        "url": "https://foxbaltimore.com/news/local/maryland-lawmakers-react-strikes-cuba",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Dan Lanning Breaks Silence on Dakorien Moore as Oregon WR’s Brutal Shot at Alamo Bowl Opponent Goes Viral: “The Game Has to Be Played”",
+        "url": "https://www.essentiallysports.com/ncaa-college-football-news-dan-lanning-puts-dakorien-moore-on-notice-after-oregon-wrs-brutal-shot-at-alamo-bowl-opponent-goes-viral-dakorien-moore/",
+        "published_date": "2026-12-28",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Avengers Doomsday box office collection day 12: How much it needs to become highest-grossing Hollywood film in India?",
+        "url": "https://www.livemint.com/entertainment/avengers-doomsday-box-office-collection-day-12-how-much-it-needs-to-become-highest-grossing-hollywood-film-in-india-11798481793064.html",
+        "published_date": "2026-12-28",
+        "topic": "entertainment",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Siyad Koker: How a producer's instinct for good stories brought success in the 80s and 90s",
+        "url": "https://www.onmanorama.com/entertainment/entertainment-news/2026/12/28/remembering-siyad-koker-malayalam-cinema-legacy.html",
+        "published_date": "2026-12-28",
+        "topic": "entertainment",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "The Guardian view on 50 years of punk: never mind the bollocks – its influence still plays out",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-50-years-of-punk-never-mind-the-bollocks-its-influence-still-plays-out",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Mayan: Chapter 1 – Beyond the Shadows OTT release date out: When and where to watch Jayasurya starrer Malayalam occult-thriller",
+        "url": "https://economictimes.indiatimes.com/entertainment/ott/mayan-chapter-1-beyond-the-shadows-ott-release-date-out-when-and-where-to-watch-jayasurya-starrer-malayalam-occult-thriller/articleshow/137119832.cms",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Queen Camilla set to mark major milestone without King Charles after skipping Christmas celebrations due to sickness",
+        "url": "https://pagesix.com/2026/12/28/royal-family/queen-camilla-set-to-mark-major-milestone-without-king-charles-after-skipping-christmas-celebrations-due-to-sickness/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+        "url": "https://www.ladbible.com/entertainment/film/werwulf-film-fake-blood-walkouts-777507-20261228",
+        "published_date": "2026-12-28",
+        "topic": "entertainment",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "HBO’s Harry Potter Surprised Me Completely",
+        "url": "https://slate.com/culture/2026/12/harry-potter-tv-series-hbo-show-review-jk-rowling-episode-1-2-philosophers-stone.html",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "IRS Issues Final Regulations Excluding Certain Property Dispositions from Deduction Eligible Income",
+        "url": "https://news.bloombergtax.com/daily-tax-report/irs-issues-final-regulations-excluding-certain-property-dispositions-from-deduction-eligible-income",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "The Guardian view on Trump and Cuba: this president is normalising rogue state behaviour",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Machete protests, closed gates foil Sheikh Hasina’s return bid; Dhaka questions Delhi’s role",
+        "url": "https://www.deccanherald.com/world/rest-of-world/machete-protests-closed-gates-foil-sheikh-hasinas-return-bid-dhaka-questions-delhis-role-4270653",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "WhatsApp is bringing post-quantum protection to iPhone users",
+        "url": "https://9to5mac.com/2026/12/28/whatsapp-is-bringing-post-quantum-protection-to-iphone-users/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Trump Hit With Humiliating Nickname for His New War",
+        "url": "https://www.thedailybeast.com/donald-trump-hit-with-humiliating-nickname-for-his-new-war",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+        "url": "https://wtop.com/world/2026/12/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-in-the-capital-kyiv/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Govt seeks to clear air on concerns over vehicle classification",
+        "url": "https://economictimes.indiatimes.com/industry/auto/auto-news/govt-seeks-to-clear-air-on-concerns-over-vehicle-classification/articleshow/137120018.cms",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Smart City Project has added to difficulties of city residents: Ali Muhammad Sagar",
+        "url": "https://www.greaterkashmir.com/srinagar/smart-city-project-has-added-to-difficulties-of-city-residents-ali-muhammad-sagar-12958385",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "SCHEELS commits $250,000 to help improve Pineries Open Space",
+        "url": "https://krdo.com/news/2026/12/28/scheels-commits-250000-to-help-improve-pineries-open-space/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Pentagon reinforced Guantanamo Bay ahead of US strikes on Cuba",
+        "url": "https://www.defensenews.com/newsletters/daily-news-roundup/2026/12/28/pentagon-reinforced-guantanamo-bay-ahead-of-us-strikes-on-cuba/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "âLaw & Orderâ Star Says GLP-1 Forced Her to Get Surgery",
+        "url": "https://www.thedailybeast.com/camryn-manheim-reveals-110-pound-weight-loss-on-glp-1s-and-facelift",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Kwanzaa marks 60 years as cities plan public celebrations",
+        "url": "https://www.latimes.com/lifestyle/story/2026-12-28/kwanzaa-marks-60-years-as-cities-plan-public-celebrations",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "The Athletic Lists Stunning Trade Deadline Need for the Oklahoma City Thunder",
+        "url": "https://heavy.com/sports/nba/oklahoma-city-thunder/the-athletic-lists-stunning-trade-deadline-need-for-the-oklahoma-city-thunder/",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Trump, 80, Sparks Alarm as Eyelids Droop in Front of Cameras",
+        "url": "https://www.thedailybeast.com/trump-80-sparks-alarm-as-eyelids-droop-in-front-of-cameras",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "ACROBiosystems and bioSeedin Jointly Launch the 'Design to Deal' Global AI Protein Drug Design Challenge",
+        "url": "https://www.manilatimes.net/2026/12/29/tmt-newswire/pr-newswire/acrobiosystems-and-bioseedin-jointly-launch-the-design-to-deal-global-ai-protein-drug-design-challenge/2498357",
+        "published_date": "2026-12-28",
+        "topic": "other",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      }
+    ]
+  },
+  "rss": {
+    "provider": "rss",
+    "requested_date": "2026-12-28",
+    "feeds": [
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+        "topic": "current_affairs",
+        "entries": 28,
+        "matching_date_entries": 2,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "topic": "current_affairs",
+        "entries": 40,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "topic": "sports",
+        "entries": 63,
+        "matching_date_entries": 1,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "topic": "entertainment",
+        "entries": 24,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "topic": "current_affairs",
+        "entries": 51,
+        "matching_date_entries": 4,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "topic": "current_affairs",
+        "entries": 21,
+        "matching_date_entries": 2,
+        "error": null
+      }
+    ],
+    "matching_date_entries": 9,
+    "accepted_date_verified_articles": 8,
+    "rejections": {
+      "page_feed_date_conflict:2026-12-27": 1
+    }
+  },
+  "gdelt": {
+    "provider": "gdelt",
+    "enabled": false,
+    "note": "Disabled by default; GNews is primary and RSS is supplementary."
+  },
+  "counts": {
+    "gnews_accepted": 30,
+    "rss_accepted": 8,
+    "gdelt_accepted": 0,
+    "combined_before_deduplication": 38,
+    "after_deduplication_before_cap": 36,
+    "after_balanced_cap": 16
+  },
+  "accepted_by_topic": {
+    "sports": 5,
+    "entertainment": 3,
+    "current_affairs": 4,
+    "other": 4
+  },
+  "missing_topics": [],
+  "full_text_available_by_topic": {
+    "sports": 5,
+    "entertainment": 3,
+    "current_affairs": 4,
+    "other": 4
+  },
+  "accepted_articles": [
+    {
+      "title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+      "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Avengers Doomsday box office collection day 12: How much it needs to become highest-grossing Hollywood film in India?",
+      "url": "https://www.livemint.com/entertainment/avengers-doomsday-box-office-collection-day-12-how-much-it-needs-to-become-highest-grossing-hollywood-film-in-india-11798481793064.html",
+      "published_date": "2026-12-28",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Indian courts have more than 50 million pending cases - can AI help?",
+      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+      "url": "https://www.essentiallysports.com/nfl-legends-news-aint-no-giving-this-one-more-year-michael-irvin-goes-on-furious-rant-and-gives-up-on-cowboys/",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+      "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Siyad Koker: How a producer's instinct for good stories brought success in the 80s and 90s",
+      "url": "https://www.onmanorama.com/entertainment/entertainment-news/2026/12/28/remembering-siyad-koker-malayalam-cinema-legacy.html",
+      "published_date": "2026-12-28",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
+      "url": "https://www.bbc.co.uk/news/videos/cqj9914kk88ko?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "Client Challenge",
+      "url": "https://www.racingpost.com/sport/football-tips/efl/southampton-vs-west-ham-predictions-predictions-team-news-odds-betting-tips-bet-builder-ayrH19K1KxWA/",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "gnews_publishedAt",
+      "full_text_available": true
+    },
+    {
+      "title": "Virginia Losing Former Kentucky Player of the Year",
+      "url": "https://heavy.com/sports/college-football/virginia-xavier-brown-kentucky-player-year-transfer-portal/",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+      "url": "https://www.ladbible.com/entertainment/film/werwulf-film-fake-blood-walkouts-777507-20261228",
+      "published_date": "2026-12-28",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Your rights to getting a refund on Christmas presents",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Ontario man, 73, accused of stealing $23K Rolex from cruise ship jewelry store charged in Florida",
+      "url": "https://nationalpost.com/news/canada/ontario-man-cruise-ship-rolex-theft-florida/",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Dan Lanning Breaks Silence on Dakorien Moore as Oregon WR’s Brutal Shot at Alamo Bowl Opponent Goes Viral: “The Game Has to Be Played”",
+      "url": "https://www.essentiallysports.com/ncaa-college-football-news-dan-lanning-puts-dakorien-moore-on-notice-after-oregon-wrs-brutal-shot-at-alamo-bowl-opponent-goes-viral-dakorien-moore/",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Maryland lawmakers react to U.S. strikes on Cuba",
+      "url": "https://foxbaltimore.com/news/local/maryland-lawmakers-react-strikes-cuba",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Yomif Kejelcha: The other sub-two hour marathon runner",
+      "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

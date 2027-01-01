@@ -1,0 +1,204 @@
+{
+  "puzzle_id": "training-1",
+  "news_date": "2026-12-26",
+  "grid": [
+    "##H#####A",
+    "LIONS###T",
+    "##R##V##L",
+    "B#N##E##A",
+    "R#EVERTON",
+    "O#T##M##T",
+    "WESTHAM#A",
+    "N########",
+    "SAINTS###"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "HORNETS",
+      "clue": "Charles Lee's basketball squad that enjoyed a strong stretch around Christmas.",
+      "topic": "sports",
+      "source": {
+        "title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+        "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "ATLANTA",
+      "clue": "Destination for the Hornets on Saturday",
+      "topic": "sports",
+      "source": {
+        "title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+        "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "LIONS",
+      "clue": "Dan Campbell's squad playing the N.Y. Giants in Week 16",
+      "topic": "sports",
+      "source": {
+        "title": "Odds Detroit Lions Beat New York Giants in Week 16",
+        "url": "https://www.si.com/nfl/lions/onsi/odds-detroit-lions-beat-new-york-giants-week-16-2026",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "VERMA",
+      "clue": "Batter who reached 1,000 T20I runs in a calendar year against South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "Shafali Verma makes history, joins elite India club with 1000 T20I runs in 2026",
+        "url": "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "BROWNS",
+      "clue": "NFL franchise whose rookie year encounters included top overall pick Fernando Mendoza.",
+      "topic": "sports",
+      "source": {
+        "title": "Browns ‘Uber-Talented’ Rookie Gets Surprise Nod",
+        "url": "https://heavy.com/sports/nfl/cleveland-browns/uber-talented-rookie-gets-surprise-nod/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "EVERTON",
+      "clue": "Team defeated 2-0 by Sunderland on Boxing Day in the Premier League.",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League: Sunderland Stun Everton, Spurs Beat Bournemouth",
+        "url": "https://www.lokmattimes.com/other-sports/premier-league-sunderland-stun-everton-spurs-beat-bournemouth-a001-w02/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "WESTHAM",
+      "clue": "Club where Kyle Walker-Peters is back training with the first-team",
+      "topic": "sports",
+      "source": {
+        "title": "West Ham have discovered a new dimension to Airidas Golambeckis' game",
+        "url": "https://www.yardbarker.com/soccer/articles/west_ham_have_discovered_a_new_dimension_to_airidas_golambeckis_game/s1_17889_44762510",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SAINTS",
+      "clue": "Opponents of the Arizona Cardinals in Week 16",
+      "topic": "sports",
+      "source": {
+        "title": "How Cardinals' Last Loss Raised Major Red Flags",
+        "url": "https://www.si.com/nfl/cardinals/onsi/how-arizona-cardinals-last-loss-raised-major-red-flags",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "ROOKIE"
+        },
+        {
+          "word": "5D",
+          "guess": "ROOKIE"
+        },
+        {
+          "word": "5D",
+          "guess": "ROOKIE"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "6A",
+          "guess": "PREMIER"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

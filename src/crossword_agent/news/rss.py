@@ -7,7 +7,7 @@ import requests
 
 from ..models.schemas import NewsArticle
 from .extractor import ArticleExtractor
-from .normalizer import article_id_for, parse_publication_date
+from .normalizer import article_id_for, infer_topic, parse_publication_date
 
 
 def _local_name(tag: str) -> str:
@@ -83,7 +83,7 @@ class RSSProvider:
                 title=page.title or headline,
                 url=article_url,
                 published_date=feed_date,
-                topic=topic,
+                topic=infer_topic(headline, page.text, default="other", source_category=topic),
                 headline=headline,
                 full_text=page.text,
                 full_text_available=bool(page.text),

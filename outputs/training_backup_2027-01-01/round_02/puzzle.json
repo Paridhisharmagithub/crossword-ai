@@ -1,0 +1,204 @@
+{
+  "puzzle_id": "training-2",
+  "news_date": "2026-12-27",
+  "grid": [
+    "##PUNE###",
+    "##A###P#O",
+    "MERCK#O#N",
+    "O#I###R#E",
+    "D#SWIFT#P",
+    "E#####L#L",
+    "R#####A#U",
+    "N#VIKINGS",
+    "A#####D##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "PUNE",
+      "clue": "Location of the Maharashtra Cricket Association Stadium where India played Sri Lanka",
+      "topic": "sports",
+      "source": {
+        "title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+        "url": "https://www.indiatvnews.com/sports/cricket/really-enjoyed-it-vaibhav-sooryavanshi-opens-up-after-stellar-show-against-sri-lanka-in-pune-2026-12-27-1063006",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "PARIS",
+      "clue": "European capital where the historic BHV department store is closing after 170 years",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Historic Paris BHV department store closes after 170 years",
+        "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "PORTLAND",
+      "clue": "Team that was scheduled to play against the Pistons on Sunday while Jalen Duren was out",
+      "topic": "other",
+      "source": {
+        "title": "Jalen Duren (hamstring) out Sunday vs. Portland",
+        "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/jalen-duren-hamstring-out-sunday-vs-portland",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "ONEPLUS",
+      "clue": "Brand offering affordable ANC earbuds under ₹3,500 alongside realme and OPPO",
+      "topic": "entertainment",
+      "source": {
+        "title": "Your commute is loud enough already, so these 5 ANC earbuds under ₹3,500 promise some peace without muddying your music",
+        "url": "https://www.hindustantimes.com/technology/your-commute-is-loud-enough-already-so-these-5-anc-earbuds-under-3-500-promise-some-peace-without-muddying-your-music-101798394085631.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "MERCK",
+      "clue": "Pharmaceutical maker collaborating with Moderna on a Phase 3 trial cancer vaccine",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cancer Vaccines Are Making Big Strides: Here's What Changed in 2026",
+        "url": "https://www.timesnownews.com/technology-science/science/cancer-vaccines-are-making-big-strides-what-changed-in-2026-article-156731320",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "MODERNA",
+      "clue": "Company partnering with Merck on an mRNA cancer vaccine targeting melanoma recurrence",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cancer Vaccines Are Making Big Strides: Here's What Changed in 2026",
+        "url": "https://www.timesnownews.com/technology-science/science/cancer-vaccines-are-making-big-strides-what-changed-in-2026-article-156731320",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "SWIFT",
+      "clue": "Pop megastar who released the deluxe album The Life of a Showgirl: The Encore",
+      "topic": "entertainment",
+      "source": {
+        "title": "How deluxe albums like Taylor Swift's are keeping us hooked",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "VIKINGS",
+      "clue": "Football team that suffered a 17-10 defeat against the Washington Commanders in Week 16",
+      "topic": "sports",
+      "source": {
+        "title": "Kevin O'Connell's Wardrobe Choice Upsets Vikings Fans",
+        "url": "https://www.si.com/onsi/jerseys/news/kevin-o-connell-wardrobe-choice-upsets-vikings-fans",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PLAY"
+        },
+        {
+          "word": "1A",
+          "guess": "PLAY"
+        },
+        {
+          "word": "1A",
+          "guess": "PLAY"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "5A",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "5A",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "5A",
+          "guess": "ALBUM"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "YEARS"
+        },
+        {
+          "word": "1D",
+          "guess": "YEARS"
+        },
+        {
+          "word": "1D",
+          "guess": "YEARS"
+        },
+        {
+          "word": "1D",
+          "guess": "YEARS"
+        },
+        {
+          "word": "1D",
+          "guess": "YEARS"
+        },
+        {
+          "word": "1D",
+          "guess": "YEARS"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}
