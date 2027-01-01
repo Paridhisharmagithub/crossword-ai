@@ -35,6 +35,9 @@ class FakeLLM:
         if "Items:\n" in user_prompt:
             payload = json.loads(user_prompt.split("Items:\n", 1)[1])
             return {"verifications": [{"candidate_id": item["candidate_id"], "supported": True, "reason": "Fixture evidence matches."} for item in payload]}
+        if "Records:" in user_prompt:
+            payload = json.loads(user_prompt.split("Records:", 1)[1])
+            return {"verifications": [{"candidate_id": item["candidate_id"], "supported": True, "reason": "Fixture evidence matches."} for item in payload]}
         raise AssertionError(f"Unexpected LLM prompt: {user_prompt[:100]}")
 
 

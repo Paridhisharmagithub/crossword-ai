@@ -1,0 +1,26 @@
+Add these lines to your EXISTING .env. Do not replace your Groq/OpenAI-compatible LLM settings.
+
+# GNews historical news discovery
+GNEWS_API_KEY=PASTE_YOUR_GNEWS_KEY_HERE
+GNEWS_FREE_PLAN=true
+GNEWS_LANGUAGE=en
+# Leave blank for worldwide sources. `in` filters source country, not story subject.
+GNEWS_COUNTRY=
+GNEWS_MAX_ARTICLES_PER_REQUEST=10
+GNEWS_PAGES_PER_TOPIC=2
+GNEWS_REQUIRE_FULL_TEXT=true
+GNEWS_TIMEOUT_SECONDS=25
+
+# News collection
+NEWS_MIN_ARTICLES=5
+NEWS_TARGET_ARTICLES=12
+NEWS_MAX_TOTAL_ARTICLES=16
+NEWS_CACHE_ENABLED=true
+GDELT_ENABLED=false
+
+Keep your existing:
+OPENAI_API_KEY=...       # Groq key if using Groq
+OPENAI_BASE_URL=...      # https://api.groq.com/openai/v1 for Groq
+OPENAI_MODEL=...         # e.g. openai/gpt-oss-120b
+
+Never commit or share .env.

@@ -9,8 +9,8 @@ from .evidence_verifier import EvidenceVerifier
 
 
 class CreatorService:
-    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 5, candidate_pool_size: int = 35):
-        self.generator = CandidateGenerator(llm, batch_size=batch_size)
+    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, candidate_pool_size: int = 12, article_text_chars: int = 1000, candidate_max_tokens: int = 700):
+        self.generator = CandidateGenerator(llm, batch_size=batch_size, article_text_chars=article_text_chars, max_tokens=candidate_max_tokens)
         self.clue_generator = ClueGenerator(llm)
         self.verifier = EvidenceVerifier(llm)
         self.selector = CandidateSelector()
@@ -55,17 +55,30 @@ class CreatorService:
             )
         # Generate and semantically review clues only for the best candidate pool, keeping API use bounded.
         pool = ranked[: self.candidate_pool_size]
-        self.clue_generator.generate(pool, article_map, policy.to_dict())
-        clue_verified = self.verifier.verify_clues(pool, article_map)
+        try:
+            self.clue_generator.generate(pool, article_map, policy.to_dict())
+            clue_verified = self.verifier.verify_clues(pool, article_map)
+        except Exception:
+            self.last_diagnostics["clue_generation"] = self.clue_generator.last_report
+            self.last_diagnostics["clue_verification"] = self.verifier.last_clue_report
+            raise
         selected = self.selector.score(clue_verified, policy)
-        self.last_diagnostics["clue_verification"] = {
+        self.last_diagnostics["clue_generation"] = self.clue_generator.last_report
+        self.last_diagnostics["clue_verification"] = self.verifier.last_clue_report
+        self.last_diagnostics["clue_verification"].update({
             "clue_candidates_reviewed": len(pool),
             "clue_pairs_verified": len(clue_verified),
             "final_selected_candidates": len(selected),
-        }
+        })
         if len(selected) < 8:
             raise RuntimeError(
-                f"Only {len(selected)} answer/clue pairs passed verification; collect more date-verified articles. "
-                "The system will not invent answers or weaken the source/date rules."
+                f"Only {len(selected)} answer/clue pairs passed verification. "
+                f"Clues assigned={self.clue_generator.last_report.get('clues_assigned', 0)}; "
+                f"deterministic clue rejections={self.verifier.last_clue_report.get('deterministic_rejections', {})}; "
+                f"semantic supported={self.verifier.last_clue_report.get('semantic_supported', 0)}; "
+                f"semantic rejected={self.verifier.last_clue_report.get('semantic_rejected', 0)}; "
+                f"missing verdicts={len(self.verifier.last_clue_report.get('missing_verdicts', []))}; "
+                f"API errors={len(self.verifier.last_clue_report.get('api_errors', []))}. "
+                "Inspect candidate_diagnostics.json for details. The system will not invent answers or weaken source/date rules."
             )
         return selected

@@ -6,12 +6,12 @@ A Python implementation of the dubdub AI Engineer assignment: a news-grounded cr
 
 ## What the system does
 
-1. Collects date-specific news using GDELT and configured RSS feeds.
+1. Collects date-specific news using GNews and configured RSS feeds (GDELT is optional).
 2. Extracts article text and retains only stories with a date verified from article metadata or an explicit RSS publication date.
 3. Uses an LLM to extract answer candidates, write clues, and provide verbatim evidence excerpts.
 4. Deterministically rejects unsupported answers, invalid dates, unsupported topics, malformed answers, and clues that contain their answer.
 5. Uses a Python backtracking/beam-search crossword builder to fit exactly eight connected entries into a 9x9 grid.
-6. Runs the same puzzle through three fixed LLM player personas. All see every headline, but each sees full text only for its permitted topic. The player receives a masked board and never receives the answer key.
+6. Runs the same puzzle through three fixed rule-based player personas by default. They see every headline, but each sees full text only for its permitted topic. Optional LLM players require explicit opt-in in settings; the player receives a masked board and never receives the answer key.
 7. Scores guesses in Python, including consecutive-miss limits and crossing-letter reveals.
 8. Updates the creator's persistent policy after each training round. The player personas and prompts remain fixed.
 9. Writes the five-round improvement log and three final JSON puzzles in the assignment's format.
@@ -19,7 +19,7 @@ A Python implementation of the dubdub AI Engineer assignment: a news-grounded cr
 ## Architecture
 
 ```text
-GDELT + RSS
+GNews + RSS (GDELT optional)
     |
     v
 Date-verified articles --> article extraction / topic labels
@@ -54,8 +54,9 @@ The LLM is used for language understanding and solving. Python enforces the stru
 ## Requirements
 
 - Python 3.12 recommended (3.12–3.13 supported)
-- An OpenAI-compatible Chat Completions API key for live training and final generation
-- Internet access for GDELT, RSS feeds, article extraction, and the LLM API
+- An OpenAI-compatible Chat Completions API key for live creator agents (Groq works with the configured compatible endpoint; default player simulation makes no LLM calls)
+- A GNews API key for date-filtered historical news discovery
+- Internet access for GNews, RSS feeds, publisher-page extraction, and the LLM API
 
 The code uses `requests` directly for the LLM endpoint. By default it uses `https://api.openai.com/v1` and model `gpt-4.1-mini`. `trafilatura` provides cleaner article extraction when installed; a basic Python standard-library fallback is included for testing and sites where that package is unavailable.
 
@@ -70,16 +71,37 @@ pip install -e ".[dev]"
 Copy-Item .env.example .env
 ```
 
-Open `.env` and add your API key:
+Open `.env` and configure both the LLM provider and GNews:
 
 ```text
-OPENAI_API_KEY=your_real_key_here
-OPENAI_MODEL=gpt-4.1-mini
-# Optional for an OpenAI-compatible provider:
-# OPENAI_BASE_URL=https://api.openai.com/v1
+# Example: Groq for the LLM
+OPENAI_API_KEY=gsk_your_groq_key
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_MODEL=openai/gpt-oss-120b
+
+# GNews for historical news discovery
+GNEWS_API_KEY=your_gnews_api_key
+GNEWS_FREE_PLAN=true
+GNEWS_LANGUAGE=en
+GNEWS_COUNTRY=
+GNEWS_MAX_ARTICLES_PER_REQUEST=10
+GNEWS_PAGES_PER_TOPIC=2
+GNEWS_REQUIRE_FULL_TEXT=true
+
+NEWS_MIN_ARTICLES=5
+NEWS_TARGET_ARTICLES=12
+NEWS_MAX_TOTAL_ARTICLES=16
+NEWS_CACHE_ENABLED=true
+GDELT_ENABLED=false
+LLM_TPM_LIMIT=8000
+LLM_TPM_SAFETY_MARGIN=0.20
+LLM_DAILY_REQUEST_BUDGET=400
+GNEWS_MIN_REQUEST_INTERVAL_SECONDS=1.2
 ```
 
-Do not commit `.env` or share your API key. `.env` is git-ignored.
+Keep your actual `.env` private; it is git-ignored. Never paste either API key into source code or a chat. `GNEWS_COUNTRY` is a source-country filter, not a filter on the story's subject. Leave it blank for wider international coverage; set it to `in` to prefer India-based publishers.
+
+The GNews Free plan currently has a 100-request/day quota, up to 10 articles per request, a 12-hour data delay, a 30-day historical window, and 250-character API content excerpts. The application fetches original publisher pages separately and, by default, admits only stories with extractable full text into the shared player corpus; it does not treat the 250-character API excerpt as a full article. See [GNews Search endpoint](https://gnews.io/docs/search-endpoint), [Article Availability](https://gnews.io/docs/article-availability), and [Pricing](https://gnews.io/pricing).
 
 On macOS/Linux, create and activate a virtual environment with `python3.12 -m venv .venv` and `source .venv/bin/activate`.
 
@@ -93,7 +115,21 @@ python -m crossword_agent.main demo
 
 This exercises the player game engine and output serialization using the assignment's fictional starter sample. It does not call the news provider or LLM and does not count as an assignment training/final run.
 
-### 2. Run the five training rounds
+### 2. Check the news source before spending LLM tokens
+
+```bash
+python -m crossword_agent.main news-check --date 2026-12-26
+```
+
+This runs GNews/RSS discovery, verifies dates, extracts publisher pages, saves diagnostics, and makes no LLM calls. It also caches a successful date collection. Use `--refresh` to bypass a successful cache:
+
+```bash
+python -m crossword_agent.main news-check --date 2026-12-26 --refresh
+```
+
+Diagnostics and cached articles are written under `outputs/news_check/` and `data/cache/news/` respectively. A failed/insufficient collection is not cached.
+
+### 3. Run the five training rounds
 
 ```bash
 python -m crossword_agent.main train
@@ -127,7 +163,21 @@ python -m crossword_agent.main train --dates 2026-12-26,2026-12-27,2026-12-28,20
 
 Exactly five distinct dates are required, and they must not overlap the configured final dates.
 
-### 3. Generate the three final puzzles
+Successful LLM responses and successful date-verified news collections are cached. Training state is recorded in `outputs/training/manifest.json`; resume after an interrupted round with:
+
+```bash
+python -m crossword_agent.main train --resume
+```
+
+To deliberately discard training rounds and restart from the initial policy:
+
+```bash
+python -m crossword_agent.main train --reset
+```
+
+The shared LLM client serializes requests per model, reserves prompt plus completion tokens against a conservative sliding-minute budget, and retries temporary rate limits after the provider reset. Player simulation makes zero Groq requests by default.
+
+### 4. Generate the three final puzzles
 
 ```bash
 python -m crossword_agent.main final
@@ -143,7 +193,7 @@ python -m crossword_agent.main final --compare-baseline
 
 The three submission files are written to `outputs/final/final-1.json`, `final-2.json`, and `final-3.json`. The run also refreshes `reports/design_decisions.md` and `outputs/design_report.md` with the actual training history and any paired comparison results.
 
-### 4. Validate final files with the supplied checker
+### 5. Validate final files with the supplied checker
 
 ```bash
 python -m crossword_agent.main validate
@@ -157,7 +207,7 @@ python check_puzzle.py outputs/final/final-1.json outputs/final/final-2.json out
 
 A final JSON must pass the supplied checker before submission.
 
-### 5. Run tests
+### 6. Run tests
 
 ```bash
 pytest

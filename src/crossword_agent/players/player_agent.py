@@ -90,6 +90,7 @@ class RuleBasedPlayer:
         )
         tokens = [token.upper() for token in re.findall(r"\b[A-Za-z]{3,9}\b", public_text)]
         counts = Counter(tokens)
+        text_lower = public_text.lower()
         clue_tokens_by_word = {
             word["id"]: {
                 token.lower()
@@ -109,12 +110,17 @@ class RuleBasedPlayer:
                 overlap = sum(1 for clue_token in clue_tokens if clue_token in token.lower() or token.lower() in clue_token)
                 # The word itself may be present in a headline/body. This is an imperfect
                 # simulated player, but it still cannot inspect the private answer key.
-                score = 0.2 + min(frequency, 3) * 0.03 + overlap * 0.05
+                # Use clue meaning tokens and visible crossings; headlines are public,
+                # while full text in game_view is already restricted by information_access.
+                clue_hits = sum(1 for clue_token in clue_tokens if clue_token in text_lower)
+                score = min(frequency, 3) * 0.025 + overlap * 0.08 + clue_hits * 0.035
+                revealed = sum(letter != "." for letter in pattern)
+                score += revealed * 0.035
                 if best is None or score > best[0]:
                     best = (score, word["id"], token)
-        if best and best[0] >= 0.23:
+        if best and best[0] >= 0.18:
             return best[1], best[2]
-        # Choose a word and submit a blank: the game engine counts it as a miss.
+        # A blank is preferable to a guess with no public evidence.
         return unsolved[0]["id"], ""
 
     @staticmethod

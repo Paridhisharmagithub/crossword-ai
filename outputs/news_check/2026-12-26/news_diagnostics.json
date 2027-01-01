@@ -1,0 +1,621 @@
+{
+  "requested_date": "2026-12-26",
+  "minimum_required": 5,
+  "target_articles": 12,
+  "cache": {
+    "used": false,
+    "enabled": true
+  },
+  "gnews": {
+    "provider": "gnews",
+    "requested_date": "2026-12-26",
+    "enabled": true,
+    "plan_assumption": "free",
+    "date_window_ist": {
+      "from": "2026-12-26T00:00:00+05:30",
+      "to": "2026-12-26T23:59:59+05:30"
+    },
+    "freshness_window_complete": true,
+    "max_articles_per_request": 10,
+    "pages_per_topic_limit": 2,
+    "requests_made": 5,
+    "queries": [
+      {
+        "topic": "sports",
+        "page": 1,
+        "query": "(cricket OR football OR tennis OR basketball OR sports OR tournament OR match)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 3170,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      },
+      {
+        "topic": "entertainment",
+        "page": 1,
+        "query": "(film OR movie OR music OR actor OR singer OR celebrity OR concert)",
+        "requested_max": 10,
+        "http_status": 429,
+        "total_articles": 0,
+        "returned_articles": 0,
+        "error": {
+          "errors": [
+            "You sent too many requests per second, so this request was blocked. Wait 1 second, then retry more slowly: the rate limit of each plan is on https://gnews.io/docs/error-handling#too-many-requests"
+          ]
+        }
+      },
+      {
+        "topic": "current_affairs",
+        "page": 1,
+        "query": "(politics OR government OR business OR economy OR technology OR election)",
+        "requested_max": 10,
+        "http_status": 429,
+        "total_articles": 0,
+        "returned_articles": 0,
+        "error": {
+          "errors": [
+            "You sent too many requests per second, so this request was blocked. Wait 1 second, then retry more slowly: the rate limit of each plan is on https://gnews.io/docs/error-handling#too-many-requests"
+          ]
+        }
+      },
+      {
+        "topic": "other",
+        "page": 1,
+        "query": "(science OR health OR climate OR education OR environment OR space)",
+        "requested_max": 10,
+        "http_status": 429,
+        "total_articles": 0,
+        "returned_articles": 0,
+        "error": {
+          "errors": [
+            "You sent too many requests per second, so this request was blocked. Wait 1 second, then retry more slowly: the rate limit of each plan is on https://gnews.io/docs/error-handling#too-many-requests"
+          ]
+        }
+      },
+      {
+        "topic": "sports",
+        "page": 2,
+        "query": "(cricket OR football OR tennis OR basketball OR sports OR tournament OR match)",
+        "requested_max": 10,
+        "http_status": 200,
+        "total_articles": 3170,
+        "returned_articles": 10,
+        "error": null,
+        "information": {
+          "realTimeArticles": {
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
+          }
+        }
+      }
+    ],
+    "raw_unique_article_records": 20,
+    "publisher_pages_extracted": 20,
+    "accepted_date_verified_articles": 18,
+    "accepted_by_topic": {
+      "sports": 18
+    },
+    "full_text_available_by_topic": {
+      "sports": 18
+    },
+    "rejections": {
+      "publisher_full_text_unavailable": 1,
+      "publisher_page_gnews_date_conflict:2026-12-27": 1
+    },
+    "publisher_extraction": [
+      {
+        "url": "https://www.yardbarker.com/soccer/articles/west_ham_have_discovered_a_new_dimension_to_airidas_golambeckis_game/s1_17889_44762510",
+        "title": "West Ham have discovered a new dimension to Airidas Golambeckis' game",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 6440
+      },
+      {
+        "url": "https://www.essentiallysports.com/nfl-active-news-cal-gm-ron-rivera-set-to-hold-office-as-nfl-hearing-officer-despite-heavy-workload-concerns/",
+        "title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2635
+      },
+      {
+        "url": "https://www.si.com/nfl/cardinals/onsi/how-arizona-cardinals-last-loss-raised-major-red-flags",
+        "title": "How Cardinals' Last Loss Raised Major Red Flags",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3313
+      },
+      {
+        "url": "https://heavy.com/sports/college-football/unc-tar-heels/bill-belichick-dukes-mayo-bowl-watch/",
+        "title": "How to Watch Bill Belichick’s Bowl Debut: Duke’s Mayo Bowl TV, Live Stream",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3898
+      },
+      {
+        "url": "https://cricketaddictor.com/fantasy-cricket/thu-vs-ren-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-bbl-2026-match-14-467482/",
+        "title": "THU vs REN Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- BBL 2026, Match 14",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4342
+      },
+      {
+        "url": "https://www.si.com/nfl/lions/onsi/odds-detroit-lions-beat-new-york-giants-week-16-2026",
+        "title": "Odds Detroit Lions Beat New York Giants in Week 16",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4104
+      },
+      {
+        "url": "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26",
+        "title": "Shafali Verma makes history, joins elite India club with 1000 T20I runs in 2026",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3082
+      },
+      {
+        "url": "https://www.lokmattimes.com/other-sports/premier-league-sunderland-stun-everton-spurs-beat-bournemouth-a001-w02/",
+        "title": "Premier League: Sunderland Stun Everton, Spurs Beat Bournemouth",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4426
+      },
+      {
+        "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+        "title": "point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2917
+      },
+      {
+        "url": "https://cricketaddictor.com/fantasy-cricket/ind-vs-sl-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-sri-lanka-tour-of-india-2026-3rd-t20i-467483/",
+        "title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 4323
+      },
+      {
+        "url": "https://sports.ndtv.com/cricket/why-should-there-be-a-limit-sadagoppan-ramesh-wants-kohli-to-continue-playing-beyond-2027-wc-12514149",
+        "title": "Ex-India Star Backs Virat Kohli To Play Beyond 2027 World Cup",
+        "status": "rejected",
+        "gnews_date": "2026-12-26",
+        "publisher_date": null
+      },
+      {
+        "url": "https://www.nbcsports.com/watch/watch/premier-league/extended-highlights-hull-city-1-liverpool-1-matchweek-17",
+        "title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 178
+      },
+      {
+        "url": "https://heavy.com/sports/nfl/cleveland-browns/uber-talented-rookie-gets-surprise-nod/",
+        "title": "Browns 'Uber-Talented' Rookie Gets Surprise Nod",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2128
+      },
+      {
+        "url": "https://nypost.com/2026/12/26/health/23-year-old-dies-from-tick-disease-youve-probably-never-heard-of/",
+        "title": "23-year-old dies from tick disease you’ve probably never heard of",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 3552
+      },
+      {
+        "url": "https://www.skysports.com/football/news/13627527/spurs-boss-roberto-de-zerbi-says-omar-marmoush-has-not-delivered-at-required-level-with-attacking-issues-in-focus",
+        "title": "Spurs boss Roberto De Zerbi says Omar Marmoush has not delivered at required level with attacking issues in focus",
+        "status": "rejected",
+        "gnews_date": "2026-12-26",
+        "publisher_date": "2026-12-27"
+      },
+      {
+        "url": "https://www.theargus.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2946
+      },
+      {
+        "url": "https://www.lancashiretelegraph.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2946
+      },
+      {
+        "url": "https://www.oxfordmail.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2946
+      },
+      {
+        "url": "https://www.bournemouthecho.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2946
+      },
+      {
+        "url": "https://www.dailyecho.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "status": "accepted",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true,
+        "full_text_characters": 2946
+      }
+    ],
+    "free_plan_content_note": "The GNews Free API excerpt is not treated as full article text; publisher pages are extracted separately.",
+    "accepted_articles": [
+      {
+        "title": "West Ham have discovered a new dimension to Airidas Golambeckis' game",
+        "url": "https://www.yardbarker.com/soccer/articles/west_ham_have_discovered_a_new_dimension_to_airidas_golambeckis_game/s1_17889_44762510",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+        "url": "https://www.essentiallysports.com/nfl-active-news-cal-gm-ron-rivera-set-to-hold-office-as-nfl-hearing-officer-despite-heavy-workload-concerns/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "How Cardinals' Last Loss Raised Major Red Flags",
+        "url": "https://www.si.com/nfl/cardinals/onsi/how-arizona-cardinals-last-loss-raised-major-red-flags",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "How to Watch Bill Belichick’s Bowl Debut: Duke’s Mayo Bowl TV, Live Stream",
+        "url": "https://heavy.com/sports/college-football/unc-tar-heels/bill-belichick-dukes-mayo-bowl-watch/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "THU vs REN Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- BBL 2026, Match 14",
+        "url": "https://cricketaddictor.com/fantasy-cricket/thu-vs-ren-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-bbl-2026-match-14-467482/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Odds Detroit Lions Beat New York Giants in Week 16",
+        "url": "https://www.si.com/nfl/lions/onsi/odds-detroit-lions-beat-new-york-giants-week-16-2026",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Shafali Verma makes history, joins elite India club with 1000 T20I runs in 2026",
+        "url": "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Premier League: Sunderland Stun Everton, Spurs Beat Bournemouth",
+        "url": "https://www.lokmattimes.com/other-sports/premier-league-sunderland-stun-everton-spurs-beat-bournemouth-a001-w02/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+        "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+        "url": "https://cricketaddictor.com/fantasy-cricket/ind-vs-sl-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-sri-lanka-tour-of-india-2026-3rd-t20i-467483/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+        "url": "https://www.nbcsports.com/watch/watch/premier-league/extended-highlights-hull-city-1-liverpool-1-matchweek-17",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Browns ‘Uber-Talented’ Rookie Gets Surprise Nod",
+        "url": "https://heavy.com/sports/nfl/cleveland-browns/uber-talented-rookie-gets-surprise-nod/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "23-year-old dies from tick disease you’ve probably never heard of — as cases rise in the US",
+        "url": "https://nypost.com/2026/12/26/health/23-year-old-dies-from-tick-disease-youve-probably-never-heard-of/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "url": "https://www.theargus.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "url": "https://www.lancashiretelegraph.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "url": "https://www.oxfordmail.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "url": "https://www.bournemouthecho.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      },
+      {
+        "title": "Phil Parkinson likes the look of upwardly-mobile Wrexham after win at Stoke",
+        "url": "https://www.dailyecho.co.uk/sport/national/26848196.phil-parkinson-likes-look-upwardly-mobile-wrexham-win-stoke/",
+        "published_date": "2026-12-26",
+        "topic": "sports",
+        "date_source": "jsonld_datePublished",
+        "full_text_available": true
+      }
+    ]
+  },
+  "rss": {
+    "provider": "rss",
+    "requested_date": "2026-12-26",
+    "feeds": [
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+        "topic": "current_affairs",
+        "entries": 27,
+        "matching_date_entries": 1,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "topic": "current_affairs",
+        "entries": 38,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "topic": "sports",
+        "entries": 66,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "topic": "entertainment",
+        "entries": 24,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "topic": "current_affairs",
+        "entries": 51,
+        "matching_date_entries": 3,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "topic": "current_affairs",
+        "entries": 21,
+        "matching_date_entries": 1,
+        "error": null
+      }
+    ],
+    "matching_date_entries": 5,
+    "accepted_date_verified_articles": 4,
+    "rejections": {
+      "page_feed_date_conflict:2026-12-21": 1
+    }
+  },
+  "gdelt": {
+    "provider": "gdelt",
+    "enabled": false,
+    "note": "Disabled by default; GNews is primary and RSS is supplementary."
+  },
+  "counts": {
+    "gnews_accepted": 18,
+    "rss_accepted": 4,
+    "gdelt_accepted": 0,
+    "combined_before_deduplication": 22,
+    "after_deduplication_before_cap": 18,
+    "after_balanced_cap": 16
+  },
+  "accepted_by_topic": {
+    "sports": 12,
+    "current_affairs": 4
+  },
+  "full_text_available_by_topic": {
+    "sports": 12,
+    "current_affairs": 4
+  },
+  "accepted_articles": [
+    {
+      "title": "West Ham have discovered a new dimension to Airidas Golambeckis' game",
+      "url": "https://www.yardbarker.com/soccer/articles/west_ham_have_discovered_a_new_dimension_to_airidas_golambeckis_game/s1_17889_44762510",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "2026: Protests, viral one-liners and cricket - what got India talking this year",
+      "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+      "url": "https://www.essentiallysports.com/nfl-active-news-cal-gm-ron-rivera-set-to-hold-office-as-nfl-hearing-officer-despite-heavy-workload-concerns/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Boxing Day sales footfall down 11% year on year",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "How Cardinals' Last Loss Raised Major Red Flags",
+      "url": "https://www.si.com/nfl/cardinals/onsi/how-arizona-cardinals-last-loss-raised-major-red-flags",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "How to Watch Bill Belichick’s Bowl Debut: Duke’s Mayo Bowl TV, Live Stream",
+      "url": "https://heavy.com/sports/college-football/unc-tar-heels/bill-belichick-dukes-mayo-bowl-watch/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "THU vs REN Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- BBL 2026, Match 14",
+      "url": "https://cricketaddictor.com/fantasy-cricket/thu-vs-ren-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-bbl-2026-match-14-467482/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Odds Detroit Lions Beat New York Giants in Week 16",
+      "url": "https://www.si.com/nfl/lions/onsi/odds-detroit-lions-beat-new-york-giants-week-16-2026",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Shafali Verma makes history, joins elite India club with 1000 T20I runs in 2026",
+      "url": "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Premier League: Sunderland Stun Everton, Spurs Beat Bournemouth",
+      "url": "https://www.lokmattimes.com/other-sports/premier-league-sunderland-stun-everton-spurs-beat-bournemouth-a001-w02/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+      "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+      "url": "https://cricketaddictor.com/fantasy-cricket/ind-vs-sl-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-sri-lanka-tour-of-india-2026-3rd-t20i-467483/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+      "url": "https://www.nbcsports.com/watch/watch/premier-league/extended-highlights-hull-city-1-liverpool-1-matchweek-17",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Browns ‘Uber-Talented’ Rookie Gets Surprise Nod",
+      "url": "https://heavy.com/sports/nfl/cleveland-browns/uber-talented-rookie-gets-surprise-nod/",
+      "published_date": "2026-12-26",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

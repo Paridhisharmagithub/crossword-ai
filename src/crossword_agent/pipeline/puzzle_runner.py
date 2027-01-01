@@ -16,14 +16,16 @@ from ..utils import write_json
 
 
 class PuzzleRunner:
-    def __init__(self, settings: Settings, llm: OpenAICompatibleClient, use_llm_players: bool = True):
+    def __init__(self, settings: Settings, llm: OpenAICompatibleClient, use_llm_players: bool | None = None):
         self.settings = settings
         self.llm = llm
         self.news_service = NewsService(settings)
         self.creator = CreatorService(
             llm,
-            batch_size=int(settings.get("candidate_batch_size", 5)),
-            candidate_pool_size=int(settings.get("candidate_pool_size", 35)),
+            batch_size=int(settings.get("candidate_batch_size", 4)),
+            candidate_pool_size=int(settings.get("candidate_pool_size", 12)),
+            article_text_chars=int(settings.get("candidate_article_text_chars", 1000)),
+            candidate_max_tokens=int(settings.get("candidate_max_completion_tokens", 700)),
         )
         self.crossword = CrosswordService(
             size=int(settings.get("grid_size", 9)),
@@ -31,6 +33,8 @@ class PuzzleRunner:
             beam_width=int(settings.get("grid_beam_width", 1000)),
             max_nodes=int(settings.get("max_grid_search_nodes", 80000)),
         )
+        if use_llm_players is None:
+            use_llm_players = bool(settings.get("llm_enabled_for_player", False))
         player_llm = OpenAICompatibleClient(model=llm.model, temperature=0.0) if use_llm_players else None
         player = PlayerAgent(player_llm) if player_llm is not None else None
         if player is None:

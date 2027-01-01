@@ -1,9 +1,15 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import random
 import re
+import threading
 import time
+from datetime import date
+from collections import deque
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -17,205 +23,292 @@ class LLMRequestError(RuntimeError):
     pass
 
 
-class OpenAICompatibleClient:
-    """Chat Completions client with Groq GPT-OSS JSON-mode fallback and retry handling."""
+_STATES: dict[tuple[str, str], dict[str, Any]] = {}
+_STATES_LOCK = threading.Lock()
 
-    def __init__(self, model: str = "gpt-4.1-mini", temperature: float = 0.2, timeout: int = 90):
-        self.api_key = os.getenv("OPENAI_API_KEY", "").strip()
-        self.base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-        self.model = model
-        self.temperature = temperature
-        self.timeout = timeout
-        self.is_groq = "api.groq.com" in self.base_url.lower()
-        self.is_gpt_oss = self.is_groq and self.model.lower().startswith("openai/gpt-oss-")
-        if not self.api_key:
-            raise LLMConfigurationError(
-                "OPENAI_API_KEY is not set. Copy .env.example to .env and add your API key, "
-                "or use the offline demo and tests."
+
+def parse_duration(value: str | None) -> float | None:
+    """Parse provider durations such as 34.215s, 2m59.56s, or 1h2m."""
+    if not value:
+        return None
+    value = value.strip().lower()
+    if re.fullmatch(r"\d+(?:\.\d+)?", value):
+        return float(value)
+    parts = list(re.finditer(r"(\d+(?:\.\d+)?)(ms|s|m|h)", value))
+    if not parts or "".join(m.group(0) for m in parts) != value:
+        return None
+    scale = {"ms": .001, "s": 1, "m": 60, "h": 3600}
+    return sum(float(m.group(1)) * scale[m.group(2)] for m in parts)
+
+
+class _SharedLimiter:
+    def __init__(self, budget: int):
+        self.lock = threading.RLock()  # held across provider request: serialize aggregate budget use
+        self.budget = budget
+        self.entries: deque[tuple[float, int]] = deque()
+        self.blocked_until = 0.0
+
+    def acquire(self, amount: int) -> None:
+        if amount > self.budget:
+            raise LLMRequestError(
+                f"LLM request reservation ({amount} tokens) exceeds safe per-minute budget ({self.budget}); "
+                "reduce the prompt or completion limit before submitting it."
             )
+        now = time.monotonic()
+        while self.entries and now - self.entries[0][0] >= 60:
+            self.entries.popleft()
+        while True:
+            now = time.monotonic()
+            while self.entries and now - self.entries[0][0] >= 60:
+                self.entries.popleft()
+            used = sum(item[1] for item in self.entries)
+            wait = max(0.0, self.blocked_until - now)
+            if used + amount <= self.budget and wait <= 0:
+                self.entries.append((now, amount))
+                return
+            if used + amount > self.budget and self.entries:
+                wait = max(wait, 60 - (now - self.entries[0][0]) + .15)
+            time.sleep(min(max(wait, .05), 60))
 
-    @staticmethod
-    def _retry_after_seconds(response: requests.Response) -> float:
-        header = response.headers.get("retry-after") or response.headers.get("Retry-After")
-        if header:
+    def update(self, reserved: int, actual: int | None, headers: dict[str, str]) -> None:
+        if actual is not None and self.entries:
+            stamp, amount = self.entries[-1]
+            self.entries[-1] = (stamp, max(0, amount + actual - reserved))
+        remaining = headers.get("x-ratelimit-remaining-tokens")
+        reset = parse_duration(headers.get("x-ratelimit-reset-tokens"))
+        if remaining is not None and reset is not None:
             try:
-                return max(0.0, float(header.strip().rstrip("sS")))
+                if int(remaining) <= 0:
+                    self.blocked_until = max(self.blocked_until, time.monotonic() + reset + .5)
             except ValueError:
                 pass
-        body = response.text[:4000]
-        match = re.search(r"try again in\s+([0-9]+(?:\.[0-9]+)?)\s*s", body, re.IGNORECASE)
-        if match:
-            return max(0.0, float(match.group(1)))
-        reset = response.headers.get("x-ratelimit-reset-tokens", "")
-        match = re.fullmatch(r"\s*([0-9]+(?:\.[0-9]+)?)\s*s\s*", reset, re.IGNORECASE)
-        if match:
-            return max(0.0, float(match.group(1)))
-        return 30.0
 
-    def _build_payload(
-        self,
-        system_prompt: str,
-        user_prompt: str,
-        max_tokens: int,
-        output_mode: str,
-    ) -> dict[str, Any]:
-        # Groq's current API prefers max_completion_tokens. Other OpenAI-compatible
-        # providers continue to receive max_tokens for broader compatibility.
-        payload: dict[str, Any] = {
-            "model": self.model,
-            "temperature": self.temperature,
-            "messages": [
-                {"role": "system", "content": system_prompt + "\n\nOUTPUT REQUIREMENT: Return exactly one syntactically valid JSON object. Use double quotes for all JSON keys and string values. Do not include markdown fences, comments, or explanatory text. The response must begin with { and end with }."},
-                {"role": "user", "content": user_prompt},
-            ],
-        }
-        if self.is_groq:
-            payload["max_completion_tokens"] = max_tokens
-        else:
-            payload["max_tokens"] = max_tokens
 
-        if output_mode == "json":
-            payload["response_format"] = {"type": "json_object"}
-        else:
-            # Fallback for providers/models which reject JSON Object Mode. The prompt
-            # still asks for JSON and the client validates/parses it locally.
-            payload["response_format"] = {"type": "text"}
+def _usage_path() -> Path:
+    return Path(os.getenv("LLM_USAGE_PATH", "outputs/llm_usage.json"))
 
-        if self.is_gpt_oss:
-            # Groq documents include_reasoning=false for GPT-OSS. The GPT-OSS models
-            # do not support reasoning_format; disabling the separate reasoning field
-            # leaves only the final JSON answer for the parser.
-            payload["include_reasoning"] = False
-            payload["reasoning_effort"] = "low"
-        return payload
 
-    def complete_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 3000) -> dict[str, Any]:
-        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
-        last_error: Exception | None = None
-        rate_limit_retries = 0
+def _record_usage(model: str, *, success: bool, estimated: int, prompt: int = 0, completion: int = 0,
+                  retries: int = 0, stage: str = "unspecified", rate_limit: dict | None = None,
+                  rate_limit_count: int = 0) -> None:
+    path = _usage_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock = _STATES.setdefault(("usage", str(path.resolve())), {"lock": threading.Lock()})["lock"]
+    with lock:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        except (OSError, ValueError):
+            data = {}
+        data.setdefault("model", model)
+        data.setdefault("successful_requests", 0)
+        data.setdefault("failed_requests", 0)
+        data.setdefault("retry_attempts", 0)
+        data.setdefault("estimated_prompt_tokens", 0)
+        data.setdefault("actual_prompt_tokens", 0)
+        data.setdefault("actual_completion_tokens", 0)
+        data.setdefault("rate_limit_responses", 0)
+        data.setdefault("stages", {})
+        data.setdefault("last_remaining_quota", {})
+        today = date.today().isoformat()
+        if data.get("daily_date") != today:
+            data["daily_date"], data["daily_requests"] = today, 0
+        data["daily_requests"] += 1
+        data["successful_requests" if success else "failed_requests"] += 1
+        data["retry_attempts"] += retries
+        data["estimated_prompt_tokens"] += estimated
+        data["actual_prompt_tokens"] += prompt
+        data["actual_completion_tokens"] += completion
+        if rate_limit_count:
+            data["rate_limit_responses"] += rate_limit_count
+        if rate_limit:
+            data["last_remaining_quota"] = rate_limit
+        stage_data = data["stages"].setdefault(stage, {"requests": 0, "estimated_prompt_tokens": 0, "actual_prompt_tokens": 0, "completion_tokens": 0})
+        stage_data["requests"] += 1
+        stage_data["estimated_prompt_tokens"] += estimated
+        stage_data["actual_prompt_tokens"] += prompt
+        stage_data["completion_tokens"] += completion
+        temp = path.with_suffix(path.suffix + ".tmp")
+        temp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        temp.replace(path)
 
-        # Try provider JSON mode first. If Groq responds with json_validate_failed
-        # (often an empty failed_generation from GPT-OSS), retry once in text mode
-        # while retaining an explicit JSON output contract in the prompt.
-        for output_mode in ("json", "text"):
-            payload = self._build_payload(system_prompt, user_prompt, max_tokens, output_mode)
-            fallback_needed = False
 
-            for attempt in range(3):
-                try:
-                    response = requests.post(
-                        f"{self.base_url}/chat/completions",
-                        headers=headers,
-                        json=payload,
-                        timeout=self.timeout,
-                    )
-                except requests.RequestException as exc:
-                    last_error = exc
-                    if attempt < 2:
-                        time.sleep(1.5 * (attempt + 1))
-                        continue
-                    break
+def _enforce_daily_budget(model: str, budget: int) -> None:
+    path = _usage_path()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError, ValueError):
+        data = {}
+    if data.get("daily_date") == date.today().isoformat() and int(data.get("daily_requests", 0)) >= budget:
+        raise LLMRequestError(f"Configured daily LLM request budget ({budget}) reached for {model}; no request was sent.")
 
-                if response.status_code == 429:
-                    wait_seconds = self._retry_after_seconds(response)
-                    if rate_limit_retries < 2 and wait_seconds <= 120:
-                        rate_limit_retries += 1
-                        time.sleep(wait_seconds + 1.0)
-                        continue
-                    raise LLMRequestError(
-                        "LLM rate limit (HTTP 429). The provider requested a wait of "
-                        f"approximately {wait_seconds:.1f} seconds. Automatic short waits were exhausted. "
-                        "Reduce prompt/batch size, wait for the quota window to reset, or use another model. "
-                        f"Provider response: {response.text[:600]}"
-                    )
 
-                if response.status_code == 400:
-                    try:
-                        error_body = response.json()
-                    except ValueError:
-                        error_body = {}
-                    error_info = error_body.get("error", {}) if isinstance(error_body, dict) else {}
-                    error_code = str(error_info.get("code", ""))
-                    if output_mode == "json" and error_code == "json_validate_failed":
-                        last_error = LLMRequestError(
-                            "Provider JSON mode rejected the generated response; retrying once in text mode. "
-                            f"Provider response: {response.text[:500]}"
-                        )
-                        fallback_needed = True
-                        break
-                    raise LLMRequestError(
-                        f"LLM API returned 400: {response.text[:1000]}"
-                    )
+class OpenAICompatibleClient:
+    """Chat client with process-wide conservative Groq TPM scheduling and response cache."""
 
-                if response.status_code >= 500:
-                    last_error = LLMRequestError(
-                        f"LLM API returned {response.status_code}: {response.text[:800]}"
-                    )
-                    if attempt < 2:
-                        time.sleep(1.5 * (attempt + 1))
-                        continue
-                    break
+    def __init__(self, model: str = "gpt-4.1-mini", temperature: float = 0.2, timeout: int = 90,
+                 tpm_limit: int | None = None, safety_margin: float | None = None,
+                 daily_request_budget: int | None = None):
+        self.api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        self.base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        self.model, self.temperature, self.timeout = model, temperature, timeout
+        self.is_groq = "api.groq.com" in self.base_url.lower()
+        self.is_gpt_oss = self.is_groq and model.lower().startswith("openai/gpt-oss-")
+        self.tpm_limit = int(tpm_limit if tpm_limit is not None else os.getenv("LLM_TPM_LIMIT", "8000"))
+        self.safety_margin = float(safety_margin if safety_margin is not None else os.getenv("LLM_TPM_SAFETY_MARGIN", ".20"))
+        self.daily_request_budget = int(daily_request_budget if daily_request_budget is not None else os.getenv("LLM_DAILY_REQUEST_BUDGET", "400"))
+        self.budget = max(1, int(self.tpm_limit * (1 - self.safety_margin)))
+        key = (self.base_url, self.model)
+        with _STATES_LOCK:
+            self.limiter = _STATES.setdefault(key, {"limiter": _SharedLimiter(self.budget)})["limiter"]
+            self.limiter.budget = min(self.limiter.budget, self.budget)
+        self.cache_dir = Path(os.getenv("LLM_CACHE_DIR", "outputs/cache/llm"))
+        if not self.api_key:
+            raise LLMConfigurationError("OPENAI_API_KEY is not set. Use the offline demo and tests, or configure .env.")
 
-                if response.status_code >= 400:
-                    raise LLMRequestError(
-                        f"LLM API returned {response.status_code}: {response.text[:1000]}"
-                    )
-
-                try:
-                    data = response.json()
-                    choice = data["choices"][0]
-                    message = choice["message"]
-                    content = message.get("content")
-                    if isinstance(content, list):
-                        content = "".join(
-                            part.get("text", "") for part in content if isinstance(part, dict)
-                        )
-                    if not content:
-                        raise ValueError(
-                            "The model returned an empty message content. "
-                            f"finish_reason={choice.get('finish_reason')!r}"
-                        )
-                    return self._parse_json(str(content))
-                except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError) as exc:
-                    last_error = exc
-                    if output_mode == "json":
-                        fallback_needed = True
-                        break
-                    if attempt < 2:
-                        time.sleep(1.0 * (attempt + 1))
-                        continue
-                    break
-
-            if output_mode == "json" and fallback_needed:
-                continue
-
-        raise LLMRequestError(
-            "Could not obtain valid JSON from the LLM after JSON-mode and text-mode attempts: "
-            f"{last_error}"
-        )
+    @staticmethod
+    def _estimate_tokens(system: str, user: str) -> int:
+        return max(1, (len(system) + len(user) + 3) // 3)  # conservative for mixed JSON/news text
 
     @staticmethod
     def _parse_json(content: str) -> dict[str, Any]:
-        text = content.strip()
-        text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
-        text = re.sub(r"\s*```$", "", text)
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip(), flags=re.I)
         try:
-            parsed = json.loads(text)
+            result = json.loads(text)
         except json.JSONDecodeError:
-            # Be tolerant of a short preamble/trailing sentence in text-mode fallback,
-            # but still accept only a genuine JSON object, never invented field values.
             decoder = json.JSONDecoder()
-            parsed = None
-            for index, character in enumerate(text):
-                if character != "{":
-                    continue
-                try:
-                    parsed, _ = decoder.raw_decode(text[index:])
-                    break
-                except json.JSONDecodeError:
-                    continue
-            if parsed is None:
-                raise ValueError(f"Model output did not contain a valid JSON object: {text[:400]!r}")
-        if not isinstance(parsed, dict):
+            result = None
+            for i, ch in enumerate(text):
+                if ch == "{":
+                    try:
+                        result, _ = decoder.raw_decode(text[i:]); break
+                    except json.JSONDecodeError:
+                        continue
+        if not isinstance(result, dict):
             raise ValueError("Expected a JSON object from the LLM")
-        return parsed
+        return result
+
+    def _payload(self, system: str, user: str, maximum: int, mode: str) -> dict[str, Any]:
+        payload: dict[str, Any] = {"model": self.model, "temperature": self.temperature,
+            "messages": [{"role": "system", "content": system + "\nReturn exactly one JSON object; no markdown."}, {"role": "user", "content": user}],
+            "response_format": {"type": "json_object" if mode == "json" else "text"}}
+        payload["max_completion_tokens" if self.is_groq else "max_tokens"] = maximum
+        if self.is_gpt_oss:
+            payload.update(include_reasoning=False, reasoning_effort="low")
+        return payload
+
+    @staticmethod
+    def _quota(headers: dict[str, str]) -> dict[str, str]:
+        headers = {str(key).lower(): str(value) for key, value in headers.items()}
+        names = ("x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens",
+                 "x-ratelimit-remaining-requests", "x-ratelimit-reset-requests")
+        return {name: headers[name] for name in names if name in headers}
+
+    def complete_json(self, system_prompt: str, user_prompt: str, max_tokens: int = 3000) -> dict[str, Any]:
+        stage = os.getenv("LLM_STAGE")
+        if not stage:
+            prompt_context = system_prompt.lower()
+            stage = ("candidate_generation" if "extract factual crossword" in prompt_context else
+                     "clue_generation" if "write concise, fair crossword clues" in prompt_context else
+                     "semantic_verification" if "factuality reviewer" in prompt_context else
+                     "player_simulation" if "simulating a real crossword player" in prompt_context or "preparing to play" in prompt_context else "other")
+        prompt_est = self._estimate_tokens(system_prompt, user_prompt)
+        reservation = prompt_est + max_tokens + max(100, int((prompt_est + max_tokens) * .08))
+        if reservation > self.budget:
+            raise LLMRequestError(f"Request reservation {reservation} exceeds safe TPM budget {self.budget}; shorten prompt or reduce max_tokens.")
+        cache_key = hashlib.sha256(json.dumps([self.base_url, self.model, self.temperature, system_prompt, user_prompt, max_tokens], ensure_ascii=False).encode()).hexdigest()
+        cache_path = self.cache_dir / f"{cache_key}.json"
+        try:
+            if cache_path.exists():
+                value = json.loads(cache_path.read_text(encoding="utf-8"))
+                if isinstance(value, dict): return value
+        except (OSError, ValueError):
+            pass
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+        retries, rate_retries, fallback, rate_limit_count = 0, 0, False, 0
+        attempts = 0
+        last_error: Exception | None = None
+        self.limiter.lock.acquire()
+        try:
+            try:
+                if cache_path.exists():
+                    cached = json.loads(cache_path.read_text(encoding="utf-8"))
+                    if isinstance(cached, dict): return cached
+            except (OSError, ValueError):
+                pass
+            _enforce_daily_budget(self.model, self.daily_request_budget)
+            self.limiter.acquire(reservation)
+            mode = "json"
+            while True:
+                if attempts:
+                    self.limiter.acquire(reservation)
+                attempts += 1
+                payload = self._payload(system_prompt, user_prompt, max_tokens, mode)
+                try:
+                    response = requests.post(f"{self.base_url}/chat/completions", headers=headers, json=payload, timeout=self.timeout)
+                except requests.RequestException as exc:
+                    last_error = exc
+                    if retries >= 4: break
+                    delay = min(30, 1.5 * 2 ** retries) + random.uniform(0, .5)
+                    retries += 1; time.sleep(delay); continue
+                response_headers = {str(key).lower(): str(value) for key, value in response.headers.items()}
+                quota = self._quota(response_headers)
+                if response.status_code == 429:
+                    rate_limit_count += 1
+                    rate_retries += 1
+                    body = response.text[:1500].lower()
+                    remaining_req = quota.get("x-ratelimit-remaining-requests")
+                    daily = any(term in body for term in ("daily", "per day", "quota exceeded", "requests per day", "tokens per day"))
+                    request_reset = parse_duration(quota.get("x-ratelimit-reset-requests"))
+                    token_reset = parse_duration(quota.get("x-ratelimit-reset-tokens"))
+                    retry_reset = parse_duration(response_headers.get("retry-after"))
+                    if (remaining_req == "0" and (request_reset or 0) > 60) or (token_reset or 0) > 3600 or (retry_reset or 0) > 3600:
+                        daily = True
+                    if daily:
+                        _record_usage(self.model, success=False, estimated=prompt_est, retries=retries, stage=stage, rate_limit=quota, rate_limit_count=rate_limit_count)
+                        raise LLMRequestError(f"LLM daily quota exhausted (HTTP 429); not retrying. Provider: {response.text[:500]}")
+                    wait = parse_duration(response_headers.get("retry-after")) or parse_duration(response_headers.get("x-ratelimit-reset-tokens"))
+                    if wait is None:
+                        match = re.search(r"try again in\s*([\d.]+)\s*s", body)
+                        wait = float(match.group(1)) if match else min(60, 2 ** rate_retries)
+                    self.limiter.blocked_until = max(self.limiter.blocked_until, time.monotonic() + wait + .5)
+                    if rate_retries >= 5:
+                        last_error = LLMRequestError(f"LLM rate limit retries exhausted after {rate_retries} retries; reset in {wait:.1f}s.")
+                        break
+                    retries += 1
+                    time.sleep(wait + .5 + random.uniform(0, min(1, wait * .05)))
+                    continue
+                if response.status_code == 400 and mode == "json":
+                    try: error = response.json().get("error", {})
+                    except ValueError: error = {}
+                    if error.get("code") == "json_validate_failed":
+                        mode, fallback = "text", True
+                        retries += 1
+                        continue
+                if response.status_code >= 500 and retries < 4:
+                    time.sleep(min(30, 1.5 * 2 ** retries) + random.uniform(0, .5)); retries += 1; continue
+                if response.status_code >= 400:
+                    last_error = LLMRequestError(f"LLM API returned {response.status_code}: {response.text[:1000]}")
+                    break
+                try:
+                    data = response.json(); content = data["choices"][0]["message"].get("content")
+                    if isinstance(content, list): content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
+                    result = self._parse_json(str(content or ""))
+                    usage = data.get("usage", {})
+                    actual_prompt, completion = int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0))
+                    actual = actual_prompt + completion if usage else None
+                    self.limiter.update(reservation, actual, quota)
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    temp = cache_path.with_suffix(".tmp")
+                    temp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8"); temp.replace(cache_path)
+                    _record_usage(self.model, success=True, estimated=prompt_est, prompt=actual_prompt, completion=completion, retries=retries, stage=stage, rate_limit=quota, rate_limit_count=rate_limit_count)
+                    print(f"LLM {self.model} stage={stage} estimated_prompt={prompt_est} usage={actual_prompt}+{completion} retries={retries} rate={quota}")
+                    return result
+                except (KeyError, IndexError, TypeError, ValueError) as exc:
+                    last_error = exc
+                    if mode == "json" and not fallback:
+                        mode, fallback = "text", True; retries += 1; continue
+                    break
+            _record_usage(self.model, success=False, estimated=prompt_est, retries=retries, stage=stage, rate_limit_count=rate_limit_count)
+            raise LLMRequestError(f"Could not obtain valid JSON from LLM: {last_error}") from last_error
+        finally:
+            self.limiter.lock.release()

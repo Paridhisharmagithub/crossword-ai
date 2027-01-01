@@ -15,9 +15,11 @@ class CandidateGenerator:
     minute limit, and sending several long articles in one request can exceed it.
     """
 
-    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 2):
+    def __init__(self, llm: OpenAICompatibleClient, batch_size: int = 4, article_text_chars: int = 1000, max_tokens: int = 700):
         self.llm = llm
         self.batch_size = max(1, batch_size)
+        self.article_text_chars = max(500, article_text_chars)
+        self.max_tokens = max(300, max_tokens)
 
     def generate(self, articles: list[NewsArticle], news_date: str) -> list[WordCandidate]:
         generated: list[WordCandidate] = []
@@ -47,13 +49,13 @@ class CandidateGenerator:
                         "topic": article.topic,
                         "published_date": article.published_date,
                         # Keep prompts compact for Groq's free-tier TPM budget.
-                        "article_text": text[:2600],
+                        "article_text": text[:self.article_text_chars],
                     }
                 )
 
             response = self.llm.complete_json(
                 system,
-                "Extract up to 6 distinct candidates per article, but only when directly supported. "
+                "Extract up to 6 distinct candidates per article (prefer 2-3 useful candidates), but only when directly supported. "
                 "Do not invent candidates to reach a quota. Avoid generic filler words. "
                 "Return exactly this JSON shape: {\"candidates\":[{\"source_id\":\"article-id\",\"answer\":\"ANSWER\",\"fact\":\"short fact\",\"evidence_quote\":\"verbatim source quote\",\"recognizability\":0.8,\"headline_supported\":true}]}. "
                 "For each candidate include source_id, answer, fact (max 20 words), evidence_quote (verbatim, max 25 words), recognizability (0-1), and headline_supported (boolean). "
@@ -61,7 +63,7 @@ class CandidateGenerator:
                 f"Puzzle publication date: {news_date}. Articles:\n"
                 f"{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}",
                 # A small response budget reduces the estimated TPM reservation.
-                max_tokens=1800,
+                max_tokens=self.max_tokens,
             )
 
             for item in response.get("candidates", []):

@@ -24,6 +24,13 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs"
 DATA_DIR = PROJECT_ROOT / "data"
 
 
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None or value.strip() == "":
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(slots=True)
 class Settings:
     raw: dict[str, Any]
@@ -40,11 +47,34 @@ class Settings:
             if dates_path.exists():
                 with dates_path.open("r", encoding="utf-8") as date_handle:
                     raw[key] = json.load(date_handle)
+
+        # LLM provider (Groq is compatible with the existing OpenAI-style client).
         raw["llm_model"] = os.getenv("OPENAI_MODEL", raw.get("llm_model", "gpt-4.1-mini"))
         raw["llm_temperature"] = float(os.getenv("LLM_TEMPERATURE", raw.get("llm_temperature", 0.2)))
-        raw["news_timeout_seconds"] = int(os.getenv("GDELT_TIMEOUT_SECONDS", raw.get("news_timeout_seconds", 25)))
-        raw["news_max_articles_per_topic"] = int(os.getenv("NEWS_MAX_ARTICLES_PER_TOPIC", raw.get("news_max_articles_per_topic", 35)))
-        raw["news_min_articles"] = int(os.getenv("NEWS_MIN_ARTICLES", raw.get("news_min_articles", 12)))
+        raw["llm_tpm_limit"] = int(os.getenv("LLM_TPM_LIMIT", raw.get("llm_tpm_limit", 8000)))
+        raw["llm_tpm_safety_margin"] = float(os.getenv("LLM_TPM_SAFETY_MARGIN", raw.get("llm_tpm_safety_margin", 0.20)))
+        raw["llm_daily_request_budget"] = int(os.getenv("LLM_DAILY_REQUEST_BUDGET", raw.get("llm_daily_request_budget", 400)))
+
+        # News collection. Keep GDELT optional: the user's observed GDELT 429s
+        # should not block the primary GNews + supplementary RSS pipeline.
+        raw["news_timeout_seconds"] = int(os.getenv("NEWS_TIMEOUT_SECONDS", os.getenv("GDELT_TIMEOUT_SECONDS", raw.get("news_timeout_seconds", 25))))
+        raw["news_max_articles_per_topic"] = int(os.getenv("NEWS_MAX_ARTICLES_PER_TOPIC", raw.get("news_max_articles_per_topic", 150)))
+        raw["news_min_articles"] = int(os.getenv("NEWS_MIN_ARTICLES", raw.get("news_min_articles", 5)))
+        raw["news_target_articles"] = int(os.getenv("NEWS_TARGET_ARTICLES", raw.get("news_target_articles", 12)))
+        raw["news_max_total_articles"] = int(os.getenv("NEWS_MAX_TOTAL_ARTICLES", raw.get("news_max_total_articles", 16)))
+        raw["news_cache_enabled"] = _env_bool("NEWS_CACHE_ENABLED", raw.get("news_cache_enabled", True))
+        raw["news_cache_dir"] = root / "data" / "cache" / "news"
+
+        raw["gnews_api_key"] = os.getenv("GNEWS_API_KEY", "").strip()
+        raw["gnews_timeout_seconds"] = int(os.getenv("GNEWS_TIMEOUT_SECONDS", raw.get("gnews_timeout_seconds", 25)))
+        raw["gnews_max_articles_per_request"] = int(os.getenv("GNEWS_MAX_ARTICLES_PER_REQUEST", raw.get("gnews_max_articles_per_request", 10)))
+        raw["gnews_pages_per_topic"] = int(os.getenv("GNEWS_PAGES_PER_TOPIC", raw.get("gnews_pages_per_topic", 2)))
+        raw["gnews_language"] = os.getenv("GNEWS_LANGUAGE", raw.get("gnews_language", "en"))
+        raw["gnews_country"] = os.getenv("GNEWS_COUNTRY", raw.get("gnews_country", ""))
+        raw["gnews_free_plan"] = _env_bool("GNEWS_FREE_PLAN", raw.get("gnews_free_plan", True))
+        raw["gnews_min_request_interval_seconds"] = float(os.getenv("GNEWS_MIN_REQUEST_INTERVAL_SECONDS", raw.get("gnews_min_request_interval_seconds", 1.2)))
+        raw["gnews_require_full_text"] = _env_bool("GNEWS_REQUIRE_FULL_TEXT", raw.get("gnews_require_full_text", True))
+        raw["gdelt_enabled"] = _env_bool("GDELT_ENABLED", raw.get("gdelt_enabled", False))
         return cls(raw=raw)
 
     def get(self, key: str, default: Any = None) -> Any:
