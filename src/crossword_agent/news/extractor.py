@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from html.parser import HTMLParser
+import json
 import re
 
 import requests
@@ -45,7 +46,7 @@ class _PageParser(HTMLParser):
         if tag.lower() == "time":
             value = attrs.get("datetime")
             if value:
-                self.meta.setdefault("time", value)
+                self.meta.setdefault("html_time", value)
 
     def handle_endtag(self, tag):
         if tag.lower() == "title":
@@ -62,6 +63,42 @@ class _PageParser(HTMLParser):
                 self.text_parts.append(cleaned)
 
 
+def _jsonld_date_published(html: str) -> str | None:
+    """Read schema.org datePublished without treating dateModified as publication."""
+    scripts = re.findall(
+        r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>',
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+    def walk(value):
+        if isinstance(value, dict):
+            published = value.get("datePublished")
+            if isinstance(published, str) and published.strip():
+                return published.strip()
+            # Some publishers wrap article metadata in @graph or mainEntity.
+            for child in value.values():
+                found = walk(child)
+                if found:
+                    return found
+        elif isinstance(value, list):
+            for child in value:
+                found = walk(child)
+                if found:
+                    return found
+        return None
+
+    for raw in scripts:
+        try:
+            value = json.loads(raw.strip())
+        except (json.JSONDecodeError, TypeError):
+            continue
+        found = walk(value)
+        if found:
+            return found
+    return None
+
+
 class ArticleExtractor:
     def __init__(self, timeout: int = 25):
         self.timeout = timeout
@@ -70,7 +107,7 @@ class ArticleExtractor:
         try:
             response = requests.get(
                 url,
-                headers={"User-Agent": "CrosswordResearchBot/1.0 (educational assignment)"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; CrosswordResearchBot/1.0; educational assignment)"},
                 timeout=self.timeout,
             )
             response.raise_for_status()
@@ -79,16 +116,32 @@ class ArticleExtractor:
             parser.feed(html)
             fallback_title = " ".join(parser.title_parts).strip()
             fallback_text = " ".join(parser.text_parts)
-            fallback_date = next(
-                (parser.meta[key] for key in (
-                    "article:published_time", "og:published_time", "datepublished", "date", "pubdate", "time"
-                ) if key in parser.meta),
-                None,
+
+            # Prefer explicit publication metadata. Do not use dateModified as
+            # a substitute: an updated article is not necessarily newly published.
+            date_keys = (
+                "article:published_time",
+                "og:published_time",
+                "datepublished",
+                "parsely-pub-date",
+                "dc.date.issued",
+                "pubdate",
+                "date",
             )
+            date_value = _jsonld_date_published(html)
+            date_source = "jsonld_datePublished" if date_value else "unknown"
+            if not date_value:
+                for key in date_keys:
+                    if parser.meta.get(key):
+                        date_value = parser.meta[key]
+                        date_source = f"html_meta:{key}"
+                        break
+            if not date_value and parser.meta.get("html_time"):
+                date_value = parser.meta["html_time"]
+                date_source = "html_time_datetime"
 
             title = fallback_title
             text = fallback_text
-            date_value = fallback_date
             if trafilatura is not None:
                 metadata = trafilatura.extract_metadata(html, default_url=url)
                 extracted_text = trafilatura.extract(
@@ -100,16 +153,17 @@ class ArticleExtractor:
                 ) or ""
                 extracted_title = (getattr(metadata, "title", "") or "") if metadata else ""
                 extracted_date = ((getattr(metadata, "date", None) or getattr(metadata, "known_date", None)) if metadata else None)
-                if len(extracted_text.strip()) >= 160:
+                if len(extracted_text.strip()) >= 120:
                     text = extracted_text
                 if extracted_title:
                     title = extracted_title
-                if extracted_date:
+                if not date_value and extracted_date:
                     date_value = extracted_date
+                    date_source = "trafilatura_metadata"
 
             published_date = parse_publication_date(date_value)
-            if len(text.strip()) < 160:
+            if len(text.strip()) < 120:
                 text = ""
-            return ExtractedPage(text, title, published_date, "article_metadata" if published_date else "unknown")
+            return ExtractedPage(text, title, published_date, date_source if published_date else "unknown")
         except (requests.RequestException, ValueError, TypeError):
             return None

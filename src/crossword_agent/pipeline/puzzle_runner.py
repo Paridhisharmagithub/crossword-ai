@@ -7,7 +7,7 @@ from ..creator.service import CreatorService
 from ..crossword.service import CrosswordService
 from ..llm import OpenAICompatibleClient
 from ..models.schemas import CreatorPolicy, NewsArticle, Puzzle
-from ..news.provider import NewsService
+from ..news.provider import NewsService, NewsUnavailableError
 from ..players.game_engine import GameEngine
 from ..players.persona import load_personas
 from ..players.player_agent import PlayerAgent
@@ -47,8 +47,15 @@ class PuzzleRunner:
         output_dir: Path | None = None,
         articles_override: list[NewsArticle] | None = None,
     ) -> tuple[Puzzle, dict, list[NewsArticle]]:
-        articles = articles_override if articles_override is not None else self.news_service.get_news(news_date)
+        try:
+            articles = articles_override if articles_override is not None else self.news_service.get_news(news_date)
+        except NewsUnavailableError:
+            if output_dir:
+                write_json(output_dir / "news_diagnostics.json", self.news_service.last_diagnostics)
+            raise
         if output_dir:
+            if articles_override is None:
+                write_json(output_dir / "news_diagnostics.json", self.news_service.last_diagnostics)
             save_articles(output_dir / "news_articles.json", articles)
         try:
             candidates = self.creator.create_candidates(articles, news_date, policy)

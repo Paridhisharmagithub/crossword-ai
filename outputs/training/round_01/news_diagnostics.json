@@ -1,0 +1,137 @@
+{
+  "requested_date": "2026-12-26",
+  "minimum_required": 5,
+  "gdelt": {
+    "provider": "gdelt",
+    "requested_date": "2026-12-26",
+    "requested_window_utc": {
+      "start": "20261225183000",
+      "end": "20261226182959"
+    },
+    "maxrecords_per_topic": 150,
+    "queries": [
+      {
+        "topic": "sports",
+        "query": "(cricket OR football OR soccer OR tennis OR badminton OR basketball OR hockey OR rugby OR sport OR sports OR match OR league OR tournament OR athlete OR Olympics OR championship OR Formula One) sourcelang:english",
+        "records": 0,
+        "http_status": 429,
+        "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28cricket+OR+football+OR+soccer+OR+tennis+OR+badminton+OR+basketball+OR+hockey+OR+rugby+OR+sport+OR+sports+OR+match+OR+league+OR+tournament+OR+athlete+OR+Olympics+OR+championship+OR+Formula+One%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=150&sort=DateDesc&startdatetime=20261225183000&enddatetime=20261226182959"
+      },
+      {
+        "topic": "entertainment",
+        "query": "(film OR movie OR cinema OR television OR music OR singer OR actor OR actress OR celebrity OR concert OR album OR streaming OR awards OR theatre) sourcelang:english",
+        "records": 0,
+        "http_status": null,
+        "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+      },
+      {
+        "topic": "current_affairs",
+        "query": "(politics OR government OR election OR minister OR parliament OR court OR business OR economy OR technology OR tech OR startup OR artificial intelligence OR company OR market OR stock OR policy OR science) sourcelang:english",
+        "records": 0,
+        "http_status": 429,
+        "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28politics+OR+government+OR+election+OR+minister+OR+parliament+OR+court+OR+business+OR+economy+OR+technology+OR+tech+OR+startup+OR+artificial+intelligence+OR+company+OR+market+OR+stock+OR+policy+OR+science%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=150&sort=DateDesc&startdatetime=20261225183000&enddatetime=20261226182959"
+      },
+      {
+        "topic": "other",
+        "query": "(health OR education OR climate OR environment OR disaster OR weather OR space OR transport OR research) sourcelang:english",
+        "records": 0,
+        "http_status": null,
+        "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+      }
+    ],
+    "records_queued_for_extraction": 0,
+    "accepted_date_verified_articles": 0,
+    "rejections": {},
+    "accepted_articles": [],
+    "note": "GDELT seendate is a discovery timestamp and is deliberately not treated as the publisher's publication date."
+  },
+  "rss": {
+    "provider": "rss",
+    "requested_date": "2026-12-26",
+    "feeds": [
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+        "topic": "current_affairs",
+        "entries": 27,
+        "matching_date_entries": 1,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "topic": "current_affairs",
+        "entries": 38,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "topic": "sports",
+        "entries": 67,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "topic": "entertainment",
+        "entries": 24,
+        "matching_date_entries": 0,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "topic": "current_affairs",
+        "entries": 51,
+        "matching_date_entries": 3,
+        "error": null
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "topic": "current_affairs",
+        "entries": 21,
+        "matching_date_entries": 1,
+        "error": null
+      }
+    ],
+    "matching_date_entries": 5,
+    "accepted_date_verified_articles": 4,
+    "rejections": {
+      "page_feed_date_conflict:2026-12-21": 1
+    }
+  },
+  "counts": {
+    "gdelt_accepted": 0,
+    "rss_accepted": 4,
+    "combined_before_deduplication": 4,
+    "after_deduplication": 4
+  },
+  "accepted_articles": [
+    {
+      "title": "2026: Protests, viral one-liners and cricket - what got India talking this year",
+      "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished"
+    },
+    {
+      "title": "Boxing Day sales footfall down 11% year on year",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished"
+    },
+    {
+      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "html_time_datetime"
+    },
+    {
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-26",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished"
+    }
+  ]
+}
