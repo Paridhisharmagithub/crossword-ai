@@ -72,7 +72,7 @@ def test_training_resume_continues_failed_round_without_deleting_prior_rounds(mo
 
     class FakeUpdater:
         def __init__(self, *_args, **_kwargs): pass
-        def update(self, policy, *_args):
+        def update(self, policy, *_args, **_kwargs):
             return policy, {"round": _args[-1], "scores": {}, "average_words_solved": 0, "changes": [], "news_date": "", "policy_before": policy.to_dict(), "policy_after": policy.to_dict()}
 
     monkeypatch.setattr(trainer_module, "PuzzleRunner", FakeRunner)

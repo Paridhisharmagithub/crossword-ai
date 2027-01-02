@@ -37,7 +37,10 @@ class CreatorService:
         self.last_diagnostics = {
             "news_date": news_date,
             "article_count": len(articles),
-            "generation": {"generated_candidates": len(generated)},
+            "generation": {
+                "generated_candidates": len(generated),
+                **self.generator.last_report,
+            },
             "source_verification": self.verifier.last_source_report,
             "selection": self.selector.last_report,
         }
@@ -64,6 +67,7 @@ class CreatorService:
             self.last_diagnostics["clue_verification"] = self.verifier.last_clue_report
             raise
         selected = self.selector.score(clue_verified, policy)
+        self.last_diagnostics["selection_after_clue_verification"] = self.selector.last_report
         self.last_diagnostics["clue_generation"] = self.clue_generator.last_report
         self.last_diagnostics["clue_verification"] = self.verifier.last_clue_report
         self.last_diagnostics["clue_verification"].update({

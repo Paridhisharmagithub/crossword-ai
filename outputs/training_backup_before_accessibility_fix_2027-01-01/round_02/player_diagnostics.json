@@ -1,0 +1,488 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 5,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "SRILANKA",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+          "evidence_quote": "The Indian team registered a stellar win over Sri Lanka in the third and final T20I",
+          "pattern": "........",
+          "correct": true
+        },
+        {
+          "word_id": "3A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "....R..",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "4A",
+          "guess": "TULALIP",
+          "confidence": 0.92,
+          "evidence_type": "full_article",
+          "evidence_title": "RaeQuan Battle: Native American basketball player representing his tribe on court",
+          "evidence_quote": "The Tulalip Native American Reservation is not usually somewhere people leave to pursue their sporting dreams.",
+          "pattern": "..L....",
+          "correct": true
+        },
+        {
+          "word_id": "5D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "P....",
+          "correct": false
+        },
+        {
+          "word_id": "6A",
+          "guess": "PUNE",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+          "evidence_quote": "teams met at the Maharashtra Cricket Association Stadium in Pune for the clash",
+          "pattern": "..N.",
+          "correct": true
+        },
+        {
+          "word_id": "7A",
+          "guess": "FERNANDES",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Watch: Marcus Rashford scores first Manchester United goal in over two years",
+          "evidence_quote": "It came in the 51st minute, low into the bottom left corner, after a short corner and a pass from Bruno Fernandes.",
+          "pattern": "....A....",
+          "correct": true
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 4,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "PYRAMIDS",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "5D",
+            "answer": "PARIS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "SRILANKA",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+                "evidence_quote": "The Indian team registered a stellar win over Sri Lanka in the third and final T20I"
+              }
+            ]
+          },
+          {
+            "word_id": "3A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "TULALIP",
+                "confidence": 0.92,
+                "evidence_type": "full_article",
+                "evidence_title": "RaeQuan Battle: Native American basketball player representing his tribe on court",
+                "evidence_quote": "The Tulalip Native American Reservation is not usually somewhere people leave to pursue their sporting dreams."
+              }
+            ]
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "PUNE",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+                "evidence_quote": "teams met at the Maharashtra Cricket Association Stadium in Pune for the clash"
+              }
+            ]
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "FERNANDES",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Watch: Marcus Rashford scores first Manchester United goal in over two years",
+                "evidence_quote": "It came in the 51st minute, low into the bottom left corner, after a short corner and a pass from Bruno Fernandes."
+              }
+            ]
+          }
+        ]
+      },
+      "attempt_count": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 3,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "3A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "ZAMALEK",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "2D",
+            "answer": "SRILANKA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3A",
+            "answer": "MODERNA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "MERCK",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4A",
+            "answer": "SPOKANE",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5D",
+            "answer": "PARIS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "PUNE",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "ERIKSSON",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        },
+        {
+          "word_id": "3A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "4A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "5D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "ZAMALEK",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "2D",
+            "answer": "SRI",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "3A",
+            "answer": "MODERNA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "MERCK",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4A",
+            "answer": "SPOKANE",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5D",
+            "answer": "PARIS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "PUNE",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "GARNACHO",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 6
+    }
+  ],
+  "protocol_errors": []
+}

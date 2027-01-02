@@ -8,9 +8,17 @@ def build_player_news_view(articles: list[NewsArticle], persona: PlayerPersona, 
     headlines = []
     full_articles = []
     for article in articles:
-        headlines.append({"headline": article.headline, "title": article.title})
+        headlines.append({
+            "source_id": article.article_id,
+            "title": article.title,
+            "headline": article.headline,
+        })
         if article.topic in persona.allowed_full_article_topics and article.full_text_available and len(full_articles) < max_articles:
-            full_articles.append({"title": article.title, "text": article.full_text})
+            full_articles.append({
+                "source_id": article.article_id,
+                "title": article.title,
+                "full_text": article.full_text,
+            })
     return {"headlines": headlines, "full_articles": full_articles}
 
 

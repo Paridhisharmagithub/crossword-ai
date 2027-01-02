@@ -154,7 +154,16 @@ class TrainingPipeline:
                 metrics = calculate_round_metrics(puzzle.words, puzzle.plays, personas)
                 write_json(round_dir / "metrics.json", metrics)
                 updater = PolicyUpdater(float(self.settings.get("learning_rate", .06)), float(self.settings.get("policy_min", .2)), float(self.settings.get("policy_max", 1.5)))
-                updated, report = updater.update(policy, puzzle.words, puzzle.plays, personas, index)
+                player_data = json.loads((round_dir / "player_diagnostics.json").read_text(encoding="utf-8"))
+                updated, report = updater.update(
+                    policy,
+                    puzzle.words,
+                    puzzle.plays,
+                    personas,
+                    index,
+                    player_diagnostics=player_data.get("players", []),
+                    protocol_errors=player_data.get("protocol_errors", []),
+                )
                 report.update(news_date=news_date, source_stats=source_stats)
                 write_json(round_dir / "learning_report.json", report)
                 write_json(round_dir / "policy_after.json", updated.to_dict())

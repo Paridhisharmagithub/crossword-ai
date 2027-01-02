@@ -4,6 +4,7 @@ from crossword_agent.models.schemas import NewsArticle, PlayerPersona, WordRecor
 from crossword_agent.players.game_engine import GameEngine
 from crossword_agent.players.information_access import build_player_news_view
 from crossword_agent.players.player_agent import PlayerAgent, RuleBasedPlayer
+from crossword_agent.players.validation import validate_play_results
 
 
 class SequencePlayer:
@@ -36,7 +37,10 @@ def test_full_article_access_is_restricted_but_all_headlines_are_shared():
     sports = PlayerPersona("sports_fan", "Sports fan", ("sports",), 3)
     view = build_player_news_view(articles, sports)
     assert len(view["headlines"]) == 2
-    assert [item["title"] for item in view["full_articles"]] == ["Sports Story"]
+    assert all(set(item) == {"source_id", "title", "headline"} for item in view["headlines"])
+    assert view["full_articles"] == [{"source_id": "sports1", "title": "Sports Story", "full_text": "Sports full text"}]
+    assert all(set(item) == {"source_id", "title", "full_text"} for item in view["full_articles"])
+    assert "film1" not in {item["source_id"] for item in view["full_articles"]}
     assert "Film full text" not in str(view)
 
 
@@ -69,7 +73,7 @@ def test_public_game_view_has_no_private_word_fields_or_answer_key():
     assert all(set(word) == {"id", "direction", "length", "clue", "pattern"} for word in view["words"])
     assert "ABC" not in str(view)
     assert "candidate_id" not in str(view)
-    assert "source" not in str(view)
+    assert "'source':" not in str(view)
 
 
 def test_player_plan_is_one_call_full_text_and_evidence_checked():
@@ -85,8 +89,8 @@ def test_player_plan_is_one_call_full_text_and_evidence_checked():
             assert "Film full text" not in user
             assert "ABC" not in user
             return {"play_plan": [{"word_id": "1D", "priority": 1, "guesses": [
-                {"answer": "ABC", "confidence": .9, "evidence_type": "full_article", "evidence_title": "Sports Story", "evidence_quote": "SPORTS ARTICLE"},
-                {"answer": "XYZ", "confidence": .2, "evidence_type": "headline", "evidence_title": "Sports Story", "evidence_quote": "Sports headline"},
+                {"answer": "ABC", "confidence": .9, "evidence_source_id": "sports1", "evidence_scope": "full_article", "evidence_quote": "A paraphrase that is not an exact quote"},
+                {"answer": "XYZ", "confidence": .2, "evidence_source_id": "sports1", "evidence_scope": "headline", "evidence_quote": "Sports headline"},
             ]}]}
 
     llm = PlanLLM()
@@ -95,22 +99,28 @@ def test_player_plan_is_one_call_full_text_and_evidence_checked():
     assert len(llm.calls) == 1
     assert result.words_solved == 1
     assert player.last_diagnostics["hypotheses_accepted"] == 2
+    assert player.last_diagnostics["plan"][0]["guesses"][0]["evidence_quote_matches_source"] is False
 
 
-def test_unsupported_evidence_quote_is_rejected():
+def test_inaccessible_full_article_source_id_is_rejected():
     grid, words, articles = fixture_data()
     persona = PlayerPersona("sports_fan", "Sports fan", ("sports",), 3)
 
     class BadEvidenceLLM:
         def complete_json(self, *_args, **_kwargs):
             return {"play_plan": [{"word_id": "1D", "priority": 1, "guesses": [
-                {"answer": "ABC", "confidence": 1, "evidence_type": "full_article", "evidence_title": "Film Story", "evidence_quote": "Film full text"}
+                {"answer": "ABC", "confidence": 1, "evidence_source_id": "film1", "evidence_scope": "full_article", "evidence_quote": "Film full text"}
             ]}]}
 
     player = PlayerAgent(BadEvidenceLLM())
-    result = GameEngine(player).play(grid, words, articles, persona)
+    engine = GameEngine(player)
+    result = engine.play(grid, words, articles, persona)
     assert result.words_solved == 0
-    assert player.last_diagnostics["rejected_items"][0]["reason"] == "evidence_quote_not_in_accessible_view"
+    assert player.last_diagnostics["rejected_items"][0]["reason"] == "source_scope_mismatch"
+    assert validate_play_results(
+        __import__("crossword_agent.models.schemas", fromlist=["Puzzle"]).Puzzle("p", "2026-12-30", grid, words, [result]),
+        [persona], articles, [engine.last_diagnostics],
+    )
 
 
 def test_plan_reconsiders_alternative_after_crossing_changes():
@@ -138,6 +148,45 @@ def test_plan_reconsiders_alternative_after_crossing_changes():
     result = GameEngine(PlanPlayer()).play(grid, words, articles, persona)
     assert [item.guess for item in result.attempts] == ["CUT", "ACT", "CAT"]
     assert result.words_solved == 2
+
+
+def test_priority_ties_try_confident_valid_hypothesis_before_blank_clue():
+    grid = ["A###DEF##", "B########", "C########"] + ["#########"] * 6
+    words = [
+        WordRecord("1D", "down", 1, 1, "ABC", "First clue", "sports", {"title": "Story", "url": "https://example.com", "published_date": "2026-12-30"}),
+        WordRecord("2A", "across", 1, 5, "DEF", "Second clue", "sports", {"title": "Story", "url": "https://example.com", "published_date": "2026-12-30"}),
+    ]
+    articles = [NewsArticle("sports1", "Story", "https://example.com", "2026-12-30", "sports", "Public headline", "Full text", True, True)]
+    persona = PlayerPersona("sports_fan", "Sports fan", ("sports",), 3)
+
+    class TiedPlan:
+        def prepare_session(self, *_args):
+            return [
+                {"word_id": "1D", "priority": 1, "confidence": .2, "guesses": []},
+                {"word_id": "2A", "priority": 1, "confidence": .95, "guesses": [{"answer": "DEF", "confidence": .95}]},
+            ]
+
+    result = GameEngine(TiedPlan()).play(grid, words, articles, persona)
+    assert result.attempts[0].word == "2A"
+    assert result.attempts[0].correct
+
+
+def test_plan_order_uses_confidence_then_alternative_count_for_ties():
+    grid = ["A###DEF##", "B########", "C########"] + ["#########"] * 6
+    words = [
+        WordRecord("1D", "down", 1, 1, "ABC", "First clue", "sports", {"title": "Story", "url": "https://example.com", "published_date": "2026-12-30"}),
+        WordRecord("2A", "across", 1, 5, "DEF", "Second clue", "sports", {"title": "Story", "url": "https://example.com", "published_date": "2026-12-30"}),
+    ]
+    articles = [NewsArticle("sports1", "Story", "https://example.com", "2026-12-30", "sports", "Public headline", "Full text", True, True)]
+    persona = PlayerPersona("sports_fan", "Sports fan", ("sports",), 3)
+    class TiedPlan:
+        def prepare_session(self, *_args):
+            return [
+                {"word_id": "1D", "priority": 1, "guesses": [{"answer": "ABC", "confidence": .5}, {"answer": "XYZ", "confidence": .4}]},
+                {"word_id": "2A", "priority": 1, "guesses": [{"answer": "DEF", "confidence": .8}]},
+            ]
+    result = GameEngine(TiedPlan()).play(grid, words, articles, persona)
+    assert result.attempts[0].word == "2A"
 
 
 def test_rule_player_does_not_repeat_wrong_guess():

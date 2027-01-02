@@ -137,9 +137,14 @@ def test_candidate_generator_uses_configured_batch_and_article_limit():
 
     llm = CaptureLLM()
     articles = [NewsArticle(str(i), f"Title {i}", f"https://example.com/{i}", "2026-12-26", "other", f"Headline {i}", "x" * 3000, True, True) for i in range(9)]
-    CandidateGenerator(llm, batch_size=4, article_text_chars=1000, max_tokens=700).generate(articles, "2026-12-26")
+    generator = CandidateGenerator(llm, batch_size=4, article_text_chars=1000, max_tokens=700)
+    generator.generate(articles, "2026-12-26")
     assert len(llm.prompts) == 3
     assert all(tokens == 700 for _prompt, tokens in llm.prompts)
+    assert all("Extract up to 4 distinct candidates per article" in prompt for prompt, _tokens in llm.prompts)
+    assert all("aim for 2-3" in prompt and "3-7 letter answers" in prompt for prompt, _tokens in llm.prompts)
     assert all(len(__import__("json").loads(prompt.split("Articles:\n", 1)[1])) <= 4 for prompt, _tokens in llm.prompts)
     assert all(all(len(item["article_text"]) <= 1000 for item in __import__("json").loads(prompt.split("Articles:\n", 1)[1])) for prompt, _ in llm.prompts)
+    assert generator.last_report["articles_reviewed"] == 9
+    assert generator.last_report["unique_source_answer_pairs"] == 0
 

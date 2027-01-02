@@ -1,0 +1,106 @@
+{
+  "persona_results": {
+    "sports_fan": {
+      "words_solved": 1,
+      "target_hit": false,
+      "distance_from_target": 4,
+      "preferred_topic": "sports"
+    },
+    "entertainment_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "entertainment"
+    },
+    "current_affairs_fan": {
+      "words_solved": 3,
+      "target_hit": false,
+      "distance_from_target": 2,
+      "preferred_topic": "current_affairs"
+    }
+  },
+  "word_results": {
+    "1D": {
+      "answer": "BENGALS",
+      "topic": "other",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "2D": {
+      "answer": "HOKIES",
+      "topic": "current_affairs",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "3A": {
+      "answer": "ROGEN",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "4D": {
+      "answer": "OATES",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "5D": {
+      "answer": "WHITE",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "6A": {
+      "answer": "GEMINI",
+      "topic": "other",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "7A": {
+      "answer": "META",
+      "topic": "current_affairs",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "8A": {
+      "answer": "LAKERS",
+      "topic": "other",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    }
+  },
+  "topic_persona_results": {
+    "other": {
+      "sports_fan": {
+        "attempts": 3,
+        "solved": 1
+      },
+      "entertainment_fan": {
+        "attempts": 3,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 6,
+        "solved": 1
+      }
+    },
+    "current_affairs": {
+      "sports_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 2,
+        "solved": 2
+      }
+    }
+  },
+  "average_words_solved": 1.333,
+  "target_persona_count": 0,
+  "target_hit_rate": 0.0,
+  "mean_distance_from_target": 3.667
+}

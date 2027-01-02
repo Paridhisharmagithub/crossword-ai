@@ -56,9 +56,26 @@ def rank_connected_subsets(candidates: list[WordCandidate], required: int = 8, l
         topics = len({candidate.topic for candidate in subset})
         sources = Counter(candidate.source_id for candidate in subset)
         source_penalty = sum(max(0, count - 2) * .35 for count in sources.values())
+        topic_counts = Counter(candidate.topic for candidate in subset)
+        topic_balance = sum(min(count, 3) * .10 - max(0, count - 4) * .16 for count in topic_counts.values())
+        personas = ("sports_fan", "entertainment_fan", "current_affairs_fan")
+        accessible = {
+            persona_id: sum(
+                candidate.accessibility.get(persona_id, "unavailable_full_text")
+                in {"headline", "full_article"}
+                for candidate in subset
+            )
+            for persona_id in personas
+        }
+        # Reward up to six accessible clues and softly penalize over-concentration
+        # beyond the assignment's 5-6 word accessibility target.
+        accessibility_score = sum(
+            min(count, 6) * .24 - max(0, count - 6) * .30
+            for count in accessible.values()
+        )
         quality = sum(candidate.selection_score for candidate in subset)
         length_spread = len({len(candidate.answer) for candidate in subset})
-        return quality + crossing * .12 + topics * .65 + length_spread * .08 - source_penalty
+        return quality + crossing * .12 + topics * .65 + topic_balance + accessibility_score + length_spread * .08 - source_penalty
 
     beam: list[tuple[str, ...]] = [(candidate.candidate_id,) for candidate in candidates]
     for _depth in range(1, required):

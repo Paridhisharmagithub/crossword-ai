@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from crossword_agent.learning.policy_updater import PolicyUpdater
 from crossword_agent.models.schemas import Attempt, CreatorPolicy, PlayResult, PlayerPersona, WordRecord
 
@@ -65,3 +67,25 @@ def test_headline_support_learning_uses_recorded_word_feature_and_play_outcomes(
     assert signals["headline_supported"]["solve_rate"] == 1.0
     assert signals["not_headline_supported"]["solve_rate"] == 0.0
     assert updated.headline_support_preference > policy.headline_support_preference
+
+
+def test_learning_report_tracks_accessibility_plans_and_guess_failures():
+    policy = CreatorPolicy(category_weights={"sports": 1.0, "entertainment": 1.0, "current_affairs": 1.0, "other": .65})
+    persona = PlayerPersona("sports_fan", "Sports fan", ("sports",), 3, "sports")
+    words = [
+        WordRecord("1A", "across", 1, 1, "ALPHA", "Public clue", "sports", {"title": "T", "url": "https://example.com", "published_date": "2026-12-30"}, headline_answerable=True, accessibility={"sports_fan": "headline", "entertainment_fan": "headline", "current_affairs_fan": "headline"}),
+        WordRecord("2A", "across", 2, 1, "BRAVO", "Body clue", "sports", {"title": "T", "url": "https://example.com", "published_date": "2026-12-30"}, accessibility={"sports_fan": "full_article", "entertainment_fan": "unavailable_full_text", "current_affairs_fan": "unavailable_full_text"}),
+    ]
+    plays = [PlayResult("sports_fan", [Attempt("1A", "ALPHA", True, "sports"), Attempt("2A", "", False, "sports")], False, 1)]
+    diagnostics = [{"persona": "sports_fan", "source_access_errors": [], "plan": {"hypotheses_accepted": 2, "plan": [{"word_id": "1A", "guesses": [{"answer": "ALPHA"}]}, {"word_id": "2A", "guesses": [{"answer": "BRAVO"}]}]}}]
+    _updated, report = PolicyUpdater().update(policy, words, plays, [persona], 1, player_diagnostics=diagnostics)
+    assert report["per_word_solve_rates"]["1A"]["solve_rate"] == 1.0
+    assert report["persona_accessibility_counts"]["sports_fan"] == 2
+    assert report["accessibility_outcomes"]["full_article_dependent"]["accessible_observations"] == 1
+    assert report["player_plan_coverage"]["sports_fan"]["clues_with_hypotheses"] == 2
+    assert report["accepted_hypotheses_per_persona"]["sports_fan"] == 2
+    assert report["blank_guesses_per_persona"]["sports_fan"] == 1
+    assert report["incorrect_guesses_per_persona"]["sports_fan"] == 0
+    assert report["miss_limits_exhausted"]["sports_fan"] is False
+    with pytest.raises(ValueError, match="invalid player outcomes"):
+        PolicyUpdater().update(policy, words, plays, [persona], 1, protocol_errors=["source was inaccessible"])

@@ -1,0 +1,224 @@
+{
+  "puzzle_id": "training-2",
+  "news_date": "2026-12-27",
+  "grid": [
+    "######A##",
+    "####S#L##",
+    "MODERNA##",
+    "E###I#H##",
+    "R#TULALIP",
+    "C###A#Y#A",
+    "K#PUNE##R",
+    "####K###I",
+    "FERNANDES"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "ALAHLY",
+      "clue": "Egyptian team yet to decide on whether to sign defender Hossam Abdelmaguid.",
+      "topic": "sports",
+      "source": {
+        "title": "Surprise: Hossam Abdelmaguid close to a return to the Egyptian league!",
+        "url": "https://www.yardbarker.com/soccer/articles/surprise_hossam_abdelmaguid_close_to_a_return_to_the_egyptian_league/s1_17790_44765860",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "SRILANKA",
+      "clue": "Opponent of the Indian cricket team in the third and final T20I held in Pune.",
+      "topic": "sports",
+      "source": {
+        "title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+        "url": "https://www.indiatvnews.com/sports/cricket/really-enjoyed-it-vaibhav-sooryavanshi-opens-up-after-stellar-show-against-sri-lanka-in-pune-2026-12-27-1063006",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "MODERNA",
+      "clue": "Company that partnered with Merck to make the intismeran autogene cancer vaccine.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cancer Vaccines Are Making Big Strides: Here's What Changed in 2026",
+        "url": "https://www.timesnownews.com/technology-science/science/cancer-vaccines-are-making-big-strides-what-changed-in-2026-article-156731320",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "MERCK",
+      "clue": "Pharmaceutical company partnering with Moderna on an mRNA cancer vaccine targeting melanoma",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cancer Vaccines Are Making Big Strides: Here's What Changed in 2026",
+        "url": "https://www.timesnownews.com/technology-science/science/cancer-vaccines-are-making-big-strides-what-changed-in-2026-article-156731320",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "TULALIP",
+      "clue": "Native American reservation home to basketball player RaeQuan Battle's community, located north of Seattle",
+      "topic": "sports",
+      "source": {
+        "title": "RaeQuan Battle: Native American basketball player representing his tribe on court",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "PARIS",
+      "clue": "European capital home to the closing BHV Marais department store",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Historic Paris BHV department store closes after 170 years",
+        "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "PUNE",
+      "clue": "City hosting the T20I match where India secured a 17-run win over Sri Lanka.",
+      "topic": "sports",
+      "source": {
+        "title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+        "url": "https://www.indiatvnews.com/sports/cricket/really-enjoyed-it-vaibhav-sooryavanshi-opens-up-after-stellar-show-against-sri-lanka-in-pune-2026-12-27-1063006",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "FERNANDES",
+      "clue": "Player who provided the pass leading to Rashford's goal against Nottingham Forest.",
+      "topic": "sports",
+      "source": {
+        "title": "Watch: Marcus Rashford scores first Manchester United goal in over two years",
+        "url": "https://www.yardbarker.com/soccer/articles/watch_marcus_rashford_scores_first_manchester_united_goal_in_over_two_years/s1_17668_44765864",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "SRILANKA"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "TULALIP"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "PUNE"
+        },
+        {
+          "word": "7A",
+          "guess": "FERNANDES"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

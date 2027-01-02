@@ -176,7 +176,7 @@ To deliberately discard training rounds and restart from the initial policy:
 python -m crossword_agent.main train --reset
 ```
 
-The player makes one plan call for each persona per puzzle (three total). Full article text is retained in each allowed player view; news corpus size is capped by configuration. The planner's quotes are checked against that view before Python executes any guess.
+The player makes one plan call for each persona per puzzle (three total). Each hypothesis cites a `source_id` and an `evidence_scope` that Python checks against that persona's accessible headlines and full articles. Quotes are optional diagnostics and do not gate guesses. Gemini requests are paced by the configured minimum interval to stay under low-tier request limits.
 
 ### 4. Generate the three final puzzles
 
@@ -228,6 +228,8 @@ The player is never passed the solution grid, `answer`, word source mapping, or 
 
 The same fixed player prompt/model settings are used for all rounds. Only the creator policy changes.
 
+Clue verification separately records whether the answer and clue are supported by the article and whether the clue can be answered from the public headline. Body-dependent clues are accessible only to a persona allowed to read that topic; `other` full text is unavailable to all three. Candidate subset ranking uses these counts as a soft signal alongside factual quality, recognizability, crossings, topic diversity and source diversity.
+
 ## How learning works
 
 The initial policy is `config/initial_policy.json`. The learning controller consumes only recorded player outcomes and puzzle metadata. It updates:
@@ -236,7 +238,10 @@ The initial policy is `config/initial_policy.json`. The learning controller cons
 - clue directness by topic based on word-level solve rates,
 - minimum answer familiarity based on average score,
 - headline-support preference using non-preferred personas' results,
+- persona-accessible clue counts and headline-answerable versus body-dependent outcomes,
 - crossing preference based on overall difficulty.
+
+Each learning report also records per-word solve rates, player plan coverage, accepted hypotheses, blank and incorrect guesses, exhausted miss limits, and source-access validation failures. Protocol-invalid player simulations are rejected before policy update.
 
 All values are bounded. The update is persisted after each round and fed into the next creator run. Grid requirements (9x9, exactly 8 connected entries) and player configurations are never relaxed or learned away.
 
@@ -245,7 +250,7 @@ This is adaptive policy learning, not fine-tuning. The README and report should 
 ## News provenance and date handling
 
 - The requested news date is interpreted in `Asia/Kolkata`.
-- GDELT is used for article discovery; its `seendate` is not treated as proof of publication date.
+- GNews and configured RSS feeds provide discovery; GNews query categories are weak topic hints, and publication dates are checked against the publisher page when available.
 - Article metadata is used to verify publication date. RSS entries may provide explicit publication-date evidence when page metadata is absent; if page metadata conflicts, the article is rejected.
 - The source publication date written to the puzzle must equal `news_date`.
 - If too few articles can be verified, the system stops instead of inventing sources or reusing news from another day.

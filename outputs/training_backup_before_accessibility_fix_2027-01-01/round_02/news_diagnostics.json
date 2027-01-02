@@ -1,0 +1,142 @@
+{
+  "requested_date": "2026-12-27",
+  "minimum_required": 5,
+  "cache": {
+    "used": true,
+    "path": "D:\\Paridhi\\paridhi_desktop\\PARIDHI SHARMA\\crossword-ai\\data\\cache\\news\\2026-12-27.json",
+    "articles": 16
+  },
+  "counts": {
+    "after_deduplication": 16
+  },
+  "accepted_articles": [
+    {
+      "title": "Watch: Marcus Rashford scores first Manchester United goal in over two years",
+      "url": "https://www.yardbarker.com/soccer/articles/watch_marcus_rashford_scores_first_manchester_united_goal_in_over_two_years/s1_17668_44765864",
+      "published_date": "2026-12-27",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Threat Actors Inject Card Skimmer into InsiderData360 Service, Says Source Defense",
+      "url": "https://www.prnewswire.co.uk/news-releases/threat-actors-inject-card-skimmer-into-insiderdata360-service-says-source-defense-302975050.html",
+      "published_date": "2026-12-27",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Leading UK travel company to close after 23 years as it collapses into liquidation",
+      "url": "https://www.thenorthernecho.co.uk/news/26848982.uk-travel-company-collapses-liquidation-23-years/",
+      "published_date": "2026-12-27",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Record Setting Big 10 QB Leaves Program After Promising To Stay; 5 programs that Need Him Right Now",
+      "url": "https://www.essentiallysports.com/ncaa-college-football-news-record-setting-big-ten-qb-leaves-program-after-promising-to-stay-five-programs-that-need-him-right-now-malik-washington-maryland-terrapins/",
+      "published_date": "2026-12-27",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Surprise: Hossam Abdelmaguid close to a return to the Egyptian league!",
+      "url": "https://www.yardbarker.com/soccer/articles/surprise_hossam_abdelmaguid_close_to_a_return_to_the_egyptian_league/s1_17790_44765860",
+      "published_date": "2026-12-27",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Your commute is loud enough already, so these 5 ANC earbuds under ₹3,500 promise some peace without muddying your music",
+      "url": "https://www.hindustantimes.com/technology/your-commute-is-loud-enough-already-so-these-5-anc-earbuds-under-3-500-promise-some-peace-without-muddying-your-music-101798394085631.html",
+      "published_date": "2026-12-27",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "CM Kamal Yojana receives 36.2 mn applications; How to apply online, what to do if status shows pending on portal",
+      "url": "https://www.livemint.com/money/cm-kamal-yojana-receives-36-2-mn-applications-how-to-apply-online-what-to-do-if-status-shows-pending-on-portal-11798394305400.html",
+      "published_date": "2026-12-27",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Jalen Duren (hamstring) out Sunday vs. Portland",
+      "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/jalen-duren-hamstring-out-sunday-vs-portland",
+      "published_date": "2026-12-27",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Kevin O'Connell's Wardrobe Choice Upsets Vikings Fans",
+      "url": "https://www.si.com/onsi/jerseys/news/kevin-o-connell-wardrobe-choice-upsets-vikings-fans",
+      "published_date": "2026-12-27",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "How deluxe albums like Taylor Swift's are keeping us hooked",
+      "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-27",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Cancer Vaccines Are Making Big Strides: Here's What Changed in 2026",
+      "url": "https://www.timesnownews.com/technology-science/science/cancer-vaccines-are-making-big-strides-what-changed-in-2026-article-156731320",
+      "published_date": "2026-12-27",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Tigers bring in Sebastián Rivero on minors deal",
+      "url": "https://www.nbcsports.com/fantasy/baseball/player-news/2026-12-27/tigers-bring-in-sebastian-rivero-on-minors-deal",
+      "published_date": "2026-12-27",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "'Really enjoyed it': Vaibhav Sooryavanshi opens up after stellar show against Sri Lanka in Pune",
+      "url": "https://www.indiatvnews.com/sports/cricket/really-enjoyed-it-vaibhav-sooryavanshi-opens-up-after-stellar-show-against-sri-lanka-in-pune-2026-12-27-1063006",
+      "published_date": "2026-12-27",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Historic Paris BHV department store closes after 170 years",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-27",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Kanye West drops wedding video with Bianca Censori on social media",
+      "url": "https://www.thenews.com.pk/latest/1429342-kanye-west-drops-wedding-video-with-bianca-censori-on-social-media",
+      "published_date": "2026-12-27",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "RaeQuan Battle: Native American basketball player representing his tribe on court",
+      "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-27",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

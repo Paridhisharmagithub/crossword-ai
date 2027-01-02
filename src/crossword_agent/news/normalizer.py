@@ -40,28 +40,47 @@ def parse_publication_date(value: str | None) -> str | None:
 
 
 def infer_topic(title: str, text: str = "", default: str = "other", source_category: str | None = None) -> str:
-    title_sample = title.lower()
-    body_sample = text[:1800].lower()
+    title_sample = title.casefold()
+    body_sample = text[:2400].casefold()
     rules = {
-        "sports": ("cricket", "football", "soccer", "basketball", "nba", "nfl", "nhl", "baseball", "f1", "formula 1", "motorsport", "tennis", "sports", "match", "wicket", "goal", "tournament", "olympic", "athlete", "coach", "league", "player", "cardinals", "quarterback", "touchdown", "playoffs"),
-        "entertainment": ("film", "movie", "cinema", "film director", "director", "actor", "actress", "singer", "album", "music", "celebrity", "concert", "streaming", "tv series", "television series", "tv show", "box office", "netflix", "series premiere"),
-        "current_affairs": ("politic", "government", "minister", "election", "business", "company", "technology", "tech", "artificial intelligence", "ai model", "economy", "court", "policy", "stock", "market", "startup", "smartphone", "mobile phone", "electronics", "earbuds", "device", "software", "consumer technology", "oneplus", "apple", "samsung"),
+        "sports": (
+            "cricket", "football", "soccer", "basketball", "nba", "nfl", "nhl", "baseball", "mlb", "f1", "formula 1", "motorsport", "tennis", "rugby", "golf", "boxing match", "boxing champion", "boxing title", "boxing fight", "boxer", "athletics", "collegiate athletics", "college football", "college basketball", "ncaa", "sports", "match", "wicket", "goal", "tournament", "olympic", "athlete", "coach", "league", "team", "quarterback", "touchdown", "playoffs", "premier league", "t20", "test series", "transfer window", "draft pick", "bowl game", "cardinals",
+        ),
+        "entertainment": (
+            "film", "movie", "cinema", "film director", "director", "actor", "actress", "singer", "album", "music", "celebrity", "comedian", "comedy", "concert", "streaming", "tv series", "television series", "tv show", "box office", "netflix", "series premiere", "film award", "grammy", "oscar", "entertainment industry", "video game", "video games", "gaming", "game studio", "gta vi", "joyce carol oates", "seth rogen", "michael jai white",
+        ),
+        "current_affairs": (
+            "politic", "government", "minister", "election", "senate", "parliament", "lawmakers", "business", "company", "technology", "tech", "artificial intelligence", "ai model", "economy", "court", "policy", "stock", "market", "startup", "smartphone", "mobile phone", "electronics", "earbuds", "device", "software", "consumer technology", "retail", "retailer", "sales", "sales footfall", "footfall", "high street", "shopping", "consumer spending", "spending", "cost of living", "oneplus", "apple", "samsung", "science", "researchers", "cybersecurity", "chipmaker", "data breach",
+        ),
     }
     scores = {}
     for topic, terms in rules.items():
         title_hits = sum(1 for term in terms if term in title_sample)
         body_hits = sum(1 for term in terms if term in body_sample)
-        # A category cue in the headline is strong; a stray mention in the body isn't.
-        scores[topic] = title_hits * 3 + (min(body_hits, 4) if title_hits else max(0, min(body_hits, 4) - 1))
-    hint = (source_category or "").lower()
+        # Headline wording leads; several independent body cues can resolve a
+        # vague title without letting a single stray mention decide the category.
+        scores[topic] = title_hits * 3.0 + (min(body_hits, 5) * 0.65 if title_hits else max(0, min(body_hits, 5) - 1) * 0.65)
+    hint = (source_category or "").casefold()
     for topic in scores:
-        if topic in hint and scores[topic] < 2:
-            scores[topic] += 1  # publisher/feed metadata is a weak tiebreaker only
+        if topic in hint:
+            scores[topic] += 0.85  # GNews query/publisher categories are weak context only.
     ordered = sorted(scores.items(), key=lambda pair: pair[1], reverse=True)
     best_topic, best_score = ordered[0]
-    if best_score < 3 or best_score - ordered[1][1] < 2:
-        return "other"
-    return best_topic
+    margin = best_score - ordered[1][1]
+    if best_score >= 3 and margin >= 1.3:
+        return best_topic
+    # Context may break an ambiguous classification only when it does not
+    # contradict clear text evidence from another category.
+    hinted = [topic for topic in scores if topic in hint]
+    if hinted:
+        hinted.sort(key=lambda topic: scores[topic], reverse=True)
+        chosen = hinted[0]
+        other_best = max((score for topic, score in scores.items() if topic != chosen), default=0)
+        if scores[chosen] >= 0.85 and other_best - scores[chosen] < 3.0:
+            return chosen
+    if best_score >= 3 and margin >= 0.7:
+        return best_topic
+    return default if default in {"sports", "entertainment", "current_affairs", "other"} else "other"
 
 
 def article_id_for(url: str) -> str:

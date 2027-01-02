@@ -1,0 +1,212 @@
+{
+  "puzzle_id": "training-4",
+  "news_date": "2026-12-29",
+  "grid": [
+    "I#LINDVIK",
+    "K###O####",
+    "K#G#L#S##",
+    "I#A#A#U##",
+    "SAMANTHA#",
+    "##B###A##",
+    "##HASINA#",
+    "##I###A##",
+    "#PREVC###"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "IKKIS",
+      "clue": "Biopic directed by Sriram Raghavan about Arun Khetarpal",
+      "topic": "entertainment",
+      "source": {
+        "title": "Best Directors 2026 Round Table: Sriram Raghavan Recalls Being Shocked At Ikkis Box Office Failure - Exclusive",
+        "url": "https://www.timesnownews.com/entertainment-news/bollywood/best-directors-2026-round-table-sriram-raghavan-recalls-being-shocked-at-ikkis-box-office-failure-exclusive-article-156738687",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "LINDVIK",
+      "clue": "Ski jumper who won the Four Hills opener in Oberstdorf",
+      "topic": "sports",
+      "source": {
+        "title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+        "url": "https://www.straitstimes.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-to-win-four-hills-opener",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "NOLAN",
+      "clue": "Filmmaker behind the epic picture starring Samantha Morton as Circe",
+      "topic": "entertainment",
+      "source": {
+        "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
+        "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "GAMBHIR",
+      "clue": "Volatile head coach linked to the Indian cricket team in 2026",
+      "topic": "sports",
+      "source": {
+        "title": "Indian cricket in 2026: Cup Of Joy, 'Soorya Uday' before a 'Gambhir' End",
+        "url": "https://www.greaterkashmir.com/sports/indian-cricket-in-2026-cup-of-joy-soorya-uday-before-a-gambhir-end-12961830",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "SUHANA",
+      "clue": "Name associated with a major screen debut in the action entertainer King",
+      "topic": "entertainment",
+      "source": {
+        "title": "King Box Office Collection Day 6: Shah Rukh Khan Film Enters Rs 200 Crore Club In Style Amid Controversies",
+        "url": "https://www.timesnownews.com/entertainment-news/bollywood/king-box-office-collection-day-6-shah-rukh-khan-film-enters-rs-200-crore-club-amid-controversies-article-156738741",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "SAMANTHA",
+      "clue": "Actress who says starring in Christopher Nolan's epic has changed her life",
+      "topic": "entertainment",
+      "source": {
+        "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
+        "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "HASINA",
+      "clue": "Ousted prime minister who attempted a dramatic homecoming to Bangladesh",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Sheikh Hasinaâs foiled homecoming tests India's gamble on Bangladesh",
+        "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "PREVC",
+      "clue": "Defending champion who finished second to Marius Lindvik in the Four Hills opener",
+      "topic": "sports",
+      "source": {
+        "title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+        "url": "https://www.straitstimes.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-to-win-four-hills-opener",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": "LINDVIK"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 1
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

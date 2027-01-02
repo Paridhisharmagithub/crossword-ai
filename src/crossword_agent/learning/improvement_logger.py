@@ -32,6 +32,9 @@ class ImprovementLogger:
                     f"- Current affairs fan: **{item['scores'].get('current_affairs_fan', 'N/A')}/8**",
                     f"- Average: **{item['average_words_solved']}/8**",
                     f"- Personas in target range: **{sum(1 for score in item['scores'].values() if 5 <= score <= 6)}/3**",
+                    f"- Persona-accessible clue counts: `{item.get('persona_accessibility_counts', {})}`",
+                    f"- Accepted hypotheses: `{item.get('accepted_hypotheses_per_persona', {})}`; blank guesses: `{item.get('blank_guesses_per_persona', {})}`",
+                    f"- Source-access validation failures: `{item.get('source_access_validation_failures', {})}`",
                     "",
                     "### What changed",
                 ]

@@ -87,6 +87,7 @@ class PuzzleRunner:
             raise
         if output_dir:
             save_candidates(output_dir / "verified_candidates.json", candidates)
+            write_json(output_dir / "candidate_diagnostics.json", self.creator.last_diagnostics)
         try:
             grid, words, _selected = self.crossword.construct(candidates, policy)
         except Exception:

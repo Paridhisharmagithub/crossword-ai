@@ -1,0 +1,142 @@
+{
+  "requested_date": "2026-12-28",
+  "minimum_required": 5,
+  "cache": {
+    "used": true,
+    "path": "D:\\Paridhi\\paridhi_desktop\\PARIDHI SHARMA\\crossword-ai\\data\\cache\\news\\2026-12-28.json",
+    "articles": 16
+  },
+  "counts": {
+    "after_deduplication": 16
+  },
+  "accepted_articles": [
+    {
+      "title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+      "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Avengers Doomsday box office collection day 12: How much it needs to become highest-grossing Hollywood film in India?",
+      "url": "https://www.livemint.com/entertainment/avengers-doomsday-box-office-collection-day-12-how-much-it-needs-to-become-highest-grossing-hollywood-film-in-india-11798481793064.html",
+      "published_date": "2026-12-28",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Indian courts have more than 50 million pending cases - can AI help?",
+      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+      "url": "https://www.essentiallysports.com/nfl-legends-news-aint-no-giving-this-one-more-year-michael-irvin-goes-on-furious-rant-and-gives-up-on-cowboys/",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+      "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Siyad Koker: How a producer's instinct for good stories brought success in the 80s and 90s",
+      "url": "https://www.onmanorama.com/entertainment/entertainment-news/2026/12/28/remembering-siyad-koker-malayalam-cinema-legacy.html",
+      "published_date": "2026-12-28",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Indian-administered Kashmir sees heaviest snowfall in a decade",
+      "url": "https://www.bbc.co.uk/news/videos/cqj9914kk88ko?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "html_time_datetime",
+      "full_text_available": true
+    },
+    {
+      "title": "Client Challenge",
+      "url": "https://www.racingpost.com/sport/football-tips/efl/southampton-vs-west-ham-predictions-predictions-team-news-odds-betting-tips-bet-builder-ayrH19K1KxWA/",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "gnews_publishedAt",
+      "full_text_available": true
+    },
+    {
+      "title": "Virginia Losing Former Kentucky Player of the Year",
+      "url": "https://heavy.com/sports/college-football/virginia-xavier-brown-kentucky-player-year-transfer-portal/",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+      "url": "https://www.ladbible.com/entertainment/film/werwulf-film-fake-blood-walkouts-777507-20261228",
+      "published_date": "2026-12-28",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Your rights to getting a refund on Christmas presents",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Ontario man, 73, accused of stealing $23K Rolex from cruise ship jewelry store charged in Florida",
+      "url": "https://nationalpost.com/news/canada/ontario-man-cruise-ship-rolex-theft-florida/",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Dan Lanning Breaks Silence on Dakorien Moore as Oregon WR’s Brutal Shot at Alamo Bowl Opponent Goes Viral: “The Game Has to Be Played”",
+      "url": "https://www.essentiallysports.com/ncaa-college-football-news-dan-lanning-puts-dakorien-moore-on-notice-after-oregon-wrs-brutal-shot-at-alamo-bowl-opponent-goes-viral-dakorien-moore/",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Maryland lawmakers react to U.S. strikes on Cuba",
+      "url": "https://foxbaltimore.com/news/local/maryland-lawmakers-react-strikes-cuba",
+      "published_date": "2026-12-28",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Yomif Kejelcha: The other sub-two hour marathon runner",
+      "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-28",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

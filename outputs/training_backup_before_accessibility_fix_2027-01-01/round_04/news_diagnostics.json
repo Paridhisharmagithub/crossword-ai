@@ -1,0 +1,142 @@
+{
+  "requested_date": "2026-12-29",
+  "minimum_required": 5,
+  "cache": {
+    "used": true,
+    "path": "D:\\Paridhi\\paridhi_desktop\\PARIDHI SHARMA\\crossword-ai\\data\\cache\\news\\2026-12-29.json",
+    "articles": 16
+  },
+  "counts": {
+    "after_deduplication": 16
+  },
+  "accepted_articles": [
+    {
+      "title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+      "url": "https://www.straitstimes.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-to-win-four-hills-opener",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "King Box Office Collection Day 6: Shah Rukh Khan Film Enters Rs 200 Crore Club In Style Amid Controversies",
+      "url": "https://www.timesnownews.com/entertainment-news/bollywood/king-box-office-collection-day-6-shah-rukh-khan-film-enters-rs-200-crore-club-amid-controversies-article-156738741",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Sheikh Hasinaâs foiled homecoming tests India's gamble on Bangladesh",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Monti Ossenfort Fired as Cardinals GM, Examining Top NFL Candidates for Arizona",
+      "url": "https://bleacherreport.com/articles/25550228-monti-ossenfort-fired-cardinals-gm-examining-top-nfl-candidates-arizona",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Indian cricket in 2026: Cup Of Joy, 'Soorya Uday' before a 'Gambhir' End",
+      "url": "https://www.greaterkashmir.com/sports/indian-cricket-in-2026-cup-of-joy-soorya-uday-before-a-gambhir-end-12961830",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Best Directors 2026 Round Table: Sriram Raghavan Recalls Being Shocked At Ikkis Box Office Failure - Exclusive",
+      "url": "https://www.timesnownews.com/entertainment-news/bollywood/best-directors-2026-round-table-sriram-raghavan-recalls-being-shocked-at-ikkis-box-office-failure-exclusive-article-156738687",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "California Sikh temple shooting leaves one dead and five injured",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Cardinals fire GM Monti Ossenfort after going 19-47 in his four seasons",
+      "url": "https://www.espn.com/nfl/story/_/id/50911343/cardinals-fire-gm-monti-ossenfort-four-seasons",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Tottenham Hotspur vs. Brighton Lineups & Confirmed Team News",
+      "url": "https://www.yardbarker.com/soccer/articles/tottenham_hotspur_vs_brighton_lineups_confirmed_team_news/s1_17615_44774423",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
+      "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Discount retailer Poundstretcher on brink of administration",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Chiefs Offer Exciting Update on WR Tyquan Thornton After 49ers Win",
+      "url": "https://heavy.com/sports/nfl/kansas-city-chiefs/tyquan-thornton-injury-update-andy-reid-49ers/",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Arvid Lindblad: From dream debut to Vegas heartbreak - Briton reflects on first F1 season",
+      "url": "https://www.bbc.co.uk/sport/formula1/articles/c9y7rrpyyzlmo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Lush Life and Low Budget Amanda: 2026's biggest trends unwrapped",
+      "url": "https://www.bbc.co.uk/news/articles/cm3wg23glz7do?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+      "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-29",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement",
+      "url": "https://www.cnbc.com/2026/12/29/savers-match-2027-eligibility.html",
+      "published_date": "2026-12-29",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "training-5",
+  "news_date": "2026-12-30",
+  "grid": [
+    "#########",
+    "###B####H",
+    "ROGEN#W#O",
+    "#A#N##H#K",
+    "#T#GEMINI",
+    "META##T#E",
+    "#S#LAKERS",
+    "###S#####",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "BENGALS",
+      "clue": "Team featuring Ja'Marr Chase in a Week 17 win",
+      "topic": "other",
+      "source": {
+        "title": "Henderson (illness) won’t practice on Wednesday",
+        "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-30/henderson-illness-wont-practice-on-wednesday",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "HOKIES",
+      "clue": "Virginia Tech's collegiate athletic moniker",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Virginia Tech’s Sack Leader Makes Transfer Decision",
+        "url": "https://heavy.com/sports/college-football/virginia-tech-aycen-stevens-transfer-portal/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "ROGEN",
+      "clue": "Actor who received an apology from author Joyce Carol Oates after a performance critique",
+      "topic": "other",
+      "source": {
+        "title": "Joyce Carol Oates Apologizes to Seth Rogen (and His Mom): “I Am Genuinely Sorry”",
+        "url": "https://www.hollywoodreporter.com/movies/movie-news/joyce-carol-oates-apologizes-seth-rogen-mom-1236787427/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "OATES",
+      "clue": "Celebrated author who issued an apology to Seth Rogen's mother",
+      "topic": "other",
+      "source": {
+        "title": "Joyce Carol Oates Apologizes to Seth Rogen (and His Mom): “I Am Genuinely Sorry”",
+        "url": "https://www.hollywoodreporter.com/movies/movie-news/joyce-carol-oates-apologizes-seth-rogen-mom-1236787427/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "WHITE",
+      "clue": "Action actor who discussed his compensation for working on a major video game",
+      "topic": "other",
+      "source": {
+        "title": "Michael Jai White Opened Up About His Grand Theft Auto VI Pay, But Was Shocked By One Thing",
+        "url": "https://www.cinemablend.com/television/michael-jai-white-grand-theft-auto-vi-pay-shocked-one-thing",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "GEMINI",
+      "clue": "Google reported that hackers stole code for these AI models",
+      "topic": "other",
+      "source": {
+        "title": "Google Says Hacker Stole Gemini AI Code in Cloud Breach",
+        "url": "https://www.breitbart.com/tech/2026/12/30/google-says-hacker-stole-gemini-ai-code-in-cloud-breach/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "META",
+      "clue": "Tech giant employing Alexandr Wang",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Meta's AI chief apologizes for using a slur and calling humans ‘stupid'",
+        "url": "https://www.nbcchicago.com/news/national-international/meta-ai-chief-apologizes-slur-calling-humans-stupid/4034273/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "LAKERS",
+      "clue": "Los Angeles franchise LeBron James spent eight years with",
+      "topic": "other",
+      "source": {
+        "title": "LeBron James celebrates birthday by dunking on rumors of marital trouble",
+        "url": "https://www.nydailynews.com/2026/12/30/lebron-james-celebrates-birthday-by-dunking-on-rumors-of-marital-trouble/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BENGALS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 1
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "HOKIES"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "GEMINI"
+        },
+        {
+          "word": "7A",
+          "guess": "META"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

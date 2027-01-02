@@ -1,0 +1,489 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 12,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "CARDINALS",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "How Cardinals' Last Loss Raised Major Red Flags",
+          "evidence_quote": "It's no secret that the Arizona Cardinals have had a lot of bad games this year. However, their most recent loss against the New York Jets takes the cake.",
+          "pattern": ".........",
+          "correct": true
+        },
+        {
+          "word_id": "2D",
+          "guess": "PUNE",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+          "evidence_quote": "Pune will host the next chapter of the India–Sri Lanka T20I contest, with the teams meeting in the third match at Maharashtra Cricket Association Stadium on 27th December at 7:00 PM IST.",
+          "pattern": "....",
+          "correct": true
+        },
+        {
+          "word_id": "3D",
+          "guess": "LIVERPOOL",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+          "evidence_quote": "Relive full-match highlights from Liverpool's visit to MKM Stadium to take on Hull City on Boxing Day in Matchweek 17.",
+          "pattern": ".........",
+          "correct": true
+        },
+        {
+          "word_id": "4D",
+          "guess": "HORNETS",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+          "evidence_quote": "They enter Saturday's matchup with the Atlanta Hawks after winning six of their last seven, the squad's best stretch of the season.",
+          "pattern": ".......",
+          "correct": true
+        },
+        {
+          "word_id": "5A",
+          "guess": "RONRIVERA",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+          "evidence_quote": "The California Golden Bears general manager has just been announced as the team’s head coach. And while that is a big responsibility to lead, Rivera isn’t backing down from his role as an NFL Hearing Officer at least for this season.",
+          "pattern": "R.N..V.R.",
+          "correct": true
+        },
+        {
+          "word_id": "6A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "..R.E.",
+          "correct": false
+        },
+        {
+          "word_id": "7A",
+          "guess": "LIONS",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Odds Detroit Lions Beat New York Giants in Week 16",
+          "evidence_quote": "A week removed from one of the biggest wins of the Dan Campbell-Brad Holmes era, the Detroit Lions will take on the N.Y. Giants in Week 16.",
+          "pattern": "..O.S",
+          "correct": true
+        },
+        {
+          "word_id": "8A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "S....L.",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 6,
+        "rejected_items": [
+          {
+            "word_id": "6A",
+            "answer": "THUNDER",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "8A",
+            "answer": "VERMA",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "CARDINALS",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "How Cardinals' Last Loss Raised Major Red Flags",
+                "evidence_quote": "It's no secret that the Arizona Cardinals have had a lot of bad games this year. However, their most recent loss against the New York Jets takes the cake."
+              }
+            ]
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "PUNE",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+                "evidence_quote": "Pune will host the next chapter of the India–Sri Lanka T20I contest, with the teams meeting in the third match at Maharashtra Cricket Association Stadium on 27th December at 7:00 PM IST."
+              }
+            ]
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "LIVERPOOL",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+                "evidence_quote": "Relive full-match highlights from Liverpool's visit to MKM Stadium to take on Hull City on Boxing Day in Matchweek 17."
+              }
+            ]
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "HORNETS",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+                "evidence_quote": "They enter Saturday's matchup with the Atlanta Hawks after winning six of their last seven, the squad's best stretch of the season."
+              }
+            ]
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "RONRIVERA",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+                "evidence_quote": "The California Golden Bears general manager has just been announced as the team’s head coach. And while that is a big responsibility to lead, Rivera isn’t backing down from his role as an NFL Hearing Officer at least for this season."
+              }
+            ]
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "LIONS",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Odds Detroit Lions Beat New York Giants in Week 16",
+                "evidence_quote": "A week removed from one of the biggest wins of the Dan Campbell-Brad Holmes era, the Detroit Lions will take on the N.Y. Giants in Week 16."
+              }
+            ]
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 0,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "....",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "CARDINALS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "CHARLOTTE",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "5A",
+            "answer": "RONRIVERA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "LIONS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "VERMA",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "....",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "5A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        },
+        {
+          "word_id": "6A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "ARIZONACARDINALS",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "2D",
+            "answer": "PUNE",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "LIVERPOOL",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "CHARLOTTE",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "5A",
+            "answer": "RONRIVERA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "DAVID",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "7A",
+            "answer": "LIONS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "SHAFALI",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 6
+    }
+  ],
+  "protocol_errors": []
+}

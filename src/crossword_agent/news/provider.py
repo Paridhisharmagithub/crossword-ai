@@ -8,7 +8,7 @@ from ..config import DATA_DIR, Settings
 from ..models.schemas import NewsArticle
 from .gdelt import GDELTProvider
 from .gnews import GNewsProvider
-from .normalizer import deduplicate_articles
+from .normalizer import deduplicate_articles, infer_topic
 from .rss import RSSProvider
 
 
@@ -55,6 +55,13 @@ class NewsService:
             if payload.get("news_date") != news_date or not isinstance(payload.get("articles"), list):
                 return None
             articles = [NewsArticle(**item) for item in payload["articles"] if isinstance(item, dict)]
+            for article in articles:
+                article.topic = infer_topic(
+                    article.headline or article.title,
+                    article.full_text,
+                    default="other",
+                    source_category=article.topic,
+                )
             articles = deduplicate_articles(articles, news_date)
             if len(articles) < self.minimum_articles:
                 return None

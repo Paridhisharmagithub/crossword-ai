@@ -36,6 +36,7 @@ class GameEngine:
             plan = self.player.prepare_session(persona, initial_view)
             diagnostics["llm_calls"] = 1
             diagnostics["plan"] = getattr(self.player, "last_diagnostics", {"plan": plan})
+            diagnostics["source_access_errors"] = diagnostics["plan"].get("source_access_errors", [])
             result, evidence = self._execute_plan(grid, words, visible, news_view, persona, plan)
             diagnostics["attempt_evidence"] = evidence
             diagnostics["attempt_count"] = len(result.attempts)
@@ -69,7 +70,33 @@ class GameEngine:
         word_by_id = {word.id: word for word in words}
         answer_by_id = {word.id: word.answer for word in words}
         valid_plan = {item["word_id"]: item for item in raw_plan if isinstance(item, dict) and item.get("word_id") in word_by_id} if isinstance(raw_plan, list) else {}
-        order = sorted(word_by_id, key=lambda word_id: (valid_plan.get(word_id, {}).get("priority", 10_000), word_id))
+        valid_hypotheses: dict[str, list[dict]] = {}
+        for word_id, word in word_by_id.items():
+            distinct: set[str] = set()
+            accepted = []
+            raw_guesses = valid_plan.get(word_id, {}).get("guesses", [])
+            if isinstance(raw_guesses, list):
+                for hypothesis in raw_guesses:
+                    if not isinstance(hypothesis, dict):
+                        continue
+                    answer = normalize_answer(hypothesis.get("answer", ""))
+                    if not answer or len(answer) != len(word.answer) or answer in distinct:
+                        continue
+                    distinct.add(answer)
+                    accepted.append(hypothesis)
+            valid_hypotheses[word_id] = accepted
+
+        def order_key(word_id: str):
+            entry = valid_plan.get(word_id, {})
+            try:
+                priority = int(entry.get("priority", 10_000))
+            except (TypeError, ValueError):
+                priority = 10_000
+            hypotheses = valid_hypotheses[word_id]
+            highest_confidence = max((float(item.get("confidence", 0.0) or 0.0) for item in hypotheses), default=0.0)
+            return (priority, not bool(hypotheses), -highest_confidence, -len(hypotheses), word_id)
+
+        order = sorted(word_by_id, key=order_key)
         queue = list(order)
         solved: set[str] = set()
         attempts: list[Attempt] = []
@@ -88,7 +115,7 @@ class GameEngine:
             pattern = word_public["pattern"]
             if word_id in last_pattern and last_pattern[word_id] == pattern:
                 continue
-            hypotheses = valid_plan.get(word_id, {}).get("guesses", [])
+            hypotheses = valid_hypotheses.get(word_id, [])
             selected = None
             for hypothesis in hypotheses:
                 guess = normalize_answer(hypothesis.get("answer", ""))
@@ -118,8 +145,11 @@ class GameEngine:
                 "guess": guess,
                 "confidence": selected.get("confidence", 0.0),
                 "evidence_type": selected.get("evidence_type", "none"),
+                "evidence_scope": selected.get("evidence_scope", selected.get("evidence_type", "none")),
+                "evidence_source_id": selected.get("evidence_source_id", ""),
                 "evidence_title": selected.get("evidence_title", ""),
                 "evidence_quote": selected.get("evidence_quote", ""),
+                "evidence_quote_matches_source": selected.get("evidence_quote_matches_source", False),
                 "pattern": pattern,
                 "correct": result_attempt.correct,
             })

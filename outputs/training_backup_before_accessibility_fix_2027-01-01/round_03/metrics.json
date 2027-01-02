@@ -1,0 +1,130 @@
+{
+  "persona_results": {
+    "sports_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "sports"
+    },
+    "entertainment_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "entertainment"
+    },
+    "current_affairs_fan": {
+      "words_solved": 3,
+      "target_hit": false,
+      "distance_from_target": 2,
+      "preferred_topic": "current_affairs"
+    }
+  },
+  "word_results": {
+    "1D": {
+      "answer": "TRUMP",
+      "topic": "current_affairs",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "2D": {
+      "answer": "IRVIN",
+      "topic": "other",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "3D": {
+      "answer": "WERWULF",
+      "topic": "entertainment",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "4A": {
+      "answer": "RODRIGUEZ",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "5A": {
+      "answer": "MEXICO",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "6D": {
+      "answer": "OREGON",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "7D": {
+      "answer": "UCLA",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "8A": {
+      "answer": "HAWKINS",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    }
+  },
+  "topic_persona_results": {
+    "current_affairs": {
+      "sports_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 1,
+        "solved": 1
+      }
+    },
+    "other": {
+      "sports_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 1,
+        "solved": 1
+      }
+    },
+    "entertainment": {
+      "sports_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "entertainment_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 1,
+        "solved": 1
+      }
+    },
+    "sports": {
+      "entertainment_fan": {
+        "attempts": 1,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 5,
+        "solved": 0
+      }
+    }
+  },
+  "average_words_solved": 1.0,
+  "target_persona_count": 0,
+  "target_hit_rate": 0.0,
+  "mean_distance_from_target": 4.0
+}

@@ -58,8 +58,6 @@ class EvidenceVerifier:
                 rejection_counts.update(reasons)
                 continue
 
-            headline = normalize_compact(article.headline)
-            candidate.headline_supported = answer.lower() in headline
             candidate.source_title = article.title
             candidate.source_url = article.url
             verified.append(candidate)
@@ -125,6 +123,7 @@ class EvidenceVerifier:
                     "fact": candidate.fact,
                     "evidence_quote": candidate.evidence_quote,
                     "article_title": article.title,
+                    "headline": article.headline,
                     # The evidence quote and headline are supplied separately;
                     # this excerpt provides context without resending the full article.
                     "article_excerpt": (article.full_text or article.headline)[:700],
@@ -135,22 +134,22 @@ class EvidenceVerifier:
             output_contract = (
                 'Return exactly one JSON object with this shape: '
                 '{"candidate_id":"the exact supplied id","supported":true,'
-                '"reason":"short reason"}. Do not return an array or markdown.'
+                '"headline_answerable":true,"reason":"short reason"}. Do not return an array or markdown.'
             )
             example = (
-                '{"candidate_id":"cand_1","supported":true,'
+                '{"candidate_id":"cand_1","supported":true,"headline_answerable":true,'
                 '"reason":"The article supports the answer and clue."}'
             )
         else:
             output_contract = (
                 'Return exactly one JSON object with this shape: '
                 '{"verifications":[{"candidate_id":"the exact supplied id",'
-                '"supported":true,"reason":"short reason"}]}. '
+                '"supported":true,"headline_answerable":true,"reason":"short reason"}]}. '
                 "Return one item for EVERY supplied candidate_id, preserve IDs verbatim, "
                 "and do not include other top-level keys."
             )
             example = (
-                '{"verifications":[{"candidate_id":"cand_1","supported":true,'
+                '{"verifications":[{"candidate_id":"cand_1","supported":true,"headline_answerable":true,'
                 '"reason":"The article supports the answer and clue."}]}'
             )
 
@@ -160,6 +159,8 @@ class EvidenceVerifier:
             "For each candidate, verify BOTH that the article supports the answer "
             "and that it supports the clue without adding unsupported facts or revealing "
             "the answer. Mark supported=true only when both checks pass. "
+            "Separately judge headline_answerable: true only when the public headline plus the clue lets a reasonable player infer the answer; "
+            "never decide this by checking whether the answer string literally occurs in the headline. Details present only in the article body are not public to all personas. "
             "Otherwise mark supported=false and explain briefly. "
             + output_contract
         )
@@ -178,7 +179,7 @@ class EvidenceVerifier:
         articles_by_id: dict[str, NewsArticle],
         *,
         singleton: bool,
-    ) -> dict[str, tuple[bool, str]]:
+    ) -> dict[str, tuple[bool, str, bool | None]]:
         system, user = self._verification_prompts(
             batch, articles_by_id, singleton=singleton
         )
@@ -189,7 +190,7 @@ class EvidenceVerifier:
         )
         items = self._extract_verdict_items(response)
         allowed_ids = {candidate.candidate_id for candidate in batch}
-        parsed: dict[str, tuple[bool, str]] = {}
+        parsed: dict[str, tuple[bool, str, bool | None]] = {}
         for item in items:
             candidate_id = str(item.get("candidate_id", "")).strip()
             if not candidate_id or candidate_id not in allowed_ids:
@@ -197,7 +198,8 @@ class EvidenceVerifier:
             supported = self._parse_supported(item.get("supported"))
             if supported is None:
                 continue
-            parsed[candidate_id] = (supported, str(item.get("reason", "")).strip())
+            headline_answerable = self._parse_supported(item.get("headline_answerable"))
+            parsed[candidate_id] = (supported, str(item.get("reason", "")).strip(), headline_answerable)
         return parsed
 
     def verify_clues(self, candidates: list[WordCandidate], articles_by_id: dict[str, NewsArticle]) -> list[WordCandidate]:
@@ -238,7 +240,7 @@ class EvidenceVerifier:
         # Parse that object, then retry ONLY missing IDs individually. Never
         # treat an omitted candidate as supported.
         batch_size = self.batch_size
-        verdicts: dict[str, tuple[bool, str]] = {}
+        verdicts: dict[str, tuple[bool, str, bool | None]] = {}
         for start in range(0, len(valid), batch_size):
             batch = valid[start : start + batch_size]
             report["semantic_batches"] += 1
@@ -283,10 +285,13 @@ class EvidenceVerifier:
                 report["semantic_rejected"] += 1
                 continue
 
-            supported, reason = verdict
+            supported, reason, headline_answerable = verdict
             report["verdict_reasons"][candidate.candidate_id] = reason
             if supported:
                 candidate.verification_passed = True
+                if headline_answerable is not None:
+                    candidate.headline_answerable = headline_answerable
+                candidate.headline_supported = candidate.headline_answerable
                 semantically_verified.append(candidate)
                 report["semantic_supported"] += 1
             else:

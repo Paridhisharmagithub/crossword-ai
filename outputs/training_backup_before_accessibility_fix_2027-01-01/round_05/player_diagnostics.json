@@ -1,0 +1,494 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "BENGALS",
+          "confidence": 0.8,
+          "evidence_type": "full_article",
+          "evidence_title": "NFL on TSN/CTV Broadcast Schedule",
+          "evidence_quote": "Baltimore @ Cincinnati",
+          "pattern": ".......",
+          "correct": true
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "3A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "...E.",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 4,
+        "rejected_items": [
+          {
+            "word_id": "2D",
+            "answer": "HOKIES",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3A",
+            "answer": "ROGEN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "OATES",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7A",
+            "answer": "META",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "BENGALS",
+                "confidence": 0.8,
+                "evidence_type": "full_article",
+                "evidence_title": "NFL on TSN/CTV Broadcast Schedule",
+                "evidence_quote": "Baltimore @ Cincinnati"
+              }
+            ]
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "WHITE",
+                "confidence": 0.9,
+                "evidence_type": "headline",
+                "evidence_title": "Michael Jai White Opened Up About His Grand Theft Auto VI Pay, But Was Shocked By One Thing",
+                "evidence_quote": "Michael Jai White Opened Up About His Grand Theft Auto VI Pay, But Was Shocked By One Thing"
+              }
+            ]
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "GEMINI",
+                "confidence": 0.9,
+                "evidence_type": "headline",
+                "evidence_title": "Google Says Hacker Stole Gemini AI Code in Cloud Breach",
+                "evidence_quote": "Google Says Hacker Stole Gemini AI Code in Cloud Breach"
+              }
+            ]
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "LAKERS",
+                "confidence": 0.85,
+                "evidence_type": "headline",
+                "evidence_title": "LeBron James celebrates birthday by dunking on rumors of marital trouble",
+                "evidence_quote": "LeBron James celebrates birthday by dunking on rumors of marital trouble"
+              }
+            ]
+          }
+        ]
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 2,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "3A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 4,
+        "rejected_items": [
+          {
+            "word_id": "2D",
+            "answer": "HOKIES",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3A",
+            "answer": "ROGEN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "OATES",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "WHITE",
+                "confidence": 0.95,
+                "evidence_type": "headline",
+                "evidence_title": "Michael Jai White Opened Up About His Grand Theft Auto VI Pay, But Was Shocked By One Thing",
+                "evidence_quote": "Michael Jai White Opened Up About His Grand Theft Auto VI Pay, But Was Shocked By One Thing"
+              }
+            ]
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "GEMINI",
+                "confidence": 0.95,
+                "evidence_type": "headline",
+                "evidence_title": "Google Says Hacker Stole Gemini AI Code in Cloud Breach",
+                "evidence_quote": "Google Says Hacker Stole Gemini AI Code in Cloud Breach"
+              }
+            ]
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "SNAP",
+                "confidence": 0.9,
+                "evidence_type": "headline",
+                "evidence_title": "Snap to pay states $350 million and strengthen teen safety measures on Snapchat",
+                "evidence_quote": "Snap to pay states $350 million and strengthen teen safety measures on Snapchat"
+              }
+            ]
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "LAKERS",
+                "confidence": 0.9,
+                "evidence_type": "headline",
+                "evidence_title": "LeBron James celebrates birthday by dunking on rumors of marital trouble",
+                "evidence_quote": "LeBron James celebrates birthday by dunking on rumors of marital trouble"
+              }
+            ]
+          }
+        ]
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 24,
+      "accessible_full_articles": 5,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "HOKIES",
+          "confidence": 0.98,
+          "evidence_type": "full_article",
+          "evidence_title": "Virginia Tech’s Sack Leader Makes Transfer Decision",
+          "evidence_quote": "Franklin could have to find a replacement for the Hokies’ leading pass rusher as of now, nevertheless.",
+          "pattern": "......",
+          "correct": true
+        },
+        {
+          "word_id": "3A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "5D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "6A",
+          "guess": "GEMINI",
+          "confidence": 0.98,
+          "evidence_type": "full_article",
+          "evidence_title": "Google says cutting-edge AI code stolen in Christmas hack",
+          "evidence_quote": "The tech giant says a hacker broke into a testing platform to obtain the codes of one of its latest AI systems called Gemini 4 Hydrogen and its most advanced model Gemini 4 Carbon.",
+          "pattern": ".....I",
+          "correct": true
+        },
+        {
+          "word_id": "7A",
+          "guess": "META",
+          "confidence": 0.98,
+          "evidence_type": "full_article",
+          "evidence_title": "Meta's AI chief apologizes for using a slur and calling humans ‘stupid'",
+          "evidence_quote": "Meta’s chief AI officer apologized Tuesday after The New York Times reported comments he made at a private conference in which he called humans “retards” that AI would supplant.",
+          "pattern": "....",
+          "correct": true
+        },
+        {
+          "word_id": "8A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....S",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 3,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "BENGALS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3A",
+            "answer": "ROGEN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "OATES",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5D",
+            "answer": "ROCKY",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "LAKERS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "HOKIES",
+                "confidence": 0.98,
+                "evidence_type": "full_article",
+                "evidence_title": "Virginia Tech’s Sack Leader Makes Transfer Decision",
+                "evidence_quote": "Franklin could have to find a replacement for the Hokies’ leading pass rusher as of now, nevertheless."
+              }
+            ]
+          },
+          {
+            "word_id": "3A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "GEMINI",
+                "confidence": 0.98,
+                "evidence_type": "full_article",
+                "evidence_title": "Google says cutting-edge AI code stolen in Christmas hack",
+                "evidence_quote": "The tech giant says a hacker broke into a testing platform to obtain the codes of one of its latest AI systems called Gemini 4 Hydrogen and its most advanced model Gemini 4 Carbon."
+              }
+            ]
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "META",
+                "confidence": 0.98,
+                "evidence_type": "full_article",
+                "evidence_title": "Meta's AI chief apologizes for using a slur and calling humans ‘stupid'",
+                "evidence_quote": "Meta’s chief AI officer apologized Tuesday after The New York Times reported comments he made at a private conference in which he called humans “retards” that AI would supplant."
+              }
+            ]
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 8
+    }
+  ],
+  "protocol_errors": []
+}

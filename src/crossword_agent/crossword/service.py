@@ -19,4 +19,10 @@ class CrosswordService:
             raise
         self.last_diagnostics = self.builder.last_diagnostics
         records = placements_to_records(grid, selected)
+        by_id = {candidate.candidate_id: candidate for candidate in selected}
+        for word in records:
+            candidate = by_id[word.candidate_id]
+            word.headline_answerable = candidate.headline_answerable
+            word.headline_supported = candidate.headline_answerable
+            word.accessibility = dict(candidate.accessibility)
         return grid, records, selected

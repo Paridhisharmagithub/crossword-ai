@@ -36,3 +36,41 @@ def test_crossword_pool_limits_source_repetition_when_alternatives_exist():
     counts = {source: sum(candidate.source_id == source for candidate in pool) for source in {candidate.source_id for candidate in pool}}
     assert counts["shared"] <= 2
 
+
+
+def test_candidate_selector_prefers_compact_answers_when_quality_is_equal():
+    candidates = [
+        _candidate(0, "FANO", topic="sports", score=.8),
+        _candidate(1, "RONRIVERA", topic="sports", score=.8),
+    ]
+    scored = CandidateSelector().score(candidates, CreatorPolicy(minimum_familiarity=.4))
+    by_answer = {item.answer: item for item in scored}
+    assert by_answer["FANO"].selection_score > by_answer["RONRIVERA"].selection_score
+
+
+def test_candidate_selector_does_not_treat_unverified_headline_access_as_false_or_true():
+    candidate = _candidate(99, "FANO", topic="sports", score=.8)
+    # The dataclass default is None until the clue verifier returns a verdict.
+    assert candidate.headline_answerable is None
+    selector = CandidateSelector()
+    selector.score([candidate], CreatorPolicy(minimum_familiarity=.4))
+    assert candidate.accessibility == {}
+    assert selector.last_report["headline_answerability_unknown_count"] == 1
+    assert selector.last_report["candidate_accessible_counts"] == {
+        "sports_fan": 0, "entertainment_fan": 0, "current_affairs_fan": 0,
+    }
+
+
+def test_candidate_selector_builds_persona_access_after_headline_verdict():
+    candidate = _candidate(100, "FANO", topic="sports", score=.8)
+    candidate.headline_answerable = False
+    selector = CandidateSelector()
+    selector.score([candidate], CreatorPolicy(minimum_familiarity=.4))
+    assert candidate.accessibility == {
+        "sports_fan": "full_article",
+        "entertainment_fan": "unavailable_full_text",
+        "current_affairs_fan": "unavailable_full_text",
+    }
+    assert selector.last_report["candidate_accessible_counts"] == {
+        "sports_fan": 1, "entertainment_fan": 0, "current_affairs_fan": 0,
+    }

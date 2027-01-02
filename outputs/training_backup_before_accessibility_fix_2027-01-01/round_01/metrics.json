@@ -1,0 +1,92 @@
+{
+  "persona_results": {
+    "sports_fan": {
+      "words_solved": 6,
+      "target_hit": true,
+      "distance_from_target": 0,
+      "preferred_topic": "sports"
+    },
+    "entertainment_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "entertainment"
+    },
+    "current_affairs_fan": {
+      "words_solved": 0,
+      "target_hit": false,
+      "distance_from_target": 5,
+      "preferred_topic": "current_affairs"
+    }
+  },
+  "word_results": {
+    "1D": {
+      "answer": "CARDINALS",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "2D": {
+      "answer": "PUNE",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "3D": {
+      "answer": "LIVERPOOL",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "4D": {
+      "answer": "HORNETS",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "5A": {
+      "answer": "RONRIVERA",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "6A": {
+      "answer": "WARNER",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    },
+    "7A": {
+      "answer": "LIONS",
+      "topic": "sports",
+      "solved_by": 1,
+      "solved_rate": 0.3333333333333333
+    },
+    "8A": {
+      "answer": "SHAFALI",
+      "topic": "sports",
+      "solved_by": 0,
+      "solved_rate": 0.0
+    }
+  },
+  "topic_persona_results": {
+    "sports": {
+      "sports_fan": {
+        "attempts": 8,
+        "solved": 6
+      },
+      "entertainment_fan": {
+        "attempts": 4,
+        "solved": 0
+      },
+      "current_affairs_fan": {
+        "attempts": 6,
+        "solved": 0
+      }
+    }
+  },
+  "average_words_solved": 2.0,
+  "target_persona_count": 1,
+  "target_hit_rate": 0.333,
+  "mean_distance_from_target": 3.333
+}

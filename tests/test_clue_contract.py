@@ -8,18 +8,18 @@ from crossword_agent.models.schemas import NewsArticle, WordCandidate
 class ClueLLM:
     def complete_json(self, system_prompt, user_prompt, max_tokens=1000):
         assert '"clues"' in system_prompt
-        return {"clues": [{"candidate_id": "article1_ACTOR", "clue": "Performer appearing in the new drama"}]}
+        return {"clues": [{"candidate_id": "article1_ACTOR", "clue": "Performer appearing in the new drama", "headline_answerable": True}]}
 
 
 class VerificationLLM:
     def complete_json(self, system_prompt, user_prompt, max_tokens=1000):
         assert '"verifications"' in system_prompt
-        return {"verifications": [{"candidate_id": "article1_ACTOR", "supported": True, "reason": "The source supports it."}]}
+        return {"verifications": [{"candidate_id": "article1_ACTOR", "supported": True, "headline_answerable": False, "reason": "The clue requires article body context."}]}
 
 
 class BrokenLLM:
     def complete_json(self, system_prompt, user_prompt, max_tokens=1000):
-        raise RuntimeError("simulated Groq response failure")
+        raise RuntimeError("simulated Gemini response failure")
 
 
 def _article():
@@ -70,6 +70,8 @@ def test_semantic_verifier_uses_explicit_verifications_wrapper():
     result = verifier.verify_clues([candidate], {"article1": _article()})
     assert result == [candidate]
     assert verifier.last_clue_report["semantic_supported"] == 1
+    # The answer appears in this headline, but the verifier says this clue needs body context.
+    assert candidate.headline_answerable is False
 
 
 def test_semantic_verifier_surfaces_api_errors_instead_of_silently_rejecting_all():

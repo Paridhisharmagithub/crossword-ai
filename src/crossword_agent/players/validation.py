@@ -59,18 +59,26 @@ def validate_play_results(puzzle: Puzzle, personas: list[PlayerPersona], article
         evidence_rows = diag.get("attempt_evidence", [])
         news_view = build_player_news_view(articles, persona)
         allowed = {
-            ("headline", item.get("title", "")): item.get("headline", "")
+            ("headline", item.get("source_id", "")): item.get("headline", "")
             for item in news_view["headlines"]
         }
-        allowed.update({("full_article", item.get("title", "")): item.get("text", "") for item in news_view["full_articles"]})
+        allowed.update({("full_article", item.get("source_id", "")): item.get("full_text", "") for item in news_view["full_articles"]})
         if diag.get("player_class") == "PlayerAgent" and diag.get("llm_calls") != 1:
             errors.append(f"{persona_id}: planned player must make exactly one call")
         if diag.get("player_class") == "PlayerAgent":
+            if diag.get("source_access_errors"):
+                errors.append(f"{persona_id}: one or more hypotheses failed source-access validation")
             for evidence in evidence_rows:
-                quote = evidence.get("evidence_quote", "")
                 if not evidence.get("guess"):
                     continue
-                key = (evidence.get("evidence_type", ""), evidence.get("evidence_title", ""))
-                if not quote or quote not in allowed.get(key, ""):
-                    errors.append(f"{persona_id}: evidence quote is absent from permitted news view")
+                scope = evidence.get("evidence_scope", evidence.get("evidence_type", ""))
+                source_id = evidence.get("evidence_source_id", "")
+                key = (scope, source_id)
+                if key not in allowed:
+                    errors.append(f"{persona_id}: attempted hypothesis cites inaccessible source or scope")
+                quote = str(evidence.get("evidence_quote", ""))
+                if quote:
+                    quote_matches = quote in allowed.get(key, "")
+                    if evidence.get("evidence_quote_matches_source") is not quote_matches:
+                        errors.append(f"{persona_id}: evidence quote diagnostic does not match accessible source")
     return errors

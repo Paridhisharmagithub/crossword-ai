@@ -1,0 +1,206 @@
+{
+  "requested_date": "2026-12-30",
+  "minimum_required": 5,
+  "cache": {
+    "used": true,
+    "path": "D:\\Paridhi\\paridhi_desktop\\PARIDHI SHARMA\\crossword-ai\\data\\cache\\news\\2026-12-30.json",
+    "articles": 24
+  },
+  "counts": {
+    "after_deduplication": 24
+  },
+  "accepted_articles": [
+    {
+      "title": "NFL on TSN/CTV Broadcast Schedule",
+      "url": "https://www.tsn.ca/nfl/article/nfl-on-tsnctv-broadcast-schedule-3/",
+      "published_date": "2026-12-30",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Firing Outside Chandigarh Club Ahead Of Punjabi Singer Scheduled Performance; No Injuries",
+      "url": "https://www.timesnownews.com/city/chandigarh/firing-outside-chandigarh-club-ahead-of-punjabi-singer-scheduled-performance-no-injuries-article-156742400",
+      "published_date": "2026-12-30",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Virginia Tech’s Sack Leader Makes Transfer Decision",
+      "url": "https://heavy.com/sports/college-football/virginia-tech-aycen-stevens-transfer-portal/",
+      "published_date": "2026-12-30",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Henderson (illness) won’t practice on Wednesday",
+      "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-30/henderson-illness-wont-practice-on-wednesday",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Knicks Announce Late Status Change for $24M Key Player Hours Before Jazz Game",
+      "url": "https://heavy.com/sports/nba/new-york-knicks/knicks-24m-player-status-change-jazz/",
+      "published_date": "2026-12-30",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Dune: Part Three film to be released in China despite cancellation of premiere",
+      "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-30",
+      "topic": "entertainment",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "A sensor in your mouth could let you talk to AI",
+      "url": "https://www.futurity.org/tooth-implant-talk-to-ai-3357202/",
+      "published_date": "2026-12-30",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "From the Editor’s Desk",
+      "url": "https://augustafreepress.com/news/from-the-editors-desk-my-favorite-augusta-free-press-bylines-from-2026/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "'It is an honour and privilege' - Aaron Ramsey named Bristol City head coach after leaving Oxford United with 'unfinished business'",
+      "url": "https://www.yardbarker.com/soccer/articles/it_is_an_honour_and_privilege_aaron_ramsey_named_bristol_city_head_coach_after_leaving_oxford_united_with_unfinished_business/s1_17790_44778836",
+      "published_date": "2026-12-30",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "PDP criticises Omar government over disruption of essential services after snowfall",
+      "url": "https://www.greaterkashmir.com/politics/pdp-criticises-omar-government-over-disruption-of-essential-services-after-snowfall-12966149",
+      "published_date": "2026-12-30",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Man United vs. Sunderland: Amad Diallo's future becomes clear as Mauricio Pochettino confirms Red Devils XI",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/amads-future-becomes-clear-as-poch-confirms-man-utd-xi-for-sunderland-clash_612123.html",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "How a South African teenager ended up playing with England's 1966 winners",
+      "url": "https://www.bbc.co.uk/sport/football/articles/crz66p11d6j8o?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-30",
+      "topic": "sports",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Meta's AI chief apologizes for using a slur and calling humans ‘stupid'",
+      "url": "https://www.nbcchicago.com/news/national-international/meta-ai-chief-apologizes-slur-calling-humans-stupid/4034273/",
+      "published_date": "2026-12-30",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Dozens rescued after major fire in Maida Vale tower block",
+      "url": "https://www.lbc.co.uk/article/dozens-rescued-maida-vale-block-fire-5Hjdq87_2/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "published_date": "2026-12-30",
+      "topic": "current_affairs",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "‘Duff kept the fire going’: Jack Moylan’s remarkable rise shows no signs of abating",
+      "url": "https://www.irishtimes.com/sport/soccer/2026/12/30/duff-kept-the-fire-going-jack-moylans-remarkable-rise-shows-no-signs-of-abating/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Train OTT release date update: When and where to watch Vijay Sethupathi and Shruti Haasan's Tamil action thriller",
+      "url": "https://economictimes.indiatimes.com/entertainment/ott/train-ott-release-date-update-when-and-where-to-watch-vijay-sethupathi-and-shruti-haasans-tamil-action-thriller/articleshow/137179909.cms",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "LeBron James celebrates birthday by dunking on rumors of marital trouble",
+      "url": "https://www.nydailynews.com/2026/12/30/lebron-james-celebrates-birthday-by-dunking-on-rumors-of-marital-trouble/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "BTS' V aka Kim Taehyung fans accuse BigHit and HYBE of treating him 'unfairly' over lack of effort in birthday celebration: 'Where are the balloons?'",
+      "url": "https://www.indiatimes.com/trending/bts-v-aka-kim-taehyung-fans-accuse-bighit-and-hybe-of-treating-him-unfairly-over-lack-of-effort-in-birthday-celebration-where-are-the-balloons/articleshow/137179635.html",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Google Says Hacker Stole Gemini AI Code in Cloud Breach",
+      "url": "https://www.breitbart.com/tech/2026/12/30/google-says-hacker-stole-gemini-ai-code-in-cloud-breach/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Joyce Carol Oates Apologizes to Seth Rogen (and His Mom): “I Am Genuinely Sorry”",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/joyce-carol-oates-apologizes-seth-rogen-mom-1236787427/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Michael Jai White Opened Up About His Grand Theft Auto VI Pay, But Was Shocked By One Thing",
+      "url": "https://www.cinemablend.com/television/michael-jai-white-grand-theft-auto-vi-pay-shocked-one-thing",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Clint Eastwood's Death Certificate Reveals Final Resting Place",
+      "url": "https://www.tmz.com/2026/12/30/clint-eastwood-death-certificate-revealed/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    },
+    {
+      "title": "Snap to pay states $350 million and strengthen teen safety measures on Snapchat",
+      "url": "https://www.adn.com/nation-world/2026/12/30/snap-to-pay-states-350-million-and-strengthen-teen-safety-measures-on-snapchat/",
+      "published_date": "2026-12-30",
+      "topic": "other",
+      "date_source": "jsonld_datePublished",
+      "full_text_available": true
+    }
+  ]
+}

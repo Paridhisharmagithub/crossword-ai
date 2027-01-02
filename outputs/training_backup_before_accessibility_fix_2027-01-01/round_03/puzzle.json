@@ -1,0 +1,212 @@
+{
+  "puzzle_id": "training-3",
+  "news_date": "2026-12-28",
+  "grid": [
+    "T##I###W#",
+    "RODRIGUEZ",
+    "U##V###R#",
+    "MEXICO#W#",
+    "P##N#R#U#",
+    "#U###E#L#",
+    "#C###G#F#",
+    "#L###O###",
+    "HAWKINS##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "TRUMP",
+      "clue": "US President who announced he would withhold his signature from a bill restricting artificial intelligence hardware shipments.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+        "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "IRVIN",
+      "clue": "Former player who went on a furious rant after a Dallas defeat",
+      "topic": "other",
+      "source": {
+        "title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+        "url": "https://www.essentiallysports.com/nfl-legends-news-aint-no-giving-this-one-more-year-michael-irvin-goes-on-furious-rant-and-gives-up-on-cowboys/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "WERWULF",
+      "clue": "New horror movie from director Robert Eggers known for causing cinema walkouts",
+      "topic": "entertainment",
+      "source": {
+        "title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+        "url": "https://www.ladbible.com/entertainment/film/werwulf-film-fake-blood-walkouts-777507-20261228",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "RODRIGUEZ",
+      "clue": "Figure building the West Virginia football roster for 2027",
+      "topic": "sports",
+      "source": {
+        "title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+        "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "MEXICO",
+      "clue": "National team that Maricarmen Reyes helped reach the World Cup",
+      "topic": "sports",
+      "source": {
+        "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+        "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "OREGON",
+      "clue": "College football program led by Dan Lanning",
+      "topic": "sports",
+      "source": {
+        "title": "Dan Lanning Breaks Silence on Dakorien Moore as Oregon WR’s Brutal Shot at Alamo Bowl Opponent Goes Viral: “The Game Has to Be Played”",
+        "url": "https://www.essentiallysports.com/ncaa-college-football-news-dan-lanning-puts-dakorien-moore-on-notice-after-oregon-wrs-brutal-shot-at-alamo-bowl-opponent-goes-viral-dakorien-moore/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "UCLA",
+      "clue": "Collegiate program where Maricarmen Reyes won a national championship in 2022",
+      "topic": "sports",
+      "source": {
+        "title": "UCLA’s Maricarmen Reyes helped Mexico qualify for World Cup after her mom beat cancer",
+        "url": "https://www.latimes.com/sports/soccer/story/2026-12-28/mexican-soccer-star-maricarmen-reyes-aided-her-moms-cancer-battle",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "HAWKINS",
+      "clue": "Quarterback who will return to West Virginia for the 2027 season, per a report from On3's Hayes Fawcett",
+      "topic": "sports",
+      "source": {
+        "title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+        "url": "https://heavy.com/sports/college-football/west-virginia-mountaineers/wvu-football-michael-hawkins-jr-return-2027/",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "2D",
+          "guess": "IRVIN"
+        },
+        {
+          "word": "3D",
+          "guess": "WERWULF"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

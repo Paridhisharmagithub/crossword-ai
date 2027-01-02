@@ -1,0 +1,224 @@
+{
+  "puzzle_id": "training-1",
+  "news_date": "2026-12-26",
+  "grid": [
+    "C#P##L#H#",
+    "A#U##I#O#",
+    "RONRIVERA",
+    "D#E##E#N#",
+    "I##WARNER",
+    "N####P#T#",
+    "A##LIONS#",
+    "L####O###",
+    "SHAFALI##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "CARDINALS",
+      "clue": "NFL franchise that suffered a recent major loss against the New York Jets.",
+      "topic": "sports",
+      "source": {
+        "title": "How Cardinals' Last Loss Raised Major Red Flags",
+        "url": "https://www.si.com/nfl/cardinals/onsi/how-arizona-cardinals-last-loss-raised-major-red-flags",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "PUNE",
+      "clue": "City set to host the third T20I between India and Sri Lanka",
+      "topic": "sports",
+      "source": {
+        "title": "IND vs SL Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- Sri Lanka Tour of India 2026, 3rd T20I",
+        "url": "https://cricketaddictor.com/fantasy-cricket/ind-vs-sl-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-sri-lanka-tour-of-india-2026-3rd-t20i-467483/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "LIVERPOOL",
+      "clue": "Club that visited MKM Stadium to face Hull City on Boxing Day",
+      "topic": "sports",
+      "source": {
+        "title": "Extended HLs: Hull City v. Liverpool Matchweek 17",
+        "url": "https://www.nbcsports.com/watch/watch/premier-league/extended-highlights-hull-city-1-liverpool-1-matchweek-17",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "HORNETS",
+      "clue": "Charlotte squad visiting Atlanta on Saturday following a strong 3-point surge.",
+      "topic": "sports",
+      "source": {
+        "title": "Three Numbers: Can the 3-point Surge Survive as the Hornets Visit Atlanta on Saturday?",
+        "url": "https://www.si.com/nba/hornets/onsi/three-numbers-can-the-3-point-surge-survive-as-the-hornets-visit-atlanta-on-saturday-01masrdz35zk",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "RONRIVERA",
+      "clue": "California Golden Bears general manager who also serves as an NFL hearing officer.",
+      "topic": "sports",
+      "source": {
+        "title": "Cal GM Ron Rivera Set to Hold Office as NFL Hearing Officer Despite Heavy Workload Concerns",
+        "url": "https://www.essentiallysports.com/nfl-active-news-cal-gm-ron-rivera-set-to-hold-office-as-nfl-hearing-officer-despite-heavy-workload-concerns/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "WARNER",
+      "clue": "Sydney Thunder batter for BBL 2026",
+      "topic": "sports",
+      "source": {
+        "title": "THU vs REN Dream11 Prediction Today Match, Dream11 Team Today, Fantasy Cricket Tips, Playing XI, Pitch Report, Injury Update- BBL 2026, Match 14",
+        "url": "https://cricketaddictor.com/fantasy-cricket/thu-vs-ren-dream11-prediction-today-match-dream11-team-today-fantasy-cricket-tips-playing-xi-pitch-report-injury-update-bbl-2026-match-14-467482/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "LIONS",
+      "clue": "NFC team slated to play the New York Giants in Week 16",
+      "topic": "sports",
+      "source": {
+        "title": "Odds Detroit Lions Beat New York Giants in Week 16",
+        "url": "https://www.si.com/nfl/lions/onsi/odds-detroit-lions-beat-new-york-giants-week-16-2026",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SHAFALI",
+      "clue": "Historic 2026 T20I record-setter for India",
+      "topic": "sports",
+      "source": {
+        "title": "Shafali Verma makes history, joins elite India club with 1000 T20I runs in 2026",
+        "url": "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CARDINALS"
+        },
+        {
+          "word": "2D",
+          "guess": "PUNE"
+        },
+        {
+          "word": "3D",
+          "guess": "LIVERPOOL"
+        },
+        {
+          "word": "4D",
+          "guess": "HORNETS"
+        },
+        {
+          "word": "5A",
+          "guess": "RONRIVERA"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "LIONS"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    }
+  ]
+}

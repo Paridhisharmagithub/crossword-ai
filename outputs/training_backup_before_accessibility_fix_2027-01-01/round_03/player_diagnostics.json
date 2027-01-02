@@ -1,0 +1,379 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 5,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 2,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "TRUMP",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2D",
+            "answer": "IRVIN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "WERWULF",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5A",
+            "answer": "MEXICO",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6D",
+            "answer": "OREGON",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7D",
+            "answer": "UCLA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "RODRIGUEZ",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+                "evidence_quote": "As Rich Rodriguez continues to assemble his roster for the 2027 college football season"
+              }
+            ]
+          },
+          {
+            "word_id": "5A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "HAWKINS",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "WVU Football Gets Massive News About Michael Hawkins Jr.’s Future",
+                "evidence_quote": "According to a report from On3’s Hayes Fawcett, Hawkins will return to West Virginia for the 2027 season."
+              }
+            ]
+          }
+        ]
+      },
+      "attempt_count": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 3,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "2D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "4A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".........",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 0,
+        "hypotheses_accepted": 0,
+        "rejected_items": [],
+        "plan": []
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "TRUMP",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "evidence_quote": "US President Donald Trump has said he will not sign a bill that would put tighter limits on AI chip exports",
+          "pattern": ".....",
+          "correct": true
+        },
+        {
+          "word_id": "2D",
+          "guess": "IRVIN",
+          "confidence": 0.95,
+          "evidence_type": "headline",
+          "evidence_title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+          "evidence_quote": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+          "pattern": ".....",
+          "correct": true
+        },
+        {
+          "word_id": "3D",
+          "guess": "WERWULF",
+          "confidence": 0.95,
+          "evidence_type": "headline",
+          "evidence_title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+          "evidence_quote": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+          "pattern": ".......",
+          "correct": true
+        },
+        {
+          "word_id": "4A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "R..R...E.",
+          "correct": false
+        },
+        {
+          "word_id": "6D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "7D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "....",
+          "correct": false
+        },
+        {
+          "word_id": "8A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "5A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "M..I..",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 7,
+        "hypotheses_accepted": 3,
+        "rejected_items": [
+          {
+            "word_id": "4A",
+            "answer": "PAIGE",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "6D",
+            "answer": "OREGON",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "7D",
+            "answer": "UCLA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "HAWKINS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "TRUMP",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+                "evidence_quote": "US President Donald Trump has said he will not sign a bill that would put tighter limits on AI chip exports"
+              }
+            ]
+          },
+          {
+            "word_id": "2D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "IRVIN",
+                "confidence": 0.95,
+                "evidence_type": "headline",
+                "evidence_title": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys",
+                "evidence_quote": "“Ain’t No Giving This One More Year”: Michael Irvin Goes on Furious Rant and Gives Up on Cowboys"
+              }
+            ]
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "WERWULF",
+                "confidence": 0.95,
+                "evidence_type": "headline",
+                "evidence_title": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts",
+                "evidence_quote": "Werwulf used '30 litres of fake blood' as disturbing film is causing widespread cinema walkouts"
+              }
+            ]
+          },
+          {
+            "word_id": "4A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 8
+    }
+  ],
+  "protocol_errors": []
+}

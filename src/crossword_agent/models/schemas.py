@@ -37,6 +37,9 @@ class WordCandidate:
     headline_supported: bool = False
     verification_passed: bool = False
     selection_score: float = 0.0
+    # None means the clue has not yet been semantically checked for headline access.
+    headline_answerable: bool | None = None
+    accessibility: dict[str, str] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -64,6 +67,8 @@ class WordRecord:
     source: dict[str, str]
     candidate_id: str = ""
     headline_supported: bool = False  # internal learning feature; deliberately omitted from submission JSON
+    headline_answerable: bool = False
+    accessibility: dict[str, str] = field(default_factory=dict)
 
     def to_json_dict(self) -> dict[str, Any]:
         return {

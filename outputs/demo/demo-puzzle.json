@@ -131,28 +131,66 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "1D",
+          "guess": "VIEWING"
+        },
+        {
           "word": "5D",
           "guess": "FIRST"
         },
         {
           "word": "2D",
-          "guess": "WICKET"
-        },
+          "guess": "BREAKS"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
         {
           "word": "1D",
           "guess": "VIEWING"
         },
         {
           "word": "5D",
-          "guess": "SEALS"
+          "guess": "FIRST"
+        },
+        {
+          "word": "2D",
+          "guess": "BREAKS"
+        },
+        {
+          "word": "2D",
+          "guess": "RECORD"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VIEWING"
         },
         {
           "word": "5D",
-          "guess": "MEDAL"
+          "guess": "FIRST"
         },
         {
-          "word": "1D",
-          "guess": "TEENAGE"
+          "word": "2D",
+          "guess": "BREAKS"
+        },
+        {
+          "word": "2D",
+          "guess": "RECORD"
+        },
+        {
+          "word": "2D",
+          "guess": "WICKET"
         },
         {
           "word": "4D",
@@ -161,6 +199,30 @@
         {
           "word": "1D",
           "guess": "TRAILER"
+        },
+        {
+          "word": "5D",
+          "guess": "SPACE"
+        },
+        {
+          "word": "5D",
+          "guess": "DRAMA"
+        },
+        {
+          "word": "5D",
+          "guess": "SEALS"
+        },
+        {
+          "word": "5D",
+          "guess": "DROPS"
+        },
+        {
+          "word": "5D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "5D",
+          "guess": "MEDAL"
         },
         {
           "word": "3A",
@@ -189,72 +251,6 @@
       ],
       "gave_up": false,
       "words_solved": 7
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "1D",
-          "guess": "VIEWING"
-        },
-        {
-          "word": "1D",
-          "guess": "PREVIEW"
-        },
-        {
-          "word": "1D",
-          "guess": "TRAILER"
-        },
-        {
-          "word": "7A",
-          "guess": "DEBUT"
-        },
-        {
-          "word": "2D",
-          "guess": "BREAKS"
-        },
-        {
-          "word": "2D",
-          "guess": "RECORD"
-        },
-        {
-          "word": "2D",
-          "guess": "SINGER"
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 1
-    },
-    {
-      "persona": "current_affairs_fan",
-      "attempts": [
-        {
-          "word": "4D",
-          "guess": "SCHOOL"
-        },
-        {
-          "word": "4D",
-          "guess": "ANNUAL"
-        },
-        {
-          "word": "4D",
-          "guess": "RAISED"
-        },
-        {
-          "word": "1D",
-          "guess": "VIEWING"
-        },
-        {
-          "word": "2D",
-          "guess": "BUDGET"
-        },
-        {
-          "word": "2D",
-          "guess": "RAISES"
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 0
     }
   ]
 }

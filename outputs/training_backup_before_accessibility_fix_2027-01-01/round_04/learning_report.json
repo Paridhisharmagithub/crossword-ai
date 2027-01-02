@@ -1,0 +1,129 @@
+{
+  "round": 4,
+  "scores": {
+    "sports_fan": 1,
+    "entertainment_fan": 0,
+    "current_affairs_fan": 0
+  },
+  "average_words_solved": 0.333,
+  "target_range": [
+    5,
+    6
+  ],
+  "features": {
+    "topic_signals": {
+      "current_affairs": {
+        "word_count": 1,
+        "mean_solved_by_personas": 0.0,
+        "per_word_solve_counts": {
+          "7A": 0
+        },
+        "attempts_by_persona": {
+          "sports_fan": 0,
+          "entertainment_fan": 0,
+          "current_affairs_fan": 0
+        }
+      },
+      "entertainment": {
+        "word_count": 4,
+        "mean_solved_by_personas": 0.0,
+        "per_word_solve_counts": {
+          "1D": 0,
+          "3D": 0,
+          "5D": 0,
+          "6A": 0
+        },
+        "attempts_by_persona": {
+          "sports_fan": 3,
+          "entertainment_fan": 2,
+          "current_affairs_fan": 4
+        }
+      },
+      "sports": {
+        "word_count": 3,
+        "mean_solved_by_personas": 0.111,
+        "per_word_solve_counts": {
+          "2A": 1,
+          "4D": 0,
+          "8A": 0
+        },
+        "attempts_by_persona": {
+          "sports_fan": 2,
+          "entertainment_fan": 2,
+          "current_affairs_fan": 2
+        }
+      }
+    },
+    "word_count": 8
+  },
+  "headline_support_signals": {
+    "headline_supported": {
+      "observations": 10,
+      "solved": 0,
+      "solve_rate": 0.0
+    },
+    "not_headline_supported": {
+      "observations": 6,
+      "solved": 0,
+      "solve_rate": 0.0
+    }
+  },
+  "policy_before": {
+    "version": 4,
+    "clue_directness": {
+      "sports": 0.7659800000000001,
+      "entertainment": 0.6990200000000001,
+      "current_affairs": 0.7380200000000001,
+      "other": 0.6990200000000001
+    },
+    "category_weights": {
+      "sports": 0.9455518471797861,
+      "entertainment": 1.0428219966874033,
+      "current_affairs": 1.0116261561328106,
+      "other": 0.65
+    },
+    "minimum_familiarity": 0.5670000000000001,
+    "headline_support_preference": 0.36091999999999996,
+    "crossing_preference": 0.7400000000000001,
+    "last_updated_round": 3
+  },
+  "policy_after": {
+    "version": 5,
+    "clue_directness": {
+      "sports": 0.7983200000000001,
+      "entertainment": 0.7380200000000001,
+      "current_affairs": 0.7770200000000002,
+      "other": 0.6990200000000001
+    },
+    "category_weights": {
+      "sports": 0.9415723166073706,
+      "entertainment": 1.0439795149364404,
+      "current_affairs": 1.014448168456189,
+      "other": 0.65
+    },
+    "minimum_familiarity": 0.6060000000000001,
+    "headline_support_preference": 0.36091999999999996,
+    "crossing_preference": 0.7700000000000001,
+    "last_updated_round": 4
+  },
+  "changes": [
+    "sports: made clues more direct (0.766 -> 0.798).",
+    "entertainment: made clues more direct (0.699 -> 0.738).",
+    "current_affairs: made clues more direct (0.738 -> 0.777).",
+    "minimum answer familiarity increased (0.567 -> 0.606).",
+    "crossing preference increased (0.740 -> 0.770)."
+  ],
+  "learning_method": "bounded deterministic feedback controller",
+  "news_date": "2026-12-29",
+  "source_stats": {
+    "article_count": 16,
+    "candidate_count": 17,
+    "articles_by_topic": {
+      "sports": 4,
+      "entertainment": 4,
+      "current_affairs": 4,
+      "other": 4
+    },
+    "date_verified_article_count": 16
+  }
+}

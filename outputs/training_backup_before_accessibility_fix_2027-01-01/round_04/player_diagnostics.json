@@ -1,0 +1,452 @@
+{
+  "mode": "llm_plan",
+  "players": [
+    {
+      "persona": "sports_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "2A",
+          "guess": "LINDVIK",
+          "confidence": 0.95,
+          "evidence_type": "full_article",
+          "evidence_title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+          "evidence_quote": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+          "pattern": ".......",
+          "correct": true
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "N....",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "5D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "sports_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 2,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "IKKIS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "MORTON",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "4D",
+            "answer": "GAMBHIR",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5D",
+            "answer": "SHARUKH",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "6A",
+            "answer": "SWEENEY",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "LINDVIK",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+                "evidence_quote": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener"
+              }
+            ]
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": [
+              {
+                "answer": "PREVC",
+                "confidence": 0.95,
+                "evidence_type": "full_article",
+                "evidence_title": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener",
+                "evidence_quote": "Ski jumping-Norway's Lindvik beats defending champion Prevc to win Four Hills opener"
+              }
+            ]
+          }
+        ]
+      },
+      "attempt_count": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "2A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "entertainment_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "IKKIS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2A",
+            "answer": "LINDVIK",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "NOLAN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5D",
+            "answer": "SUHANA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "MORTON",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "7A",
+            "answer": "HASINA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "PREVC",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "player_class": "PlayerAgent",
+      "llm_calls": 1,
+      "accessible_headlines": 16,
+      "accessible_full_articles": 4,
+      "attempt_evidence": [
+        {
+          "word_id": "1D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "2A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "3D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".....",
+          "correct": false
+        },
+        {
+          "word_id": "4D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": ".......",
+          "correct": false
+        },
+        {
+          "word_id": "5D",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "......",
+          "correct": false
+        },
+        {
+          "word_id": "6A",
+          "guess": "",
+          "confidence": 0.0,
+          "evidence_type": "none",
+          "evidence_title": "",
+          "evidence_quote": "",
+          "pattern": "........",
+          "correct": false
+        }
+      ],
+      "plan": {
+        "persona": "current_affairs_fan",
+        "llm_calls": 1,
+        "plans_returned": 8,
+        "hypotheses_accepted": 0,
+        "rejected_items": [
+          {
+            "word_id": "1D",
+            "answer": "IKKIS",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "2A",
+            "answer": "LINDVIK",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "3D",
+            "answer": "NOLAN",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "4D",
+            "answer": "GAMBHIR",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "5D",
+            "answer": "SHAHID",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "6A",
+            "answer": "MORTON",
+            "reason": "invalid_length_or_duplicate_hypothesis"
+          },
+          {
+            "word_id": "7A",
+            "answer": "HASINA",
+            "reason": "evidence_quote_not_in_accessible_view"
+          },
+          {
+            "word_id": "8A",
+            "answer": "PREVC",
+            "reason": "evidence_quote_not_in_accessible_view"
+          }
+        ],
+        "plan": [
+          {
+            "word_id": "1D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "2A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "3D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "4D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "5D",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "6A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "7A",
+            "priority": 1,
+            "guesses": []
+          },
+          {
+            "word_id": "8A",
+            "priority": 1,
+            "guesses": []
+          }
+        ]
+      },
+      "attempt_count": 6
+    }
+  ],
+  "protocol_errors": []
+}
